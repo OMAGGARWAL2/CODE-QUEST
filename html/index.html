@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="codequest-api-base" content="">
+    <title>CQ - Assessment & DSA Platform</title>
+    <link rel="icon" type="image/svg+xml" href="images/CODEQUEST BOX LOGO.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Mulish:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Mulish', 'Hind', sans-serif;
+        }
+
+        body {
+            background-color: #FFFFFF;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #101828;
+            overflow: hidden;
+        }
+
+        .gateway-card {
+            text-align: center;
+            padding: 40px;
+            max-width: 420px;
+            width: 90%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .gateway-logo-wrap {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .gateway-logo {
+            width: 84px;
+            height: 84px;
+            display: block;
+        }
+
+        .gateway-spinner {
+            position: absolute;
+            top: -6px;
+            left: -6px;
+            right: -6px;
+            bottom: -6px;
+            border: 2px solid transparent;
+            border-top-color: #DE5B2B;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .gateway-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #101828;
+            letter-spacing: -0.3px;
+            margin-bottom: 8px;
+        }
+
+        .gateway-subtitle {
+            font-size: 1rem;
+            color: #64748B;
+            font-family: 'Hind', sans-serif;
+            font-weight: 400;
+        }
+
+        .gateway-fallback {
+            margin-top: 24px;
+            font-size: 0.9rem;
+            color: #94A3B8;
+        }
+
+        .gateway-fallback a {
+            color: #DE5B2B;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+
+    <script src="client/cloud-auth.js"></script>
+    <script>
+        (function () {
+            async function routeUser() {
+                if (!window.CQCloudAuth || !window.CQCloudAuth.hasSession()) {
+                    window.location.replace('firstpage.html');
+                    return;
+                }
+
+                try {
+                    const user = await window.CQCloudAuth.currentUser();
+                    const profile = user.profile;
+                    const session = {
+                        userId: user.id,
+                        email: user.email,
+                        name: profile.display_name,
+                        role: profile.role,
+                        requestedRole: profile.requested_role,
+                        status: profile.account_status,
+                        loggedInAt: new Date().toISOString()
+                    };
+                    localStorage.setItem('CodeQuest_active_session', JSON.stringify(session));
+                    localStorage.setItem('TESTPAD_current_user', JSON.stringify(session));
+
+                    const role = String(profile.role || '').toLowerCase();
+                    if (role === 'superadmin' || role === 'admin' || role === 'administrator') {
+                        sessionStorage.setItem('ONLALP_admin_auth', 'true');
+                        window.location.replace('ONLALP.html');
+                    } else if (role === 'teacher' || role === 'faculty' || role === 'official' ||
+                               role === 'university_head' || role === 'head_teacher' ||
+                               role === 'company_executive' || role === 'interviewer' ||
+                               role === 'placement_coordinator') {
+                        window.location.replace('teacherindex.html');
+                    } else if (role === 'recruiter' || role === 'employer' || role === 'hr' ||
+                               role === 'company_recruiter' || role === 'company') {
+                        window.location.replace('recruiterindex.html');
+                    } else if (role === 'student') {
+                        window.location.replace('studentindex.html');
+                    } else {
+                        await window.CQCloudAuth.logout();
+                        window.location.replace('firstpage.html');
+                    }
+                } catch (e) {
+                    console.warn('Cloud session validation failed:', e);
+                    window.CQCloudAuth.clearTokenSession();
+                    localStorage.removeItem('CodeQuest_active_session');
+                    localStorage.removeItem('TESTPAD_current_user');
+                    window.location.replace('firstpage.html');
+                }
+            }
+
+            setTimeout(() => { routeUser(); }, 150);
+        })();
+    </script>
+</head>
+
+<body>
+    <div class="gateway-card">
+        <div class="gateway-logo-wrap">
+            <img src="images/CODEQUEST BOX LOGO.svg" alt="CodeQuest Logo" class="gateway-logo" onerror="this.src='images/CODEQUEST FULL LOGO.svg'">
+            <div class="gateway-spinner"></div>
+        </div>
+        <h1 class="gateway-title">CodeQuest</h1>
+        <p class="gateway-subtitle">Starting your session...</p>
+
+        <div class="gateway-fallback">
+            Taking too long? <a href="firstpage.html">Click here to continue</a>
+        </div>
+    </div>
+    <script src="client/cloud-records.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TestPad</title>
+    <!-- Google Font: Hind -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Ace Editor -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.32.7/ace.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.32.7/ext-language_tools.js"></script>
+    <style>
+        :root {
+            --primary: #d946ef;
+            --primary-dark: #a21caf;
+            --primary-light: #fdf4ff;
+            --erp-bg: #fff7fe;
+            --erp-border: #f0abfc;
+            --erp-text: #292524;
+            --font-family: 'Hind', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--erp-bg);
+            font-family: var(--font-family);
+            color: var(--erp-text);
+            font-size: 14.5px;
+            line-height: 1.4;
+        }
+
+        /* ERP Topbar (Red Theme) */
+        .erp-topbar {
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 0 16px;
+            font-size: 13.5px;
+            height: 40px;
+            gap: 15px;
+            font-weight: 500;
+        }
+
+        .erp-container {
+            width: calc(100% - 24px);
+            max-width: none;
+            margin: 10px 12px;
+            background: white;
+            border: 1px solid var(--erp-border);
+            box-shadow: 0 2px 10px rgba(16, 163, 127, 0.08);
+            padding: 15px;
+            min-height: calc(100vh - 65px);
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .breadcrumb {
+            font-size: 11.5px;
+            margin-bottom: 8px;
+            color: var(--primary);
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .erp-section-title {
+            background: var(--primary-light);
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid var(--erp-border);
+            border-left: 4px solid var(--primary);
+        }
+
+        /* Tools Bar */
+        .tools-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .code-toggle-wrapper {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fff;
+            padding: 4px 10px;
+            border: 1px solid var(--erp-border);
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s;
+        }
+        .code-toggle-wrapper:hover {
+            border-color: var(--primary);
+            background: #fdf4ff;
+        }
+        .code-toggle-wrapper input[type="checkbox"] {
+            accent-color: var(--primary);
+            cursor: pointer;
+            width: 15px;
+            height: 15px;
+        }
+
+        /* Language Selector Bar (Exam-attempt style) */
+        .config-bar {
+            background: #fff8f8;
+            border: 1px solid var(--erp-border);
+            padding: 8px 14px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-radius: 4px;
+        }
+
+        .custom-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-trigger {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #f0abfc;
+            border-radius: 4px;
+            padding: 6px 14px;
+            cursor: pointer;
+            background: #FFF;
+            min-width: 150px;
+            justify-content: space-between;
+            transition: all 0.2s;
+            font-family: var(--font-family);
+        }
+
+        .dropdown-trigger:hover {
+            border-color: var(--primary);
+            background: #fdf4ff;
+        }
+
+        .custom-dropdown.open .dropdown-trigger {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(217, 70, 239, 0.15);
+        }
+
+        .custom-dropdown.open #langCaret {
+            transform: rotate(180deg);
+            color: var(--primary) !important;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            background: #fff;
+            border-radius: 4px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            display: none;
+            z-index: 99999;
+            min-width: 170px;
+            overflow: hidden;
+            border: 1px solid var(--erp-border);
+        }
+
+        .custom-dropdown.open .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 9px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            font-family: var(--font-family);
+            color: #1c1917;
+            transition: background 0.15s;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .dropdown-item:hover {
+            background: #fae8ff;
+            color: var(--primary);
+        }
+
+        .dropdown-item.active {
+            font-weight: 700;
+            color: var(--primary);
+            background: #fae8ff;
+        }
+
+        /* In-row Ace Code Editor */
+        .ace-cell-editor {
+            width: 100%;
+            height: 60px;
+            min-height: 60px;
+            background: #ffffff !important;
+            font-family: Consolas, 'Courier New', monospace !important;
+            font-size: 13px !important;
+            line-height: 1.45 !important;
+            border: 1px solid #f5d0fe;
+            border-radius: 2px;
+            box-sizing: border-box;
+            transition: all 0.2s;
+        }
+
+        .ace-cell-editor.ace_focus {
+            height: 120px !important;
+            min-height: 120px !important;
+            box-shadow: 0 4px 14px rgba(217, 70, 239, 0.15) !important;
+            border-color: var(--primary) !important;
+            z-index: 100 !important;
+        }
+
+        .ace-cell-editor .ace_gutter {
+            background: #fbfbfb !important;
+            color: #94a3b8 !important;
+            border-right: 1px solid #f1f5f9;
+        }
+
+        .ace-cell-editor .ace_content {
+            background: #ffffff !important;
+            font-family: Consolas, 'Courier New', monospace !important;
+        }
+
+        /* Grid Wrapper and Table */
+        .grid-wrapper {
+            border: 1px solid var(--erp-border);
+            overflow: auto;
+            flex: 1;
+            height: calc(100vh - 195px);
+            max-height: calc(100vh - 195px);
+            background: #fff;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            table-layout: fixed;
+        }
+
+        th {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-weight: 600;
+            padding: 8px 10px;
+            text-align: left;
+            border: 1px solid var(--erp-border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            font-size: 13px;
+            user-select: none;
+        }
+
+        th.resizable-th {
+            position: relative;
+        }
+
+        .col-resizer {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 7px;
+            cursor: col-resize;
+            user-select: none;
+            height: 100%;
+            z-index: 15;
+        }
+        .col-resizer:hover, .col-resizer.resizing {
+            background-color: var(--primary);
+            opacity: 0.8;
+        }
+
+        td {
+            border: 1px solid #f5d0fe;
+            border-color: #f5d0fe;
+            padding: 0;
+            min-height: 48px;
+            vertical-align: top;
+        }
+
+        .row-num {
+            background: #fdf4ff;
+            font-size: 12.5px;
+            color: #991b1b;
+            text-align: center;
+            width: 45px;
+            border-right: 1px solid var(--erp-border);
+            vertical-align: middle;
+            font-weight: 600;
+        }
+
+        /* Multiline Cell Input for Large MCQs */
+        .cell-input {
+            width: 100%;
+            min-height: 48px;
+            padding: 6px 8px;
+            border: none;
+            outline: none;
+            display: block;
+            font-size: 13.5px;
+            font-family: var(--font-family);
+            color: #1c1917;
+            white-space: pre-wrap;
+            word-break: break-word;
+            overflow-wrap: break-word;
+            background: transparent;
+            box-sizing: border-box;
+            line-height: 1.45;
+        }
+
+        .cell-input.code-cell {
+            font-family: Consolas, 'Courier New', monospace !important;
+            font-size: 12.5px;
+            background: #fdf4ff;
+            color: #701a75;
+        }
+
+        .cell-input:focus {
+            background: #fff;
+            box-shadow: inset 0 0 0 2px var(--primary);
+            z-index: 5;
+        }
+
+        .cell-select {
+            width: 100%;
+            height: 100%;
+            min-height: 48px;
+            border: none;
+            outline: none;
+            padding: 6px 8px;
+            font-size: 13px;
+            font-family: var(--font-family);
+            background: transparent;
+            cursor: pointer;
+            box-sizing: border-box;
+            color: #1c1917;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            font-size: 11.5px;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-weight: 600;
+            background: #f5f5f4;
+            color: #78716c;
+        }
+        .status-valid { background: #dcfce7; color: #15803d; }
+        .status-error { background: #fee2e2; color: #b91c1c; }
+
+        /* Buttons */
+        .btn {
+            padding: 5px 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 3px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #ffffff;
+            color: #334155;
+            font-family: var(--font-family);
+            transition: all 0.15s ease;
+        }
+        .btn:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary-dark);
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .selected-cell {
+            background: var(--primary-light) !important;
+            box-shadow: inset 0 0 0 1px var(--primary);
+        }
+        .selection-active { user-select: none; }
+        [contenteditable=true]:empty:before {
+            content: attr(data-placeholder);
+            color: #f87171;
+            opacity: 0.6;
+            font-style: italic;
+            font-size: 12px;
+        }
+
+        #customModalOverlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+        }
+        .modal-card {
+            background: #fff;
+            width: 450px;
+            border: 1px solid #ef4444;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .modal-header {
+            background: var(--primary);
+            color: white;
+            padding: 8px 16px;
+            font-weight: 600;
+            font-size: 13.5px;
+        }
+        .modal-body {
+            padding: 20px;
+            font-size: 14px;
+        }
+        .modal-actions {
+            background: #fae8ff;
+            padding: 10px 16px;
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+            border-top: 1px solid var(--erp-border);
+        }
+
+        #toastContainer {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 11000;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        #errorSummary {
+            position: fixed !important;
+            inset: 0 !important;
+            z-index: 26000 !important;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(15, 23, 42, 0.42) !important;
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            margin: 0 !important;
+            color: #1f2937;
+        }
+        #errorSummary .error-modal-card {
+            width: min(560px, 100%);
+            max-height: min(70vh, 620px);
+            overflow: auto;
+            padding: 24px;
+            background: #fff;
+            border: 1px solid #fecaca;
+            border-top: 4px solid #dc2626;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, .22);
+            font-size: 15px;
+        }
+        #errorSummary .error-modal-title { margin: 0 0 8px; color: #991b1b; font-size: 20px; font-weight: 800; }
+        #errorSummary .error-modal-list { margin: 12px 0 20px; padding-left: 22px; line-height: 1.65; }
+        #errorSummary .error-modal-close { display: block; margin-left: auto; padding: 9px 22px; border: 1px solid #dc2626; background: #dc2626; color: #fff; font-weight: 800; cursor: pointer; }
+        #errorSummary .error-modal-close:hover { background: #b91c1c; }
+        .toast {
+            background: #1c1917;
+            color: #fff;
+            padding: 9px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            border-left: 4px solid var(--primary);
+            animation: toastSlideIn 0.3s forwards;
+            font-family: var(--font-family);
+        }
+        @keyframes toastSlideIn { from { transform: translateX(-100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.75);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 12000;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 15px;
+        }
+
+        /* ERP Context Menu */
+        .context-menu {
+            position: fixed;
+            background: white;
+            border: 1px solid var(--primary);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            z-index: 15000;
+            display: none;
+            min-width: 190px;
+            padding: 6px 0;
+            border-radius: 4px;
+        }
+
+        .context-menu-item {
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 13px;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s;
+        }
+
+        .context-menu-item:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .context-menu-divider {
+            height: 1px;
+            background: #fae8ff;
+            margin: 5px 0;
+        }
+
+        .context-menu-item i {
+            width: 16px;
+            text-align: center;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div id="loader"><i class="fas fa-spinner fa-spin"></i> Processing Large MCQ Matrix...</div>
+
+    <div class="erp-topbar">
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <span onclick="goBack()" style="cursor:pointer; display: flex; align-items: center; gap: 5px; font-weight: bold; background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 4px; transition: background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.25)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">
+                <i class="fas fa-arrow-left"></i> PREV
+            </span>
+            <span onclick="window.location.reload()" style="cursor:pointer; display: flex; align-items: center; gap: 6px; font-weight: 600; background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.3); transition: all 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.25)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'" title="Refresh Matrix">
+                <i class="fas fa-sync-alt" style="font-size: 11px;"></i> Refresh
+            </span>
+            <span id="bulkCodeBtnTop" onclick="showBulkCodeModal()" style="display:none; cursor:pointer; align-items: center; gap: 6px; font-weight: 600; background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.3); transition: all 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.25)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">
+                <i class="fas fa-magic"></i> ADD CODE BOX ONCE
+            </span>
+            <span style="opacity: 0.9; font-weight: 600;">Exam Creator » Large MCQ Architect</span>
+        </div>
+        <span style="font-weight:bold; background:rgba(255,255,255,0.15); padding:2px 8px; border-radius:2px; margin-left:auto;">Exam Mode</span>
+    </div>
+
+    <div class="erp-container">
+        <div class="breadcrumb">Home » Exam Creator » Large MCQ Architect</div>
+        <div class="erp-section-title">
+            <div>
+                <i class="fas fa-tasks"></i> Exam Large MCQ Architect
+            </div>
+            <div class="tools-bar">
+                <span style="display:inline-flex;align-items:center;gap:6px;margin-right:8px;padding:5px 10px;border:1px solid var(--erp-border);background:rgba(255,255,255,.6);font-size:11.5px;font-weight:700;color:var(--primary-dark);"><i class="fas fa-file-alt"></i> Exam Creator Target</span>
+                <label class="code-toggle-wrapper" title="Check this to include a code snippet box in each question statement">
+                    <input type="checkbox" id="codeBoxToggle" onchange="toggleCodeBoxColumn(this.checked)">
+                    <i class="fas fa-code"></i> Include Code Box in Question
+                </label>
+                <button class="btn" onclick="addRow()"><i class="fas fa-plus"></i> Add Row</button>
+                <button class="btn" onclick="clearTable()"><i class="fas fa-trash-alt"></i> Wipe Matrix</button>
+                <button class="btn" onclick="goBack()"><i class="fas fa-undo"></i> Discard</button>
+                <button class="btn btn-primary" onclick="validateAndSave()"><i class="fas fa-cloud-upload-alt"></i> Synchronize Questions</button>
+            </div>
+        </div>
+
+        <!-- Language Selector Bar (Appears when Code Box is toggled or for question language context) -->
+        <div class="config-bar" id="codeLangBar" style="display: none;">
+            <div style="display:flex; align-items:center; gap:16px;">
+                <span style="font-weight:700; color:var(--primary-dark); font-size:13.5px;">
+                    <i class="fas fa-code"></i> Select Code Language:
+                </span>
+                <div id="customLanguageSelector" class="custom-dropdown">
+                    <div class="dropdown-trigger" onclick="toggleLanguageDropdown(event)">
+                        <span id="currentLangText" style="font-weight: 600; font-size: 14px; color: #1c1917; font-family: var(--font-family);">Java</span>
+                        <i class="fas fa-caret-down" id="langCaret" style="color: #64748b; font-size: 14px; transition: transform 0.2s;"></i>
+                    </div>
+                    <div class="dropdown-menu" id="langDropdownMenu">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px; font-size:12.5px; color:#86198f; font-weight:500;">
+                <i class="fas fa-info-circle"></i> Configures syntax mode & Ace code editors
+            </div>
+        </div>
+
+        <div id="errorSummary" role="dialog" aria-modal="true" aria-labelledby="errorSummaryTitle"></div>
+
+        <div class="grid-wrapper">
+            <table>
+                <thead id="gridHeader">
+                    <!-- Dynamic Headers Generated via JS -->
+                </thead>
+                <tbody id="gridBody"></tbody>
+            </table>
+        </div>
+        <div id="rowCounter" style="margin-top:10px; font-size:12px; color:#666; font-weight:500;">0 Questions Detected in Architect Range.</div>
+        <div id="autoSaveIndicator" style="display:flex; align-items:center; gap:6px; margin-top:8px; font-size:11px; color:#94a3b8; font-weight:600;">
+            <div style="width: 8px; height: 8px; background: #ccc; border-radius: 50%;"></div>
+            <span>Draft Sync Ready</span>
+        </div>
+    </div>
+
+    <script src="../js/db.js"></script>
+    <script src="../js/auth.js"></script>
+    <script>
+        let isDraftLoading = false;
+        const DRAFT_STORAGE_KEY = 'TESTPAD_excel_large_mcq_draft';
+        let includeCodeBox = false;
+        let selectedCodeLang = 'Java';
+
+        function autoSave() {
+            if (isDraftLoading) return; // Prevent autosaving during draft loading
+            const allRowsData = captureAllRowsData();
+            const draft = {
+                rows: allRowsData,
+                includeCodeBox: includeCodeBox,
+                selectedCodeLang: selectedCodeLang
+            };
+            localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
+            const indicator = document.getElementById('autoSaveIndicator');
+            if (indicator) {
+                indicator.innerHTML = '<div style="width: 8px; height: 8px; background: var(--primary); border-radius: 50%;"></div><span>Draft Saved: ' + new Date().toLocaleTimeString() + '</span>';
+            }
+        }
+
+        function loadDraft() {
+            isDraftLoading = true; // Set flag to prevent autosave during load
+            const draftJson = localStorage.getItem(DRAFT_STORAGE_KEY);
+            if (draftJson) {
+                const draft = JSON.parse(draftJson);
+                includeCodeBox = draft.includeCodeBox || false;
+                selectedCodeLang = draft.selectedCodeLang || 'Java';
+
+                const codeBoxToggle = document.getElementById('codeBoxToggle');
+                if (codeBoxToggle) {
+                    codeBoxToggle.checked = includeCodeBox;
+                    // Do NOT call toggleCodeBoxColumn here, it calls autoSave()
+                    // Instead, manually update headers and grid based on includeCodeBox
+                    const langBar = document.getElementById('codeLangBar');
+                    const bulkBtn = document.getElementById('bulkCodeBtnTop');
+                    if (langBar) langBar.style.display = includeCodeBox ? 'flex' : 'none';
+                    if (bulkBtn) bulkBtn.style.display = includeCodeBox ? 'inline-flex' : 'none';
+                    renderHeaders();
+                }
+                initLanguagePills(); // Update language selector display
+
+                gridBody.innerHTML = ''; // Clear existing rows
+                draft.rows.forEach(rowData => addRow(rowData));
+                validateRealtime();
+                autoSave();
+                updateCounter();
+                showToast('Draft loaded successfully!');
+            }
+            isDraftLoading = false; // Reset flag after loading
+        }
+        const AVAILABLE_LANGUAGES = [
+            { id: 'Java', label: 'Java', ext: 'java' },
+            { id: 'Python', label: 'Python', ext: 'py' },
+            { id: 'C++', label: 'C++', ext: 'cpp' },
+            { id: 'C', label: 'C', ext: 'c' },
+            { id: 'JavaScript', label: 'JavaScript', ext: 'js' },
+            { id: 'SQL', label: 'SQL', ext: 'sql' },
+            { id: 'HTML/CSS', label: 'HTML/CSS', ext: 'html' }
+        ];
+
+        let baseHeaders = ['title', 'text', 'opt1', 'opt2', 'opt3', 'opt4', 'answer', 'section', 'marks'];
+        let headers = [...baseHeaders];
+
+        let exams = JSON.parse(localStorage.getItem('TESTPAD_creator_temp')) || { questions: [], sections: ['General'], title: '' };
+        const gridBody = document.getElementById('gridBody');
+        const gridHeader = document.getElementById('gridHeader');
+        let isSelecting = false;
+        let selectionStart = { r: 0, c: 0 };
+        let selectionEnd = { r: 0, c: 0 };
+
+        function initLanguagePills() {
+            const menu = document.getElementById('langDropdownMenu');
+            const currentText = document.getElementById('currentLangText');
+            if (!menu) return;
+            menu.innerHTML = '';
+            AVAILABLE_LANGUAGES.forEach(lang => {
+                const item = document.createElement('div');
+                const isSelected = (selectedCodeLang === lang.id);
+                item.className = `dropdown-item ${isSelected ? 'active' : ''}`;
+                item.innerHTML = `
+                    <span>${lang.label}</span>
+                    ${isSelected ? '<i class="fas fa-check" style="font-size:12px; color:var(--primary);"></i>' : ''}
+                `;
+                item.onclick = (e) => {
+                    e.stopPropagation();
+                    selectLanguage(lang.id, lang.label);
+                };
+                menu.appendChild(item);
+            });
+            if (currentText) {
+                const currentObj = AVAILABLE_LANGUAGES.find(l => l.id === selectedCodeLang);
+                currentText.textContent = currentObj ? currentObj.label : selectedCodeLang;
+            }
+        }
+
+        function toggleLanguageDropdown(e) {
+            e.stopPropagation();
+            const selector = document.getElementById('customLanguageSelector');
+            if (selector) selector.classList.toggle('open');
+        }
+
+        window.selectLanguage = function(langId, label) {
+            selectedCodeLang = langId;
+            const selector = document.getElementById('customLanguageSelector');
+            if (selector) selector.classList.remove('open');
+            initLanguagePills();
+            renderHeaders();
+            updateAceEditorMode();
+            showToast(`Code language set to ${label}`);
+            autoSave();
+        };
+
+        document.addEventListener('click', () => {
+            const selector = document.getElementById('customLanguageSelector');
+            if (selector) selector.classList.remove('open');
+        });
+
+        function getAceModeForLang(langId) {
+            switch(langId) {
+                case 'Python': return 'ace/mode/python';
+                case 'C++': return 'ace/mode/c_cpp';
+                case 'C': return 'ace/mode/c_cpp';
+                case 'JavaScript': return 'ace/mode/javascript';
+                case 'SQL': return 'ace/mode/sql';
+                case 'HTML/CSS': return 'ace/mode/html';
+                case 'Java':
+                default: return 'ace/mode/java';
+            }
+        }
+
+        // Map of row index -> Ace editor instance
+        const rowAceEditors = {};
+
+        function renderHeaders() {
+            if (includeCodeBox) {
+                headers = ['title', 'text', 'codeSnippet', 'opt1', 'opt2', 'opt3', 'opt4', 'answer', 'section', 'marks'];
+            } else {
+                headers = ['title', 'text', 'opt1', 'opt2', 'opt3', 'opt4', 'answer', 'section', 'marks'];
+            }
+
+            let ths = `<th style="width:45px;">#</th>`;
+            headers.forEach((h, idx) => {
+                let colTitle = '';
+                let width = '';
+                let align = '';
+
+                switch(h) {
+                    case 'title': colTitle = 'Title'; width = '150px'; break;
+                    case 'text': colTitle = 'Question Content (Multiline)'; width = '300px'; break;
+                    case 'codeSnippet': colTitle = `<i class="fas fa-code"></i> Code Box`; width = '320px'; break;
+                    case 'opt1': colTitle = 'Opt 1 (Multiline)'; width = '170px'; break;
+                    case 'opt2': colTitle = 'Opt 2 (Multiline)'; width = '170px'; break;
+                    case 'opt3': colTitle = 'Opt 3 (Multiline)'; width = '170px'; break;
+                    case 'opt4': colTitle = 'Opt 4 (Multiline)'; width = '170px'; break;
+                    case 'answer': colTitle = 'Ans'; width = '65px'; align = 'text-align:center;'; break;
+                    case 'section': colTitle = 'Section'; width = '130px'; break;
+                    case 'marks': colTitle = 'Marks'; width = '65px'; align = 'text-align:center;'; break;
+                }
+                ths += `<th onclick="selectColumn(${idx})" style="cursor:pointer; width:${width}; ${align}" title="Click to select column">${colTitle}</th>`;
+            });
+            ths += `<th style="width:75px; text-align:center;">Status</th>`;
+            gridHeader.innerHTML = `<tr>${ths}</tr>`;
+            initResizableColumns();
+        }
+
+        function toggleCodeBoxColumn(checked) {
+            includeCodeBox = checked;
+            const langBar = document.getElementById('codeLangBar');
+            const bulkBtn = document.getElementById('bulkCodeBtnTop');
+            if (langBar) langBar.style.display = checked ? 'flex' : 'none';
+            if (bulkBtn) bulkBtn.style.display = checked ? 'inline-flex' : 'none';
+
+            // Capture existing values from table rows
+            const rowsData = captureAllRowsData();
+
+            // Destroy existing Ace instances
+            Object.keys(rowAceEditors).forEach(k => {
+                try { rowAceEditors[k].destroy(); } catch(e){}
+                delete rowAceEditors[k];
+            });
+
+            renderHeaders();
+            gridBody.innerHTML = '';
+
+            const rowCount = Math.max(12, rowsData.length);
+            for (let i = 0; i < rowCount; i++) {
+                addRow(rowsData[i] || null);
+            }
+            validateRealtime();
+        }
+
+        function captureAllRowsData() {
+            const rowsData = [];
+            Array.from(gridBody.children).forEach((tr, rIdx) => {
+                const rowObj = {};
+                tr.querySelectorAll('.cell-input, .cell-select').forEach(el => {
+                    rowObj[el.dataset.key] = el.value !== undefined && el.value !== '' ? el.value : el.innerText;
+                });
+                if (rowAceEditors[rIdx]) {
+                    rowObj['codeSnippet'] = rowAceEditors[rIdx].getValue();
+                }
+                rowsData.push(rowObj);
+            });
+            return rowsData;
+        }
+
+        function initGrid() {
+            initLanguagePills();
+            renderHeaders();
+            loadDraft(); // Attempt to load draft first
+            if (gridBody.children.length === 0) { // If no draft loaded, add default rows
+                for (let i = 0; i < 12; i++) addRow();
+            }
+
+            const defaultMod = exams.sections && exams.sections.length ? exams.sections[0] : 'General';
+            const firstRowSelect = gridBody.firstChild ? gridBody.firstChild.querySelector('.cell-select') : null;
+            if (firstRowSelect) firstRowSelect.value = defaultMod;
+            validateRealtime();
+        }
+
+        function addRow(prefillData = null) {
+            const rowIndex = gridBody.children.length + 1;
+            const rIdx = rowIndex - 1;
+            const tr = document.createElement('tr');
+
+            const sectionOptions = (exams.sections && exams.sections.length > 0 ? exams.sections : ['General'])
+                .map(s => `<option value="${s}">${s}</option>`).join('');
+
+            const placeholders = {
+                'title': 'Brief Title',
+                'text': 'Question Statement\n(supports multiple lines)',
+                'codeSnippet': '// Code snippet here',
+                'opt1': 'Choice 1 (multiline)',
+                'opt2': 'Choice 2 (multiline)',
+                'opt3': 'Choice 3 (multiline)',
+                'opt4': 'Choice 4 (multiline)',
+                'answer': '1 to 4',
+                'marks': 'Points'
+            };
+
+            tr.innerHTML = `
+                <td class="row-num" style="text-align: center; color: var(--primary); font-weight: 600; font-size: 0.8rem; user-select: none;">${rowIndex}</td>
+                ${headers.map((h, i) => {
+                    const val = prefillData && prefillData[h] ? prefillData[h] : '';
+                    if (h === 'section') {
+                        return `
+                            <td class="cell-container" data-row="${rIdx}" data-col="${i}">
+                                <select class="cell-select" data-key="${h}" data-row="${rIdx}" data-col="${i}">
+                                    ${sectionOptions}
+                                    <option value="__NEW__" style="font-weight: bold; color: var(--primary);">+ Add New Section...</option>
+                                </select>
+                            </td>
+                        `;
+                    }
+                    if (h === 'codeSnippet') {
+                        return `
+                            <td class="cell-container" data-row="${rIdx}" data-col="${i}" style="padding: 3px 4px; vertical-align: top;">
+                                <div id="aceEditor_row_${rIdx}" class="ace-cell-editor" data-row="${rIdx}" data-col="${i}"></div>
+                            </td>
+                        `;
+                    }
+                    return `
+                        <td class="cell-container" data-row="${rIdx}" data-col="${i}">
+                            <div class="cell-input" contenteditable="true" data-key="${h}" data-row="${rIdx}" data-col="${i}" data-placeholder="${placeholders[h] || ''}">${escapeHtml(val)}</div>
+                        </td>
+                    `;
+                }).join('')}
+                <td style="padding: 10px; text-align: center; user-select: none; vertical-align: middle;"><span class="status-badge">Empty</span></td>
+            `;
+            gridBody.appendChild(tr);
+
+            // If Code Box is present, initialize inline Ace Editor directly in this row
+            if (includeCodeBox) {
+                const editorEl = document.getElementById(`aceEditor_row_${rIdx}`);
+                if (editorEl) {
+                    const editor = ace.edit(editorEl);
+                    editor.setTheme("ace/theme/chrome"); // Clean white theme
+                    editor.session.setMode(getAceModeForLang(selectedCodeLang));
+                    editor.setOptions({
+                        fontSize: "13px",
+                        fontFamily: "Consolas, 'Courier New', monospace",
+                        showPrintMargin: false,
+                        highlightActiveLine: true,
+                        wrap: true,
+                        tabSize: 4,
+                        useSoftTabs: true,
+                        showGutter: true,
+                        cursorStyle: "ace",
+                        behavioursEnabled: true,
+                        wrapBehavioursEnabled: true
+                    });
+
+                    if (prefillData && prefillData.codeSnippet) {
+                        editor.setValue(prefillData.codeSnippet, -1);
+                    } else {
+                        editor.setValue('', -1);
+                    }
+
+                    editor.on('change', () => {
+                        validateRealtime();
+                        autoSave();
+                    });
+
+                    editor.on('focus', () => {
+                        editorEl.classList.add('ace_focus');
+                    });
+
+                    editor.on('blur', () => {
+                        editorEl.classList.remove('ace_focus');
+                    });
+
+                    rowAceEditors[rIdx] = editor;
+                }
+            }
+
+            if (prefillData && prefillData.section) {
+                const sel = tr.querySelector('.cell-select');
+                if (sel) sel.value = prefillData.section;
+            }
+
+            updateCounter();
+
+            const inputs = tr.querySelectorAll('.cell-input, .cell-select');
+            inputs.forEach(input => {
+                if (input.classList.contains('cell-input')) {
+                    input.addEventListener('paste', handleCellPaste);
+                    input.addEventListener('input', () => {
+                        validateRealtime();
+                        autoSave();
+                    });
+                }
+                input.addEventListener('mousedown', startSelection);
+                input.addEventListener('mouseover', updateSelection);
+
+                if (input.dataset.key === 'marks' || input.dataset.key === 'answer') {
+                    input.addEventListener('keypress', (e) => {
+                        if (!/[0-9]/.test(e.key) && e.key !== 'Enter') e.preventDefault();
+                    });
+                }
+
+                input.addEventListener('focus', (e) => {
+                    const cell = e.target.closest('.cell-container');
+                    if (cell && cell.classList.contains('selected-cell')) {
+                        // Keep selection
+                    } else {
+                        clearSelection();
+                    }
+                    e.target.classList.add('focused-cell');
+                });
+                input.addEventListener('blur', (e) => e.target.classList.remove('focused-cell'));
+            });
+
+            // Handle Exam Section Changes
+            const select = tr.querySelector('.cell-select');
+            if (select) {
+                select.addEventListener('change', (e) => {
+                    if (e.target.value === '__NEW__') {
+                        showPromptModal('Create New Assessment Section', 'Enter a title for your new assessment section:', (newVal) => {
+                            if (newVal) {
+                                const trimmed = newVal.trim();
+                                if (!exams.sections.includes(trimmed)) {
+                                    exams.sections.push(trimmed);
+                                    updateAllDropdowns(trimmed);
+                                } else {
+                                    e.target.value = trimmed;
+                                }
+                            } else {
+                                e.target.value = exams.sections[0] || 'General';
+                            }
+                            autoSave();
+                        });
+                    }
+                    validateRealtime();
+                    autoSave();
+                });
+            }
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function updateAllDropdowns(newVal) {
+            const optionsHtml = (exams.sections && exams.sections.length > 0 ? exams.sections : ['General'])
+                .map(s => `<option value="${s}">${s}</option>`).join('');
+
+            document.querySelectorAll('.cell-select').forEach(sel => {
+                const currentVal = sel.value;
+                sel.innerHTML = `
+                    ${optionsHtml}
+                    <option value="__NEW__" style="font-weight: bold; color: var(--primary);">+ Add New Section...</option>
+                `;
+                if (newVal) {
+                    sel.value = newVal;
+                } else if (currentVal !== '__NEW__') {
+                    // Try to keep current selection if it exists in new options
+                    const exists = Array.from(sel.options).some(o => o.value === currentVal);
+                    if (exists) sel.value = currentVal;
+                }
+            });
+        }
+
+        function startSelection(e) {
+            if (e.shiftKey || e.button !== 0) return;
+            isSelecting = true;
+            const target = e.target.closest('.cell-container');
+            if (!target) return;
+            const row = parseInt(target.dataset.row);
+            const col = parseInt(target.dataset.col);
+            selectionStart = { r: row, c: col };
+            selectionEnd = { r: row, c: col };
+            updateSelectionStyles();
+        }
+
+        function updateSelection(e) {
+            if (!isSelecting) return;
+            const target = e.target.closest('.cell-container');
+            if (!target) return;
+            const row = parseInt(target.dataset.row);
+            const col = parseInt(target.dataset.col);
+            selectionEnd = { r: row, c: col };
+            updateSelectionStyles();
+        }
+
+        function updateSelectionStyles() {
+            clearSelection();
+            const minR = Math.min(selectionStart.r, selectionEnd.r);
+            const maxR = Math.max(selectionStart.r, selectionEnd.r);
+            const minC = Math.min(selectionStart.c, selectionEnd.c);
+            const maxC = Math.max(selectionStart.c, selectionEnd.c);
+
+            for (let r = minR; r <= maxR; r++) {
+                const tr = gridBody.children[r];
+                if (!tr) continue;
+                const containers = tr.querySelectorAll('.cell-container');
+                for (let c = minC; c <= maxC; c++) {
+                    const td = containers[c];
+                    if (td) td.classList.add('selected-cell');
+                }
+            }
+        }
+
+        function clearSelection() {
+            document.querySelectorAll('.selected-cell').forEach(el => el.classList.remove('selected-cell'));
+        }
+
+        window.addEventListener('mouseup', () => {
+            isSelecting = false;
+        });
+
+        // Copy range
+        document.addEventListener('copy', (e) => {
+            // If user is selecting text inside a contenteditable cell, let native copy handle it
+            const activeEl = document.activeElement;
+            if (activeEl && activeEl.isContentEditable && window.getSelection().toString().length > 0) {
+                return;
+            }
+
+            const minR = Math.min(selectionStart.r, selectionEnd.r);
+            const maxR = Math.max(selectionStart.r, selectionEnd.r);
+            const minC = Math.min(selectionStart.c, selectionEnd.c);
+            const maxC = Math.max(selectionStart.c, selectionEnd.c);
+
+            let copyText = '';
+            for (let r = minR; r <= maxR; r++) {
+                const tr = gridBody.children[r];
+                if (!tr) continue;
+                let rowData = [];
+                const containers = tr.querySelectorAll('.cell-container');
+                for (let c = minC; c <= maxC; c++) {
+                    const container = containers[c];
+                    const input = container.querySelector('.cell-input, .cell-select');
+                    const editorEl = container.querySelector('.ace-cell-editor');
+
+                    let rawVal = '';
+                    if (input) {
+                        rawVal = input.value || input.innerText;
+                    } else if (editorEl) {
+                        const rowIdx = parseInt(editorEl.dataset.row);
+                        if (rowAceEditors[rowIdx]) rawVal = rowAceEditors[rowIdx].getValue();
+                    }
+
+                    // Escape multiline for TSV
+                    if (rawVal.includes('\n') || rawVal.includes('\t') || rawVal.includes('"')) {
+                        rawVal = `"${rawVal.replace(/"/g, '""')}"`;
+                    }
+                    rowData.push(rawVal);
+                }
+                copyText += rowData.join('\t') + '\n';
+            }
+
+            if (copyText.trim()) {
+                e.clipboardData.setData('text/plain', copyText.trim());
+                e.preventDefault();
+                showToast('Architect Range Copied');
+            }
+        });
+
+        function handleCellPaste(e) {
+            const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+            // If pasting a multi-column/multi-row tab-delimited table from Excel
+            if (text.includes('\t')) {
+                e.preventDefault();
+                handleTablePaste(text, e.target);
+            }
+            // Otherwise, for normal multiline text within a cell, let standard paste happen so newlines are preserved!
+        }
+
+        function handleTablePaste(text, targetInput) {
+            // Parse TSV rows respecting quotes for multiline cells
+            const rows = parseTSV(text);
+            const targetContainer = targetInput.closest('.cell-container');
+            const startR = parseInt(targetContainer.dataset.row);
+            const startC = parseInt(targetContainer.dataset.col);
+
+            rows.forEach((rowCols, rOffset) => {
+                const targetR = startR + rOffset;
+                if (!gridBody.children[targetR]) addRow();
+
+                const tr = gridBody.children[targetR];
+                rowCols.forEach((colText, cOffset) => {
+                    const targetC = startC + cOffset;
+                    const containers = tr.querySelectorAll('.cell-container');
+                    if (containers[targetC]) {
+                        const input = containers[targetC].querySelector('.cell-input');
+                        const select = containers[targetC].querySelector('.cell-select');
+                        const editorEl = containers[targetC].querySelector('.ace-cell-editor');
+
+                        if (input) input.innerText = colText;
+                        if (editorEl) {
+                            const r = parseInt(editorEl.dataset.row);
+                            if (rowAceEditors[r]) rowAceEditors[r].setValue(colText, -1);
+                        }
+                        if (select) {
+                            const val = colText.trim();
+                            const option = Array.from(select.options).find(o => o.value.toLowerCase() === val.toLowerCase());
+                            if (option) {
+                                select.value = option.value;
+                            } else if (val) {
+                                if (!exams.sections.includes(val)) {
+                                    exams.sections.push(val);
+                                    updateAllDropdowns(val);
+                                }
+                                select.value = val;
+                            }
+                        }
+                    }
+                });
+            });
+
+            validateRealtime();
+        }
+
+        // TSV parser that handles multiline quotes
+        function parseTSV(tsv) {
+            const rows = [];
+            let currentRow = [];
+            let currentField = '';
+            let insideQuotes = false;
+
+            for (let i = 0; i < tsv.length; i++) {
+                const char = tsv[i];
+                const nextChar = tsv[i + 1];
+
+                if (insideQuotes) {
+                    if (char === '"' && nextChar === '"') {
+                        currentField += '"';
+                        i++;
+                    } else if (char === '"') {
+                        insideQuotes = false;
+                    } else {
+                        currentField += char;
+                    }
+                } else {
+                    if (char === '"') {
+                        insideQuotes = true;
+                    } else if (char === '\t') {
+                        currentRow.push(currentField);
+                        currentField = '';
+                    } else if (char === '\r') {
+                        // ignore
+                    } else if (char === '\n') {
+                        currentRow.push(currentField);
+                        rows.push(currentRow);
+                        currentRow = [];
+                        currentField = '';
+                    } else {
+                        currentField += char;
+                    }
+                }
+            }
+            if (currentField || currentRow.length > 0) {
+                currentRow.push(currentField);
+                rows.push(currentRow);
+            }
+            return rows;
+        }
+
+        function validateRealtime() {
+            Array.from(gridBody.children).forEach((tr, rIdx) => {
+                const title = tr.querySelector('[data-key="title"]').innerText.trim();
+                const text = tr.querySelector('[data-key="text"]').innerText.trim();
+                const statusCell = tr.lastElementChild;
+
+                if (title !== '' || text !== '') {
+                    const inputs = Array.from(tr.querySelectorAll('.cell-input'));
+                    const select = tr.querySelector('.cell-select');
+                    const data = {};
+                    inputs.forEach(i => data[i.dataset.key] = i.innerText.trim());
+                    data.section = select ? select.value : 'General';
+
+                    const errors = [];
+                    if (!data.title) errors.push('Title missing');
+                    if (!data.text) errors.push('Question statement missing');
+                    if (!data.opt1 || !data.opt2) errors.push('Min 2 choices needed');
+
+                    if (includeCodeBox) {
+                        const codeVal = rowAceEditors[rIdx]
+                            ? rowAceEditors[rIdx].getValue().trim()
+                            : (data.codeSnippet || '').trim();
+
+                        if (!codeVal) {
+                            errors.push('Code Snippet missing');
+                        }
+                    }
+
+                    if (!data.answer) {
+                        errors.push('Correct Ans missing');
+                    } else {
+                        const ansInt = parseInt(data.answer);
+                        if (isNaN(ansInt) || ansInt < 1 || ansInt > 4) {
+                            errors.push('Correct Ans must be 1-4');
+                        }
+                    }
+
+                    if (!data.marks) {
+                        errors.push('Marks missing');
+                    } else {
+                        const marksInt = parseInt(data.marks);
+                        if (isNaN(marksInt) || marksInt < 1) {
+                            errors.push('Marks must be positive number');
+                        }
+                    }
+
+                    if (errors.length > 0) {
+                        statusCell.innerHTML = `<span class="status-badge status-error" title="${errors.join(', ')}">Errors (${errors.length})</span>`;
+                    } else {
+                        statusCell.innerHTML = `<span class="status-badge status-valid">Valid</span>`;
+                    }
+                } else {
+                    statusCell.innerHTML = `<span class="status-badge">Empty</span>`;
+                }
+            });
+            updateCounter();
+        }
+
+        function updateCounter() {
+            let active = 0;
+            Array.from(gridBody.children).forEach(tr => {
+                const title = tr.querySelector('[data-key="title"]').innerText.trim();
+                const text = tr.querySelector('[data-key="text"]').innerText.trim();
+                if (title !== '' || text !== '') active++;
+            });
+            document.getElementById('rowCounter').innerText = `${active} Questions Detected in Large MCQ Range.`;
+        }
+
+        function clearTable() {
+            showConfirmModal('Wipe Drafting Matrix', 'This will erase all unsynced data from your current grid session. This action is irreversible.', () => {
+                gridBody.innerHTML = '';
+                initGrid();
+                updateCounter();
+                localStorage.removeItem(DRAFT_STORAGE_KEY); // Clear saved draft
+                showToast('Large MCQ Matrix Cleared');
+            });
+        }
+
+        function goBack() {
+            window.location.href = './exam-creator.html';
+        }
+
+        function showProcessing() {
+            document.getElementById('loader').style.display = 'flex';
+        }
+
+        function hideProcessing() {
+            document.getElementById('loader').style.display = 'none';
+        }
+
+        function closeValidationErrorModal() {
+            const summary = document.getElementById('errorSummary');
+            if (summary) {
+                summary.style.display = 'none';
+                summary.innerHTML = '';
+            }
+        }
+
+        function validateAndSave() {
+            const rows = Array.from(gridBody.children);
+            const validQuestions = [];
+            const errorsAtRows = [];
+
+            let foundValid = false;
+            rows.forEach((tr, index) => {
+                const title = tr.querySelector('[data-key="title"]').innerText.trim();
+                const text = tr.querySelector('[data-key="text"]').innerText.trim();
+                if (title === '' && text === '') return;
+
+                const inputs = Array.from(tr.querySelectorAll('.cell-input'));
+                const select = tr.querySelector('.cell-select');
+                const data = {};
+                inputs.forEach(i => data[i.dataset.key] = i.innerText.trim());
+                data.section = select ? select.value : (exams.sections[0] || 'General');
+
+                let rowErrors = [];
+                if (!data.title) rowErrors.push('Title');
+                if (!data.text) rowErrors.push('Question Text');
+                if (!data.opt1) rowErrors.push('Option 1');
+                if (!data.opt2) rowErrors.push('Option 2');
+
+                const ans = parseInt(data.answer);
+                if (isNaN(ans) || ans < 1 || ans > 4) rowErrors.push('Ans (1-4)');
+
+                const marksInt = parseInt(data.marks);
+                if (isNaN(marksInt) || marksInt <= 0) rowErrors.push('Marks');
+
+                if (rowErrors.length > 0) {
+                    errorsAtRows.push(`Row ${index + 1}: Missing or invalid: ${rowErrors.join(', ')}`);
+                } else {
+                    const options = [data.opt1, data.opt2];
+                    if (data.opt3) options.push(data.opt3);
+                    if (data.opt4) options.push(data.opt4);
+
+                    if (!options[ans - 1]) {
+                        rowErrors.push(`Selected answer option does not exist`);
+                        return;
+                    }
+                    const correctlyMappedAnswer = options[ans - 1];
+
+                    // Format multiline question statement & optional code snippet
+                    let formattedStatement = data.text.split('\n').map(l => `<p>${escapeHtml(l)}</p>`).join('');
+                    if (includeCodeBox) {
+                        const codeVal = rowAceEditors[index] ? rowAceEditors[index].getValue().trim() : (data.codeSnippet || '');
+                        if (codeVal) {
+                            formattedStatement += `<div style="margin: 10px 0;"><pre style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:4px; padding:10px 14px; font-family:Consolas, monospace; font-size:13px; margin:0; white-space:pre-wrap; display:block;">${escapeHtml(codeVal)}</pre></div>`;
+                        }
+                    }
+
+                    const q = {
+                        id: 'mcq_' + Date.now() + Math.random().toString(36).substr(2, 5),
+                        source: 'exam',
+                        type: 'mcq',
+                        heading: data.title,
+                        title: formattedStatement,
+                        formattedStatement: formattedStatement, // Store formatted statement here
+                        options: options,
+                        correctAnswer: correctlyMappedAnswer,
+                        marks: marksInt,
+                        section: data.section,
+                        timer: 0,
+                        teacherNotes: 'Imported via Exam Large MCQ Architect'
+                    };
+                    validQuestions.push(q);
+                    foundValid = true;
+                }
+            });
+
+            if (errorsAtRows.length > 0) {
+                const summary = document.getElementById('errorSummary');
+                summary.innerHTML = `<div class="error-modal-card"><h2 id="errorSummaryTitle" class="error-modal-title">Please fix these errors</h2><p>Complete the required fields before synchronizing questions.</p><ul class="error-modal-list">${errorsAtRows.map(error => `<li>${error}</li>`).join('')}</ul><button type="button" class="error-modal-close" onclick="closeValidationErrorModal()">Close</button></div>`;
+                summary.style.display = 'flex';
+                hideProcessing(); // Ensure loader is hidden on validation errors
+                return;
+            }
+
+            if (!foundValid) {
+                showToast('No active questions found to save!');
+                hideProcessing(); // Ensure loader is hidden if no valid questions
+                return;
+            }
+
+            showProcessing();
+            setTimeout(() => {
+                try {
+                    if (!exams) exams = { questions: [], sections: ['General'], title: '' };
+                    if (!exams.questions) exams.questions = [];
+                    if (!exams.sections) exams.sections = ['General'];
+
+                    validQuestions.forEach(q => {
+                        if (!exams.sections.includes(q.section)) exams.sections.push(q.section);
+                        exams.questions.push(q);
+                        if (typeof db !== 'undefined' && db.addToQuestionPool) db.addToQuestionPool(q);
+                    });
+
+                    localStorage.setItem('TESTPAD_creator_temp', JSON.stringify(exams));
+                    localStorage.removeItem(DRAFT_STORAGE_KEY);
+                    showToast(`Successfully synchronized ${validQuestions.length} Large MCQs to Exam Creator!`);
+                    setTimeout(() => { window.location.href = './exam-creator.html'; }, 1500);
+                } finally {
+                    hideProcessing();
+                }
+            }, 1000);
+        }
+
+        function showConfirmModal(title, desc, onConfirm) {
+            const overlay = document.getElementById('customModalOverlay');
+            overlay.innerHTML = `
+                <div class="modal-card">
+                    <div class="modal-header">CONFIRM ACTION</div>
+                    <div class="modal-body">
+                        <div style="font-weight:bold; margin-bottom:10px;">${title}</div>
+                        <div>${desc}</div>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn" id="modalCancelBtn">Cancel</button>
+                        <button class="btn btn-primary" id="modalConfirmBtn">Proceed</button>
+                    </div>
+                </div>
+            `;
+            overlay.style.display = 'flex';
+            document.getElementById('modalCancelBtn').onclick = () => { overlay.style.display = 'none'; };
+            document.getElementById('modalConfirmBtn').onclick = () => { onConfirm(); overlay.style.display = 'none'; };
+        }
+
+        function showPromptModal(title, desc, onConfirm) {
+            const overlay = document.getElementById('customModalOverlay');
+            overlay.innerHTML = `
+                <div class="modal-card">
+                    <div class="modal-header">INPUT REQUIRED</div>
+                    <div class="modal-body">
+                        <div style="font-weight:bold; margin-bottom:10px;">${title}</div>
+                        <div style="margin-bottom:15px;">${desc}</div>
+                        <input type="text" id="modalPromptInput" style="width:100%; padding:8px; border:1px solid #ccc; font-size:13.5px; box-sizing:border-box; font-family:var(--font-family);" placeholder="Type value here...">
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn" id="modalCancelBtn">Cancel</button>
+                        <button class="btn btn-primary" id="modalConfirmBtn">Save</button>
+                    </div>
+                </div>
+            `;
+            overlay.style.display = 'flex';
+            const input = document.getElementById('modalPromptInput');
+            input.focus();
+
+            const submitPrompt = () => {
+                onConfirm(input.value);
+                overlay.style.display = 'none';
+            };
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    submitPrompt();
+                } else if (e.key === 'Escape') {
+                    onConfirm(null);
+                    overlay.style.display = 'none';
+                }
+            });
+
+            document.getElementById('modalCancelBtn').onclick = () => { onConfirm(null); overlay.style.display = 'none'; };
+            document.getElementById('modalConfirmBtn').onclick = submitPrompt;
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = msg;
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 3000);
+        }
+
+        function initResizableColumns() {
+            const table = document.querySelector('.grid-wrapper table');
+            const ths = table.querySelectorAll('thead th');
+
+            ths.forEach((th, index) => {
+                if (index === ths.length - 1 || th.querySelector('.col-resizer')) return;
+
+                th.classList.add('resizable-th');
+                const resizer = document.createElement('div');
+                resizer.className = 'col-resizer';
+                th.appendChild(resizer);
+
+                let startX, startWidth;
+
+                resizer.addEventListener('mousedown', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    startX = e.pageX;
+                    startWidth = th.offsetWidth;
+                    resizer.classList.add('resizing');
+                    document.body.style.cursor = 'col-resize';
+                    document.body.style.userSelect = 'none';
+
+                    const onMouseMove = (moveEvent) => {
+                        const diffX = moveEvent.pageX - startX;
+                        const newWidth = Math.max(45, startWidth + diffX);
+                        th.style.width = newWidth + 'px';
+                        th.style.minWidth = newWidth + 'px';
+                    };
+
+                    const onMouseUp = () => {
+                        resizer.classList.remove('resizing');
+                        document.body.style.cursor = '';
+                        document.body.style.userSelect = '';
+                        window.removeEventListener('mousemove', onMouseMove);
+                        window.removeEventListener('mouseup', onMouseUp);
+                    };
+
+                    window.addEventListener('mousemove', onMouseMove);
+                    window.addEventListener('mouseup', onMouseUp);
+                });
+            });
+        }
+
+        initGrid();
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && e.key === 'V') {
+                e.preventDefault();
+                handleBulkPaste();
+                return;
+            }
+
+            if (e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+                autoSave();
+                showToast('Draft saved manually!');
+            }
+
+            const isInput = e.target.classList.contains('cell-input');
+            const isSelect = e.target.classList.contains('cell-select');
+            if (!isInput && !isSelect) return;
+
+            const r = parseInt(e.target.dataset.row);
+            const c = parseInt(e.target.dataset.col);
+
+            if (e.shiftKey && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+                e.preventDefault();
+                if (e.key === 'ArrowUp') selectionEnd.r = Math.max(0, selectionEnd.r - 1);
+                if (e.key === 'ArrowDown') selectionEnd.r = Math.min(gridBody.children.length - 1, selectionEnd.r + 1);
+                if (e.key === 'ArrowLeft') selectionEnd.c = Math.max(0, selectionEnd.c - 1);
+                if (e.key === 'ArrowRight') selectionEnd.c = Math.min(headers.length - 1, selectionEnd.c + 1);
+                updateSelectionStyles();
+                return;
+            }
+        });
+
+        function selectColumn(colIndex) {
+            selectionStart = { r: 0, c: colIndex };
+            selectionEnd = { r: gridBody.children.length - 1, c: colIndex };
+            updateSelectionStyles();
+            showToast(`Column ${headers[colIndex].toUpperCase()} Selected. Right-click to fill.`);
+        }
+
+        function updateAceEditorMode() {
+            Object.values(rowAceEditors).forEach(editor => {
+                editor.session.setMode(getAceModeForLang(selectedCodeLang));
+            });
+        }
+    </script>
+    <div id="customModalOverlay"></div>
+    <div id="toastContainer"></div>
+
+    <!-- Context Menu -->
+    <div id="gridContextMenu" class="context-menu">
+        <div class="context-menu-item" onclick="handleContextMenuAction('copy')">
+            <i class="fas fa-copy"></i> Copy <span style="margin-left:auto; color:#999; font-size:10px;">Ctrl+C</span>
+        </div>
+        <div class="context-menu-item" onclick="handleContextMenuAction('paste')">
+            <i class="fas fa-paste"></i> Paste <span style="margin-left:auto; color:#999; font-size:10px;">Ctrl+V</span>
+        </div>
+        <div class="context-menu-divider"></div>
+        <div class="context-menu-item" onclick="handleContextMenuAction('setValue')" style="font-weight:bold; color: var(--primary);">
+            <i class="fas fa-edit"></i> Set Specific Value...
+        </div>
+        <div class="context-menu-item" onclick="handleContextMenuAction('moveSection')">
+            <i class="fas fa-layer-group"></i> Move to Section...
+        </div>
+        <div class="context-menu-item" onclick="handleContextMenuAction('setMarks')">
+            <i class="fas fa-star"></i> Set Marks...
+        </div>
+        <div class="context-menu-divider"></div>
+        <div class="context-menu-item" onclick="handleContextMenuAction('clear')">
+            <i class="fas fa-eraser"></i> Clear Selection
+        </div>
+    </div>
+
+    <script>
+        const contextMenu = document.getElementById('gridContextMenu');
+
+        document.addEventListener('contextmenu', (e) => {
+            const cell = e.target.closest('.cell-container');
+            if (cell) {
+                e.preventDefault();
+                const row = parseInt(cell.dataset.row);
+                const col = parseInt(cell.dataset.col);
+
+                const minR = Math.min(selectionStart.r, selectionEnd.r);
+                const maxR = Math.max(selectionStart.r, selectionEnd.r);
+                const minC = Math.min(selectionStart.c, selectionEnd.c);
+                const maxC = Math.max(selectionStart.c, selectionEnd.c);
+
+                if (row < minR || row > maxR || col < minC || col > maxC) {
+                    selectionStart = { r: row, c: col };
+                    selectionEnd = { r: row, c: col };
+                    updateSelectionStyles();
+                }
+
+                contextMenu.style.top = `${e.clientY}px`;
+                contextMenu.style.left = `${e.clientX}px`;
+                contextMenu.style.display = 'block';
+            } else {
+                contextMenu.style.display = 'none';
+            }
+        });
+
+        document.addEventListener('click', () => {
+            contextMenu.style.display = 'none';
+        });
+
+        async function handleContextMenuAction(action) {
+            contextMenu.style.display = 'none';
+            const minR = Math.min(selectionStart.r, selectionEnd.r);
+            const maxR = Math.max(selectionStart.r, selectionEnd.r);
+            const minC = Math.min(selectionStart.c, selectionEnd.c);
+            const maxC = Math.max(selectionStart.c, selectionEnd.c);
+
+            switch(action) {
+                case 'copy':
+                    document.execCommand('copy');
+                    break;
+                case 'paste':
+                    const startCell = gridBody.children[minR].querySelectorAll('.cell-container')[minC];
+                    const input = startCell.querySelector('.cell-input');
+                    if (input) {
+                        input.focus();
+                        try {
+                            const text = await navigator.clipboard.readText();
+                            handleTablePaste(text, input);
+                        } catch (err) {
+                            showToast("Paste failed: Browser permission denied.");
+                        }
+                    }
+                    break;
+                case 'setValue':
+                    showPromptModal('Bulk Architect Action', 'Enter the value to apply to the entire selection:', (val) => {
+                        if (val !== null) {
+                            applyValueToSelection(val);
+                        }
+                    });
+                    break;
+                case 'setMarks':
+                    showPromptModal('Set Marks', 'Enter the marks to apply to the selected rows:', (val) => {
+                        if (val !== null && !isNaN(parseInt(val))) {
+                            applyMarksToSelection(val);
+                        }
+                    });
+                    break;
+                case 'moveSection':
+                    showSectionPickerModal((section) => {
+                        if (section) {
+                            applySectionToSelection(section);
+                        }
+                    });
+                    break;
+                case 'clear':
+                    clearSelectionRange();
+                    break;
+            }
+        }
+
+        function clearSelectionRange() {
+            const minR = Math.min(selectionStart.r, selectionEnd.r);
+            const maxR = Math.max(selectionStart.r, selectionEnd.r);
+            const minC = Math.min(selectionStart.c, selectionEnd.c);
+            const maxC = Math.max(selectionStart.c, selectionEnd.c);
+
+            for (let r = minR; r <= maxR; r++) {
+                const tr = gridBody.children[r];
+                const containers = tr.querySelectorAll('.cell-container');
+                for (let c = minC; c <= maxC; c++) {
+                    const input = containers[c].querySelector('.cell-input');
+                    if (input) input.innerText = '';
+                }
+            }
+            validateRealtime();
+        }
+
+        function applyValueToSelection(val) {
+            const minR = Math.min(selectionStart.r, selectionEnd.r);
+            const maxR = Math.max(selectionStart.r, selectionEnd.r);
+            const minC = Math.min(selectionStart.c, selectionEnd.c);
+            const maxC = Math.max(selectionStart.c, selectionEnd.c);
+
+            for (let r = minR; r <= maxR; r++) {
+                const tr = gridBody.children[r];
+                const containers = tr.querySelectorAll('.cell-container');
+                for (let c = minC; c <= maxC; c++) {
+                    const input = containers[c].querySelector('.cell-input');
+                    const select = containers[c].querySelector('.cell-select');
+                    const editorEl = containers[c].querySelector('.ace-cell-editor');
+
+                    if (input) {
+                        input.innerText = val;
+                    } else if (editorEl) {
+                        const r = parseInt(editorEl.dataset.row);
+                        if (rowAceEditors[r]) rowAceEditors[r].setValue(val, -1);
+                    } else if (select) {
+                        const key = select.dataset.key;
+                        if (key === 'section') {
+                            const trimmed = val.trim();
+                            if (trimmed && !exams.sections.includes(trimmed)) {
+                                exams.sections.push(trimmed);
+                                updateAllDropdowns(trimmed);
+                            }
+                            select.value = trimmed;
+                        } else {
+                            select.value = val;
+                        }
+                    }
+                }
+            }
+            validateRealtime();
+            showToast(`Applied "${val}" to architect range.`);
+        }
+
+        function applySectionToSelection(sectionName) {
+            const minR = Math.min(selectionStart.r, selectionEnd.r);
+            const maxR = Math.max(selectionStart.r, selectionEnd.r);
+
+            for (let r = minR; r <= maxR; r++) {
+                const tr = gridBody.children[r];
+                const select = tr.querySelector('.cell-select');
+                if (select) {
+                    select.value = sectionName;
+                }
+            }
+            validateRealtime();
+            showToast(`Moved selection to ${sectionName}`);
+        }
+
+        function applyMarksToSelection(marksValue) {
+            const minR = Math.min(selectionStart.r, selectionEnd.r);
+            const maxR = Math.max(selectionStart.r, selectionEnd.r);
+
+            for (let r = minR; r <= maxR; r++) {
+                const tr = gridBody.children[r];
+                const marksInput = tr.querySelector('[data-key="marks"]');
+                if (marksInput) {
+                    marksInput.innerText = marksValue;
+                }
+            }
+            validateRealtime();
+            showToast(`Applied ${marksValue} marks to selection`);
+            autoSave();
+        }
+
+        async function handleBulkPaste() {
+            const minR = Math.min(selectionStart.r, selectionEnd.r);
+            const maxR = Math.max(selectionStart.r, selectionEnd.r);
+            const minC = Math.min(selectionStart.c, selectionEnd.c);
+            const maxC = Math.max(selectionStart.c, selectionEnd.c);
+
+            try {
+                const text = await navigator.clipboard.readText();
+                const rows = parseTSV(text);
+
+                for (let r = minR; r <= maxR; r++) {
+                    const tr = gridBody.children[r];
+                    if (!tr) continue;
+                    const containers = tr.querySelectorAll('.cell-container');
+
+                    for (let c = minC; c <= maxC; c++) {
+                        const colText = rows[r - minR] && rows[r - minR][c - minC] !== undefined ? rows[r - minR][c - minC] : '';
+                        const input = containers[c].querySelector('.cell-input');
+                        const select = containers[c].querySelector('.cell-select');
+                        const editorEl = containers[c].querySelector('.ace-cell-editor');
+
+                        if (input) {
+                            input.innerText = colText;
+                        } else if (editorEl) {
+                            const row = parseInt(editorEl.dataset.row);
+                            if (rowAceEditors[row]) rowAceEditors[row].setValue(colText, -1);
+                        } else if (select) {
+                            const val = colText.trim();
+                            const option = Array.from(select.options).find(o => o.value.toLowerCase() === val.toLowerCase());
+                            if (option) {
+                                select.value = option.value;
+                            } else if (val) {
+                                if (!exams.sections.includes(val)) {
+                                    exams.sections.push(val);
+                                    updateAllDropdowns(val);
+                                }
+                                select.value = val;
+                            }
+                        }
+                    }
+                }
+                validateRealtime();
+                autoSave();
+                showToast('Bulk paste successful!');
+            } catch (err) {
+                showToast("Bulk paste failed: Browser permission denied or no text in clipboard.");
+            }
+        }
+
+        function showSectionPickerModal(onConfirm) {
+            const overlay = document.getElementById('customModalOverlay');
+            const options = (exams.sections && exams.sections.length > 0 ? exams.sections : ['General'])
+                .map(s => `<option value="${s}">${s}</option>`).join('');
+
+            overlay.innerHTML = `
+                <div class="modal-card">
+                    <div class="modal-header">SELECT DESTINATION SECTION</div>
+                    <div class="modal-body">
+                        <div style="font-weight:bold; margin-bottom:10px;">Bulk Move to Section</div>
+                        <div style="margin-bottom:15px;">Choose the section for all selected questions:</div>
+                        <select id="modalSectionSelect" style="width:100%; padding:8px; border:1px solid #ccc; font-family: var(--font-family);">
+                            ${options}
+                        </select>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn" id="modalCancelBtn">Cancel</button>
+                        <button class="btn btn-primary" id="modalConfirmBtn">Apply Section</button>
+                    </div>
+                </div>
+            `;
+            overlay.style.display = 'flex';
+            document.getElementById('modalCancelBtn').onclick = () => { overlay.style.display = 'none'; };
+            document.getElementById('modalConfirmBtn').onclick = () => {
+                onConfirm(document.getElementById('modalSectionSelect').value);
+                overlay.style.display = 'none';
+            };
+        }
+
+        function showBulkCodeModal() {
+            const overlay = document.getElementById('customModalOverlay');
+            overlay.innerHTML = `
+                <div class="modal-card" style="width: 800px; max-width: 90vw;">
+                    <div class="modal-header">BULK CODE ARCHITECT</div>
+                    <div class="modal-body">
+                        <div style="font-weight:bold; margin-bottom:10px;">Paste Multi-Question Code Sequence</div>
+                        <div style="margin-bottom:12px; font-size:12px; color:#666;">Separate code for each row using <code>//EOC</code>. Example:<br>code for row 1<br>//EOC<br>code for row 2</div>
+                        <div id="bulkAceEditor" style="width:100%; height:400px; border:1px solid #ccc; border-radius:4px;"></div>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn" id="bulkModalCancelBtn">Cancel</button>
+                        <button class="btn btn-primary" id="bulkModalSubmitBtn">Distribute to Matrix</button>
+                    </div>
+                </div>
+            `;
+            overlay.style.display = 'flex';
+
+            const editor = ace.edit("bulkAceEditor");
+            editor.setTheme("ace/theme/chrome");
+            editor.session.setMode(getAceModeForLang(selectedCodeLang));
+            editor.setOptions({
+                fontSize: "13px",
+                showPrintMargin: false,
+                wrap: true
+            });
+
+            document.getElementById('bulkModalCancelBtn').onclick = () => {
+                editor.destroy();
+                overlay.style.display = 'none';
+            };
+
+            document.getElementById('bulkModalSubmitBtn').onclick = () => {
+                const fullCode = editor.getValue();
+                const codeChunks = fullCode.split('//EOC');
+
+                let filledCount = 0;
+                codeChunks.forEach((chunk, index) => {
+                    const cleanChunk = chunk.trim();
+                    if (!cleanChunk) return; // Skip empty chunks
+
+                    if (!gridBody.children[index]) addRow();
+
+                    if (rowAceEditors[index]) {
+                        rowAceEditors[index].setValue(cleanChunk, -1);
+                        filledCount++;
+                    }
+                });
+
+                showToast(`Successfully distributed code to ${filledCount} rows!`);
+                validateRealtime();
+                autoSave();
+                editor.destroy();
+                overlay.style.display = 'none';
+            };
+        }
+    </script>
+</body>
+</html>
+

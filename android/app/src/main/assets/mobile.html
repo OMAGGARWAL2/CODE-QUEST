@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#FFFFFF">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>CQ Mobile</title>
+    <!-- Google Fonts with local fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/png" href="CODEQUEST BOX LOGO.png">
+
+    <!-- Ace Editor (Offline Local) -->
+    <script src="vendor/ace/ace.js"></script>
+    <script src="vendor/ace/ext-language_tools.js"></script>
+
+    <!-- React 18 UMD (Local offline first, CDN fallback) -->
+    <script src="react.production.min.js"></script>
+    <script>
+        if (typeof React === 'undefined') {
+            document.write('<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"><\/script>');
+        }
+    </script>
+
+    <script src="react-dom.production.min.js"></script>
+    <script>
+        if (typeof ReactDOM === 'undefined') {
+            document.write('<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"><\/script>');
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            background-color: #F1F5F9;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hind", sans-serif;
+            color: #0F172A;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            overflow-x: hidden;
+        }
+
+        /* Desktop Container Simulator Header */
+        .simulator-bar {
+            width: 100%;
+            background: #FFFFFF;
+            border-bottom: 1px solid #E2E8F0;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #475569;
+            z-index: 1000;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+        }
+
+        .sim-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sim-tag {
+            background: #DE5B2B;
+            color: #FFF;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+
+        .sim-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .sim-btn {
+            background: #F8FAFC;
+            border: 1px solid #CBD5E1;
+            color: #1E293B;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .sim-btn:hover {
+            background: #E2E8F0;
+            color: #0F172A;
+        }
+
+        .sim-btn-orange {
+            background: #DE5B2B;
+            color: #FFF;
+            border: none;
+        }
+
+        .sim-btn-orange:hover {
+            background: #EA580C;
+            color: #FFF;
+        }
+
+        .app-wrapper {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 20px 0;
+        }
+
+        /* Mobile Device Frame styling for desktop */
+        .device-frame {
+            width: 420px;
+            max-width: 100%;
+            min-height: 880px;
+            background: #FFFFFF;
+            border-radius: 44px;
+            border: 10px solid #1E293B;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .device-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 22px;
+            background: #1E293B;
+            border-bottom-left-radius: 14px;
+            border-bottom-right-radius: 14px;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .notch-camera {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #0B0F19;
+            box-shadow: inset 0 0 2px #DE5B2B;
+        }
+
+        /* Full width edge-to-edge mode on real mobile devices or Android WebView */
+        @media (max-width: 600px) {
+            .simulator-bar {
+                display: none;
+            }
+
+            .app-wrapper {
+                padding: 0;
+            }
+
+            .device-frame {
+                border: none;
+                border-radius: 0;
+                box-shadow: none;
+                width: 100%;
+                min-height: 100vh;
+            }
+
+            .device-notch {
+                display: none;
+            }
+        }
+
+        /* Proper HTML rendering for Quill/createDSA problem descriptions */
+        .cq-html-desc {
+            font-size: 14px;
+            line-height: 1.65;
+            color: #1E293B;
+            word-break: break-word;
+        }
+        .cq-html-desc p {
+            margin-bottom: 10px;
+        }
+        .cq-html-desc span {
+            color: inherit !important;
+            background-color: transparent !important;
+        }
+        .cq-html-desc pre,
+        .cq-html-desc pre.ql-syntax {
+            background: #0F172A;
+            color: #E2E8F0;
+            padding: 12px;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', Consolas, monospace;
+            font-size: 12.5px;
+            line-height: 1.5;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            margin: 8px 0 12px 0;
+            border: 1px solid #1E293B;
+        }
+        .cq-html-desc code {
+            background: #F1F5F9;
+            color: #D92D20;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12.5px;
+        }
+        .cq-html-desc ul, .cq-html-desc ol {
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* Blue-Black Ace Editor Styling */
+        .cq-ace-wrap .ace_editor {
+            background-color: #091021 !important;
+            color: #E2E8F0 !important;
+            font-family: 'JetBrains Mono', Consolas, monospace !important;
+        }
+        .cq-ace-wrap .ace_gutter {
+            background-color: #060B17 !important;
+            color: #64748B !important;
+            border-right: 1px solid #1E293B !important;
+        }
+        .cq-ace-wrap .ace_active-line {
+            background-color: rgba(56, 189, 248, 0.08) !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Simulator Controls (when previewed on desktop) -->
+    <div class="simulator-bar">
+        <div class="sim-left">
+            <span class="sim-tag">MOBILE APP</span>
+            <span>CodeQuest Mobile Platform • All Modules Active</span>
+        </div>
+        <div class="sim-actions">
+            <a href="cq.apk" download="cq.apk" class="sim-btn sim-btn-orange">📥 Download cq.apk</a>
+            <button class="sim-btn" onclick="toggleFrame()">Toggle Phone Frame</button>
+            <button class="sim-btn" onclick="window.location.href='studentindex.html'">Desktop Portal →</button>
+        </div>
+    </div>
+
+    <div class="app-wrapper">
+        <div class="device-frame" id="deviceFrame">
+            <div class="device-notch">
+                <div class="notch-camera"></div>
+            </div>
+            <div id="root">
+                <!-- Fallback Loading State -->
+                <div
+                    style="min-height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #64748B; background: #FFFFFF;">
+                    <div style="font-size: 32px; font-weight: 900; color: #DE5B2B;">&lt;CQ/&gt;</div>
+                    <div style="font-size: 14px; font-weight: 600; color: #0F172A;">Loading CodeQuest Mobile...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cloud Sync & Pre-compiled Standalone Bundle (cache-busted) -->
+    <script src="client/cloud-session.js"></script>
+    <script src="client/cloud-records.js"></script>
+    <script src="app.bundle.js?v=20261127_ace"></script>
+
+    <script>
+        // Mount App once bundle is loaded
+        (function () {
+            function mount() {
+                try {
+                    var AppComponent = window.App || (typeof App !== 'undefined' ? App : null);
+                    if (!AppComponent) {
+                        throw new Error("App component not found in bundle");
+                    }
+                    if (!window.ReactDOM || !window.React) {
+                        throw new Error("React or ReactDOM library is missing");
+                    }
+                    var rootEl = document.getElementById('root');
+                    var root = ReactDOM.createRoot(rootEl);
+                    root.render(React.createElement(AppComponent));
+                } catch (err) {
+                    console.error("Mount error:", err);
+                    var rootEl = document.getElementById('root');
+                    if (rootEl) {
+                        rootEl.innerHTML = `
+                            <div style="padding: 40px; text-align: center; color: #DE5B2B;">
+                                <h3>Failed to load CodeQuest</h3>
+                                <p style="color: #94A3B8; font-size: 13px; margin-top: 8px;">${err.message}</p>
+                            </div>
+                        `;
+                    }
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', mount);
+            } else {
+                mount();
+            }
+        })();
+
+        function toggleFrame() {
+            var frame = document.getElementById('deviceFrame');
+            if (frame.style.border === 'none') {
+                frame.style.border = '10px solid #1E293B';
+                frame.style.borderRadius = '44px';
+                frame.style.maxWidth = '420px';
+            } else {
+                frame.style.border = 'none';
+                frame.style.borderRadius = '0';
+                frame.style.maxWidth = '100%';
+            }
+        }
+    </script>
+</body>
+
+</html>

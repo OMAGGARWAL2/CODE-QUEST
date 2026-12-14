@@ -1550,11 +1550,11 @@
 
             let res = db.startAttempt(exam.id, user.id);
 
-            // Allow resuming, but a finished attempt cannot be re-started
+            // Allow resuming or re-attempting if an attempt already exists
             if (!res.success && res.existingAttempt) {
-                if (res.existingAttempt.status === 'submitted' || res.existingAttempt.status === 'reviewed' || res.existingAttempt.status === 'completed') {
-                    window.location.href = './Secondattemptnotallowed.html?examId=' + encodeURIComponent(exam.id);
-                    return;
+                if (res.existingAttempt.status === 'submitted' || res.existingAttempt.status === 'reviewed') {
+                    // Start a fresh re-attempt
+                    res = db.startAttempt(exam.id, user.id, true);
                 } else {
                     // Resume in-progress attempt
                     res.success = true;
@@ -1698,34 +1698,13 @@
             renderExams(filtered, 'competitiveExamGrid', 'competitiveExamCount');
         }
 
-        const sampleCourses = [
-            {
-                id: 'c1',
-                title: '24CSE0101-Problem Solving Using Python Programming-1stSem-2024',
-                sectionsCount: 7,
-                progress: 100
-            },
-            {
-                id: 'c2',
-                title: '24CSE0102-Front End Engineering-I-1st Sem-2024',
-                sectionsCount: 13,
-                progress: 57
-            },
-            {
-                id: 'c3',
-                title: '24CSE0208-Data Structures using Object Oriented Programming-2024-CSE-3Sem',
-                sectionsCount: 10,
-                progress: 0
-            }
-        ];
-
         let baseCoursesList = [];
 
         function renderCourses(courses) {
             const grid = document.getElementById('courseGrid');
             const countSpan = document.getElementById('courseCount');
 
-            const displayCourses = (courses && courses.length > 0) ? courses : sampleCourses;
+            const displayCourses = courses || [];
             baseCoursesList = displayCourses;
             countSpan.textContent = `(${displayCourses.length})`;
 
@@ -1736,7 +1715,7 @@
 
             grid.innerHTML = displayCourses.map(c => {
                 const title = c.title || c.name || 'Learning Module';
-                const sectionsText = `${c.sectionsCount || c.modules?.length || (c.id === 'c2' ? 13 : (c.id === 'c3' ? 10 : 7))} Sections`;
+                const sectionsText = `${c.sectionsCount || c.modules?.length || 0} Sections`;
                 const progressVal = c.progress !== undefined ? c.progress : 0;
                 const safeTitle = title.replace(/"/g, '&quot;');
 
@@ -1782,7 +1761,7 @@
             }
             grid.innerHTML = filtered.map(c => {
                 const title = c.title || c.name || 'Learning Module';
-                const sectionsText = `${c.sectionsCount || c.modules?.length || (c.id === 'c2' ? 13 : (c.id === 'c3' ? 10 : 7))} Sections`;
+                const sectionsText = `${c.sectionsCount || c.modules?.length || 0} Sections`;
                 const progressVal = c.progress !== undefined ? c.progress : 0;
                 const safeTitle = title.replace(/"/g, '&quot;');
 
@@ -1907,12 +1886,6 @@
             }
             else {
                 if (examStatus === 'ended') return showToast("This test has already ended.", "error");
-                // Block re-starting a finished attempt (second attempt not allowed)
-                const existing = db.getAttemptHistory(user.id, examId).find(a => a.status === 'submitted' || a.status === 'reviewed' || a.status === 'completed');
-                if (existing) {
-                    location.href = `./Secondattemptnotallowed.html?examId=${encodeURIComponent(examId)}`;
-                    return;
-                }
                 // Quick start new attempt
                 const res = db.startAttempt(examId, user.id, true);
                 if (res.success || res.attempt) {

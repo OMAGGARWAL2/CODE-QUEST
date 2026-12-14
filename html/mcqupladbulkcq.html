@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CQ - Bulk Course MCQ Upload</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link rel="icon" type="image/svg+xml" href="CODEQUEST BOX LOGO.svg">
+    <style>
+        :root {
+            --primary: #10a37f;
+            --primary-dark: #0c7f63;
+            --primary-light: #e6f7f1;
+            --erp-bg: #F4F5F7;
+            --erp-border: #E4E7EC;
+            --erp-text: #101828;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--erp-bg);
+            font-family: Tahoma, Arial, sans-serif;
+            color: var(--erp-text);
+            font-size: 12px;
+        }
+
+        /* ERP Topbar */
+        .erp-topbar {
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0 20px;
+            font-size: 11px;
+            height: 35px;
+            gap: 15px;
+        }
+
+        .erp-container {
+            max-width: 1400px;
+            margin: 10px auto;
+            background: white;
+            border: 1px solid #ccc;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            min-height: 85vh;
+        }
+
+        .breadcrumb {
+            font-size: 10px;
+            margin-bottom: 8px;
+            color: var(--primary);
+            text-transform: uppercase;
+        }
+
+        .erp-section-title {
+            background: var(--primary-light);
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid var(--erp-border);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tools-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* Course chip */
+        .course-chip {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.4);
+            padding: 3px 10px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        /* Grid Wrapper and Table */
+        .grid-wrapper {
+            border: 1px solid var(--erp-border);
+            overflow: auto;
+            max-height: calc(100vh - 230px);
+            background: #fff;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            table-layout: auto;
+        }
+
+        th {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-weight: bold;
+            padding: 6px 10px;
+            text-align: left;
+            border: 1px solid var(--erp-border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            font-size: 11px;
+        }
+
+        td {
+            border: 1px solid #ddd;
+            padding: 0;
+            height: 30px;
+            vertical-align: middle;
+        }
+
+        .row-num {
+            background: #f0f0f0;
+            font-size: 10px;
+            color: #777;
+            text-align: center;
+            width: 40px;
+            border-right: 1px solid var(--erp-border);
+        }
+
+        .cell-input {
+            width: 100%;
+            height: 100%;
+            padding: 0 8px;
+            border: none;
+            outline: none;
+            display: flex;
+            align-items: center;
+            font-size: 12px;
+            color: #444;
+            white-space: nowrap;
+            overflow: hidden;
+            background: transparent;
+        }
+
+        .cell-input:focus {
+            background: #fff;
+            box-shadow: inset 0 0 0 1px var(--primary);
+            z-index: 5;
+        }
+
+        .cell-select {
+            width: 100%;
+            height: 100%;
+            border: none;
+            outline: none;
+            padding: 0 6px;
+            font-size: 11px;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: 2px;
+            font-weight: bold;
+            background: #eee;
+            color: #999;
+        }
+        .status-valid { background: #d4edda; color: #155724; }
+        .status-error { background: #f8d7da; color: #721c24; }
+
+        /* Buttons */
+        .btn {
+            padding: 4px 12px;
+            border: 1px solid #ccc;
+            border-radius: 2px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #f5f5f5;
+            color: #333;
+            font-family: inherit;
+        }
+        .btn:hover { background: #ececec; }
+        .btn-primary { background: var(--primary); color: white; border-color: var(--primary-dark); }
+        .btn-primary:hover { opacity: 0.9; background: var(--primary); }
+        .btn-excel { background: #1d6f42; color: white; border-color: #155d35; }
+        .btn-excel:hover { opacity: 0.9; background: #1d6f42; }
+
+        .selected-cell { background: var(--primary-light) !important; box-shadow: inset 0 0 0 1px var(--primary); }
+        [contenteditable=true]:empty:before { content: attr(data-placeholder); color: #ccc; font-style: italic; font-size: 10px; }
+
+        #customModalOverlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); display: none; justify-content: center; align-items: center; z-index: 10000; }
+        .modal-card { background: #fff; width: 450px; border: 1px solid #666; box-shadow: 0 5px 25px rgba(0,0,0,0.3); }
+        .modal-header { background: var(--primary); color: white; padding: 6px 12px; font-weight: bold; font-size: 11px; }
+        .modal-body { padding: 20px; font-size: 12px; }
+        .modal-actions { background: #f5f5f5; padding: 8px 12px; display: flex; gap: 8px; justify-content: flex-end; border-top: 1px solid #ddd; }
+
+        #toastContainer { position: fixed; bottom: 20px; left: 20px; z-index: 11000; display: flex; flex-direction: column; gap: 5px; }
+        .toast { background: #333; color: #fff; padding: 8px 15px; border-radius: 2px; font-size: 11px; border-left: 4px solid var(--primary); animation: toastSlideIn 0.3s forwards; }
+        @keyframes toastSlideIn { from { transform: translateX(-100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+        #loader { position: fixed; inset: 0; background: rgba(255, 255, 255, 0.7); display: none; justify-content: center; align-items: center; z-index: 12000; font-weight: bold; color: var(--primary); }
+
+        .format-hint {
+            margin-top: 10px;
+            padding: 8px 12px;
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            font-size: 10.5px;
+            color: #475569;
+            line-height: 1.6;
+        }
+        .format-hint b { color: var(--primary-dark); }
+
+        ::selection { background: rgba(16, 163, 127, 0.25) !important; color: inherit; }
+    </style>
+</head>
+<body>
+    <div id="loader"><i class="fas fa-spinner fa-spin"></i> Synchronising with Course Architect...</div>
+
+    <div class="erp-topbar">
+        <div style="margin-right: auto; display: flex; align-items: center; gap: 10px;">
+            <span onclick="goBack()" style="cursor:pointer; display: flex; align-items: center; gap: 5px; font-weight: bold; background: rgba(255,255,255,0.1); padding: 4px 8px; border-radius: 3px;">
+                <i class="fas fa-arrow-left"></i> COURSE ARCHITECT
+            </span>
+            <span style="opacity: 0.8;">| Bulk Course MCQ Upload</span>
+        </div>
+        <span class="course-chip" id="courseChip" title="The course currently open in Course Architect">— no course —</span>
+        <span>CodeQuest &middot; Teacher Portal</span>
+        <i class="fas fa-home" style="cursor:pointer;" title="Return to Dashboard" onclick="location.href='teacherindex.html'"></i>
+        <i class="fas fa-sign-out-alt" style="cursor:pointer;" title="Sign Out" onclick="location.href='firstpage.html'"></i>
+    </div>
+
+    <div class="erp-container">
+        <div class="breadcrumb">Home » Course Architect » Bulk MCQ for Course (Excel)</div>
+        <div class="erp-section-title">
+            <div><i class="fas fa-list-check"></i> Course Question Matrix — synced straight into the open course</div>
+            <div class="tools-bar">
+                <button class="btn" onclick="addRow()"><i class="fas fa-plus"></i> Add Row</button>
+                <button class="btn btn-excel" onclick="document.getElementById('xlFile').click()"><i class="fas fa-file-excel"></i> Import Excel / CSV</button>
+                <button class="btn" onclick="downloadTemplate()"><i class="fas fa-download"></i> Excel Template</button>
+                <button class="btn" onclick="clearTable()"><i class="fas fa-trash-alt"></i> Wipe Matrix</button>
+                <button class="btn" onclick="goBack()"><i class="fas fa-undo"></i> Discard</button>
+                <button class="btn btn-primary" onclick="validateAndSync()"><i class="fas fa-cloud-upload-alt"></i> Sync to Course</button>
+            </div>
+        </div>
+        <input type="file" id="xlFile" accept=".csv, .xlsx, .xls" style="display:none;" onchange="importExcel(event)">
+
+        <div id="errorSummary" style="display:none; background:#fff2f2; color:#b91c1c; padding:10px; border:1px solid #fecaca; font-size:11px; margin-bottom:10px;"></div>
+
+        <div class="grid-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:40px;">#</th>
+                        <th onclick="selectColumn(0)" style="cursor:pointer;" title="Click to select column">Lesson Title</th>
+                        <th onclick="selectColumn(1)" style="cursor:pointer; width:280px;" title="Click to select column">Question Content</th>
+                        <th onclick="selectColumn(2)" style="cursor:pointer;" title="Click to select column">Opt 1</th>
+                        <th onclick="selectColumn(3)" style="cursor:pointer;" title="Click to select column">Opt 2</th>
+                        <th onclick="selectColumn(4)" style="cursor:pointer;" title="Click to select column">Opt 3</th>
+                        <th onclick="selectColumn(5)" style="cursor:pointer;" title="Click to select column">Opt 4</th>
+                        <th onclick="selectColumn(6)" style="cursor:pointer; width:60px; text-align:center;" title="Click to select column">Ans</th>
+                        <th onclick="selectColumn(7)" style="cursor:pointer; width:170px;" title="Click to select column">Module</th>
+                        <th style="width:70px; text-align:center;">Status</th>
+                    </tr>
+                </thead>
+                <tbody id="gridBody"></tbody>
+            </table>
+        </div>
+        <div id="rowCounter" style="margin-top:10px; font-size:11px; color:#666;">0 Questions Detected in Matrix.</div>
+
+        <div class="format-hint">
+            <b>Excel / CSV format:</b> columns <b>Title, Question, Option1, Option2, Option3, Option4, Answer, Module</b> (Answer = 1–4, pointing at the option column).
+            First row may be a header — it is detected and skipped automatically. You can also paste straight from Excel into the grid (select a cell, Ctrl+V).
+            <b>Sync to Course</b> appends every valid row as an MCQ lesson to the matching module of the course currently open in
+            <b>Course Architect</b> (<i>current_editing_course</i>) and returns you there.
+        </div>
+    </div>
+
+    <div id="customModalOverlay"></div>
+    <div id="toastContainer"></div>
+
+    <script>
+        const COURSE_KEY = 'current_editing_course';
+        const pageParams = new URLSearchParams(location.search);
+        const requestedCourseId = pageParams.get('courseId') || pageParams.get('id') || '';
+        const requestedModule = pageParams.get('module') || '';
+        const headers = ['title', 'text', 'opt1', 'opt2', 'opt3', 'opt4', 'answer', 'module'];
+        const gridBody = document.getElementById('gridBody');
+        let isSelecting = false;
+        let selectionStart = { r: 0, c: 0 };
+        let selectionEnd = { r: 0, c: 0 };
+
+        // ---- Course (CQCmaker) state — we only READ the module names here; sync writes lessons back ----
+        let courseData = null;
+        function loadCourse() {
+            try {
+                const draft = JSON.parse(localStorage.getItem(COURSE_KEY) || 'null');
+                if (requestedCourseId) {
+                    const candidates = [];
+                    if (draft && draft.id === requestedCourseId) candidates.push(draft);
+                    const snapshots = JSON.parse(localStorage.getItem('CodeQuest_course_snapshots') || '{}');
+                    if (snapshots[requestedCourseId]) candidates.push(snapshots[requestedCourseId]);
+                    const dashboard = JSON.parse(localStorage.getItem('CodeQuest_teacher_courses') || '[]');
+                    const record = dashboard.find(c => c.id === requestedCourseId);
+                    if (record) candidates.push({ ...record, modules: record.modules || record.sections || [], assignments: record.assignments || [] });
+                    candidates.sort((a,b) => new Date(b.updatedAt || b.savedAt || 0) - new Date(a.updatedAt || a.savedAt || 0));
+                    courseData = candidates[0] || null;
+                } else courseData = draft;
+            } catch (e) { courseData = null; }
+            if (!courseData) courseData = { title: 'Untitled Course', modules: [{ title: 'Introduction', lessons: [] }], assignments: [] };
+            if (!courseData.modules || !courseData.modules.length) courseData.modules = [{ title: 'Introduction', lessons: [] }];
+            courseData.id = courseData.id || requestedCourseId || undefined;
+            courseData.modules = (courseData.modules || courseData.sections || []).map(m => ({ ...m, lessons: Array.isArray(m.lessons) ? m.lessons : (Array.isArray(m.items) ? m.items : []) }));
+            const chip = document.getElementById('courseChip');
+            chip.innerHTML = '<i class="fas fa-book-open"></i> ' + escapeHtml(courseData.title || 'Untitled Course');
+        }
+        function moduleNames() { return courseData.modules.map(m => m.title || 'Untitled Module'); }
+
+        function escapeHtml(s) { return (s == null ? '' : String(s)).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+        function initGrid() {
+            loadCourse();
+            for (let i = 0; i < 10; i++) addRow();
+            validateRealtime();
+        }
+
+        function addRow(prefill) {
+            const rowIndex = gridBody.children.length + 1;
+            const tr = document.createElement('tr');
+            const mods = moduleNames();
+
+            const placeholders = {
+                'title': 'Lesson Title',
+                'text': 'Question Content',
+                'opt1': 'Choice 1',
+                'opt2': 'Choice 2',
+                'opt3': 'Choice 3 (Opt)',
+                'opt4': 'Choice 4 (Opt)',
+                'answer': '1 to 4'
+            };
+
+            tr.innerHTML = `
+                <td class="row-num" style="text-align: center; color: #999; font-weight: 600; font-size: 0.75rem; user-select: none;">${rowIndex}</td>
+                ${headers.map((h, i) => {
+                    if (h === 'module') {
+                        return `
+                            <td class="cell-container" data-row="${rowIndex-1}" data-col="${i}">
+                                <select class="cell-select" data-key="${h}" data-row="${rowIndex-1}" data-col="${i}">
+                                    ${mods.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('')}
+                                    <option value="__NEW__" style="font-weight: bold; color: var(--primary-dark);">+ Add New Module...</option>
+                                </select>
+                            </td>
+                        `;
+                    }
+                    return `
+                        <td class="cell-container" data-row="${rowIndex-1}" data-col="${i}">
+                            <div class="cell-input" contenteditable="true" data-key="${h}" data-row="${rowIndex-1}" data-col="${i}" data-placeholder="${placeholders[h] || ''}"></div>
+                        </td>
+                    `;
+                }).join('')}
+                <td style="padding: 10px; text-align: center; user-select: none;"><span class="status-badge">Empty</span></td>
+            `;
+            gridBody.appendChild(tr);
+
+            const inputs = tr.querySelectorAll('.cell-input, .cell-select');
+            inputs.forEach(input => {
+                if (input.classList.contains('cell-input')) {
+                    input.addEventListener('paste', handlePaste);
+                    input.addEventListener('input', validateRealtime);
+                }
+                input.addEventListener('mousedown', startSelection);
+                input.addEventListener('mouseover', updateSelection);
+
+                if (input.dataset.key === 'answer') {
+                    input.addEventListener('keypress', (e) => { if (!/[0-9]/.test(e.key)) e.preventDefault(); });
+                }
+                input.addEventListener('focus', () => clearSelection());
+            });
+
+            const select = tr.querySelector('.cell-select');
+            if (select) {
+                select.addEventListener('change', (e) => {
+                    if (e.target.value === '__NEW__') {
+                        showPromptModal('Create New Course Module', 'A fresh module will be added to the open course.', (newVal) => {
+                            if (newVal && newVal.trim()) {
+                                const trimmed = newVal.trim();
+                                if (!moduleNames().some(m => m.toLowerCase() === trimmed.toLowerCase())) {
+                                    courseData.modules.push({ title: trimmed, lessons: [] });
+                                }
+                                updateAllDropdowns(trimmed);
+                                e.target.value = trimmed;
+                            } else {
+                                e.target.value = moduleNames()[0];
+                            }
+                        });
+                    }
+                    validateRealtime();
+                });
+            }
+
+            // prefill from Excel import
+            if (prefill) {
+                tr.querySelectorAll('.cell-input').forEach(inp => {
+                    const k = inp.dataset.key;
+                    if (prefill[k] != null) inp.innerText = String(prefill[k]);
+                });
+                const sel = tr.querySelector('.cell-select');
+                if (sel && prefill.module) {
+                    const want = String(prefill.module).trim();
+                    if (want && !moduleNames().some(m => m.toLowerCase() === want.toLowerCase())) {
+                        courseData.modules.push({ title: want, lessons: [] });
+                        updateAllDropdowns(want);
+                    }
+                    if (want) sel.value = want;
+                }
+            }
+            updateCounter();
+            return tr;
+        }
+
+        function updateAllDropdowns() {
+            const mods = moduleNames();
+            document.querySelectorAll('.cell-select').forEach(sel => {
+                const currentVal = sel.value;
+                sel.innerHTML = mods.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('') +
+                    `<option value="__NEW__" style="font-weight: bold; color: var(--primary-dark);">+ Add New Module...</option>`;
+                if (currentVal !== '__NEW__' && mods.includes(currentVal)) sel.value = currentVal;
+            });
+        }
+
+        /* ================= Excel / CSV IMPORT ================= */
+        function importExcel(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const wb = XLSX.read(e.target.result, { type: 'binary' });
+                    const ws = wb.Sheets[wb.SheetNames[0]];
+                    const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+                    ingestRows(rows);
+                } catch (err) {
+                    showToast('Could not read that file: ' + err.message);
+                }
+                event.target.value = '';
+            };
+            reader.readAsBinaryString(file);
+        }
+
+        function ingestRows(rows) {
+            if (!rows.length) { showToast('Sheet is empty.'); return; }
+            const norm = s => String(s == null ? '' : s).trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+            const first = rows[0].map(norm);
+            const hasHeader = first.some(c => ['title', 'question', 'option1', 'opt1', 'answer', 'module'].includes(c));
+
+            // map header names -> our keys
+            const colMap = {};
+            if (hasHeader) {
+                rows[0].forEach((h, idx) => {
+                    const c = norm(h);
+                    if (['title', 'lesson', 'lesontitle', 'heading'].includes(c)) colMap.title = idx;
+                    else if (['question', 'questioncontent', 'questiontext', 'text', 'content'].includes(c)) colMap.text = idx;
+                    else if (['option1', 'opt1', 'choice1', 'a'].includes(c)) colMap.opt1 = idx;
+                    else if (['option2', 'opt2', 'choice2', 'b'].includes(c)) colMap.opt2 = idx;
+                    else if (['option3', 'opt3', 'choice3', 'c'].includes(c)) colMap.opt3 = idx;
+                    else if (['option4', 'opt4', 'choice4', 'd'].includes(c)) colMap.opt4 = idx;
+                    else if (['answer', 'ans', 'correct', 'correctanswer'].includes(c)) colMap.answer = idx;
+                    else if (['module', 'section', 'topic'].includes(c)) colMap.module = idx;
+                });
+            }
+
+            const dataRows = hasHeader ? rows.slice(1) : rows;
+            let imported = 0;
+            dataRows.forEach(r => {
+                const get = key => colMap[key] != null ? r[colMap[key]] : (hasHeader ? '' : r[Object.keys(headers).indexOf(key)]);
+                const pre = {
+                    title: hasHeader ? get('title') : r[0],
+                    text: hasHeader ? get('text') : r[1],
+                    opt1: hasHeader ? get('opt1') : r[2],
+                    opt2: hasHeader ? get('opt2') : r[3],
+                    opt3: hasHeader ? get('opt3') : r[4],
+                    opt4: hasHeader ? get('opt4') : r[5],
+                    answer: hasHeader ? get('answer') : r[6],
+                    module: hasHeader ? get('module') : r[7]
+                };
+                if (!String(pre.title).trim() && !String(pre.text).trim()) return;
+                pre.answer = String(pre.answer).trim();
+                addRow(pre);
+                imported++;
+            });
+            validateRealtime();
+            showToast(imported ? `Imported ${imported} questions from the sheet.` : 'No question rows found in the sheet.');
+        }
+
+        function downloadTemplate() {
+            const csv = 'Title,Question,Option1,Option2,Option3,Option4,Answer,Module\n' +
+                'Sample MCQ,Which data structure uses FIFO?,Stack,Queue,Tree,Graph,2,Introduction\n';
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'CQ_course_mcq_template.csv';
+            a.click();
+        }
+
+        /* ================= GRID SELECTION / PASTE ================= */
+        function startSelection(e) {
+            if (e.shiftKey || e.button !== 0) return;
+            isSelecting = true;
+            const target = e.target.closest('.cell-container');
+            if (!target) return;
+            selectionStart = { r: parseInt(target.dataset.row), c: parseInt(target.dataset.col) };
+            selectionEnd = { ...selectionStart };
+            updateSelectionStyles();
+        }
+
+        function updateSelection(e) {
+            if (!isSelecting) return;
+            const target = e.target.closest('.cell-container');
+            if (!target) return;
+            selectionEnd = { r: parseInt(target.dataset.row), c: parseInt(target.dataset.col) };
+            updateSelectionStyles();
+        }
+
+        function updateSelectionStyles() {
+            clearSelection();
+            const minR = Math.min(selectionStart.r, selectionEnd.r), maxR = Math.max(selectionStart.r, selectionEnd.r);
+            const minC = Math.min(selectionStart.c, selectionEnd.c), maxC = Math.max(selectionStart.c, selectionEnd.c);
+            for (let r = minR; r <= maxR; r++) {
+                const tr = gridBody.children[r];
+                if (!tr) continue;
+                const containers = tr.querySelectorAll('.cell-container');
+                for (let c = minC; c <= maxC; c++) { if (containers[c]) containers[c].classList.add('selected-cell'); }
+            }
+        }
+
+        function clearSelection() { document.querySelectorAll('.selected-cell').forEach(el => el.classList.remove('selected-cell')); }
+        window.addEventListener('mouseup', () => { isSelecting = false; });
+
+        function handlePaste(e) {
+            e.preventDefault();
+            const text = (e.originalEvent || e).clipboardData.getData('text/plain');
+            const rows = text.split(/\r?\n/);
+            const targetContainer = e.target.closest('.cell-container');
+            const startR = parseInt(targetContainer.dataset.row);
+            const startC = parseInt(targetContainer.dataset.col);
+
+            rows.forEach((rowText, rOffset) => {
+                const targetR = startR + rOffset;
+                if (!gridBody.children[targetR]) addRow();
+                const tr = gridBody.children[targetR];
+                const columns = rowText.split('\t');
+                columns.forEach((colText, cOffset) => {
+                    const targetC = startC + cOffset;
+                    const containers = tr.querySelectorAll('.cell-container');
+                    if (!containers[targetC]) return;
+                    const input = containers[targetC].querySelector('.cell-input');
+                    const select = containers[targetC].querySelector('.cell-select');
+                    if (input) input.innerText = colText.trim();
+                    if (select) {
+                        const val = colText.trim();
+                        if (val && !moduleNames().some(m => m.toLowerCase() === val.toLowerCase())) {
+                            courseData.modules.push({ title: val, lessons: [] });
+                            updateAllDropdowns();
+                        }
+                        if (val) select.value = val;
+                    }
+                });
+            });
+            validateRealtime();
+        }
+
+        /* ================= VALIDATION ================= */
+        function rowValue(tr, key) {
+            const el = tr.querySelector(`[data-key="${key}"]`);
+            if (!el) return '';
+            return (el.classList.contains('cell-select') ? el.value : el.innerText.trim());
+        }
+
+        function validateRow(data) {
+            const errors = [];
+            if (!data.title) errors.push('Title missing');
+            if (!data.text) errors.push('Question text missing');
+            if (!data.opt1 || !data.opt2) errors.push('Min 2 choices needed');
+            const ansInt = parseInt(data.answer);
+            if (!data.answer) errors.push('Correct Ans missing');
+            else if (isNaN(ansInt) || ansInt < 1 || ansInt > 4) errors.push('Ans must be 1-4');
+            if (!data.module || data.module === '__NEW__') errors.push('Select Module');
+            return errors;
+        }
+
+        function validateRealtime() {
+            Array.from(gridBody.children).forEach(tr => {
+                const data = {};
+                headers.forEach(h => data[h] = rowValue(tr, h));
+                const statusCell = tr.lastElementChild;
+                if (data.title !== '' || data.text !== '') {
+                    const errors = validateRow(data);
+                    if (errors.length) {
+                        statusCell.innerHTML = `<span class="status-badge status-error" title="${errors.join(', ')}">Error</span>`;
+                    } else {
+                        statusCell.innerHTML = `<span class="status-badge status-valid">Valid</span>`;
+                    }
+                } else {
+                    statusCell.innerHTML = `<span class="status-badge">Empty</span>`;
+                }
+            });
+            updateCounter();
+        }
+
+        function updateCounter() {
+            let active = 0;
+            Array.from(gridBody.children).forEach(tr => {
+                if (rowValue(tr, 'title') !== '' || rowValue(tr, 'text') !== '') active++;
+            });
+            document.getElementById('rowCounter').innerText = `${active} Questions Detected`;
+        }
+
+        function clearTable() {
+            showConfirmModal('Wipe Drafting Matrix', 'This erases all rows in the current grid session. The course itself is not touched.', () => {
+                gridBody.innerHTML = '';
+                loadCourse();
+                initGrid();
+                showToast('Matrix Cleared');
+            });
+        }
+
+        /* ================= SYNC TO COURSE ================= */
+        function validateAndSync() {
+            const rows = Array.from(gridBody.children);
+            const lessonsByModule = {};
+            const poolItems = [];
+            const errorsAtRows = [];
+            let total = 0;
+
+            rows.forEach((tr, index) => {
+                const data = {};
+                headers.forEach(h => data[h] = rowValue(tr, h));
+                if (!data.title && !data.text) return;
+                const errors = validateRow(data);
+                if (errors.length) { errorsAtRows.push(`Row ${index + 1}: ${errors.join(', ')}`); return; }
+
+                const options = [data.opt1, data.opt2, data.opt3, data.opt4].filter(o => o);
+                const correct = options[parseInt(data.answer) - 1] || options[0];
+                const lesson = {
+                    id: 'less_' + Date.now() + '_' + index,
+                    title: data.title,
+                    type: 'mcq',
+                    data: {
+                        question: `<p>${escapeHtml(data.text)}</p>`,
+                        options: options.map(o => `<p>${escapeHtml(o)}</p>`),
+                        correct: `<p>${escapeHtml(correct)}</p>`
+                    }
+                };
+                (lessonsByModule[data.module] = lessonsByModule[data.module] || []).push(lesson);
+                // Mirror every synced MCQ into the GLOBAL question pool (same shape as CQCmaker)
+                poolItems.push({
+                    id: 'q_' + Date.now() + '_' + index,
+                    source: 'course',
+                    type: 'mcq',
+                    heading: data.title,
+                    title: lesson.data.question,
+                    marks: 0,
+                    section: 'General',
+                    timer: 0,
+                    lessonRef: lesson.id,
+                    languages: [],
+                    code: null,
+                    testCases: [],
+                    options: lesson.data.options,
+                    correct: lesson.data.correct,
+                    assertion: null,
+                    reason: null,
+                    url: null,
+                    notes: null,
+                    content: null,
+                    poolId: 'qpool_' + Date.now() + '_' + index,
+                    addedAt: new Date().toISOString()
+                });
+                total++;
+            });
+
+            if (errorsAtRows.length) {
+                const summary = document.getElementById('errorSummary');
+                summary.innerHTML = `<i class="fas fa-exclamation-circle"></i> Please fix errors before syncing: <br>${errorsAtRows.join('<br>')}`;
+                summary.style.display = 'block';
+                summary.scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+            if (!total) { showToast('No active questions found to sync!'); return; }
+
+            showProcessing();
+            setTimeout(() => {
+                // fresh read in case the course changed while we were typing
+                loadCourse();
+                Object.keys(lessonsByModule).forEach(modName => {
+                    let mod = courseData.modules.find(m => (m.title || '').toLowerCase() === modName.toLowerCase());
+                    if (!mod) { mod = { title: modName, lessons: [] }; courseData.modules.push(mod); }
+                    if (!mod.lessons) mod.lessons = [];
+                    mod.lessons.push(...lessonsByModule[modName]);
+                });
+                try {
+                    courseData.updatedAt = new Date().toISOString();
+                    localStorage.setItem(COURSE_KEY, JSON.stringify(courseData));
+                    if (courseData.id) {
+                        const snapshots = JSON.parse(localStorage.getItem('CodeQuest_course_snapshots') || '{}');
+                        snapshots[courseData.id] = courseData;
+                        localStorage.setItem('CodeQuest_course_snapshots', JSON.stringify(snapshots));
+                    }
+                } catch (e) {
+                    hideProcessing();
+                    showToast('Storage full — trim long question text and retry.');
+                    return;
+                }
+                // Add to the global pool (skip an identical question already pooled; never blocks the course sync)
+                try {
+                    const pool = JSON.parse(localStorage.getItem('TESTPAD_question_pool')) || [];
+                    poolItems.forEach(pq => {
+                        if (!pool.some(x => String(x.heading) === String(pq.heading) && String(x.title) === String(pq.title))) pool.push(pq);
+                    });
+                    localStorage.setItem('TESTPAD_question_pool', JSON.stringify(pool));
+                } catch (e) { }
+                hideProcessing();
+                showToast(`Synced ${total} MCQ lesson${total > 1 ? 's' : ''} into "${courseData.title}" (added to Global Pool). Opening Course Architect...`);
+                setTimeout(() => { window.location.href = courseData.id ? `CQCmaker.html?id=${encodeURIComponent(courseData.id)}` : 'CQCmaker.html'; }, 1200);
+            }, 700);
+        }
+
+        function goBack() { window.location.href = courseData && courseData.id ? `CQCmaker.html?id=${encodeURIComponent(courseData.id)}` : 'CQCmaker.html'; }
+        function showProcessing() { document.getElementById('loader').style.display = 'flex'; }
+        function hideProcessing() { document.getElementById('loader').style.display = 'none'; }
+
+        /* ================= MODALS / TOASTS ================= */
+        function showConfirmModal(title, desc, onConfirm) {
+            const overlay = document.getElementById('customModalOverlay');
+            overlay.innerHTML = `
+                <div class="modal-card">
+                    <div class="modal-header">CONFIRM ACTION</div>
+                    <div class="modal-body">
+                        <div style="font-weight:bold; margin-bottom:10px;">${title}</div>
+                        <div>${desc}</div>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn" id="modalCancelBtn">Cancel</button>
+                        <button class="btn btn-primary" id="modalConfirmBtn">Proceed</button>
+                    </div>
+                </div>
+            `;
+            overlay.style.display = 'flex';
+            document.getElementById('modalCancelBtn').onclick = () => { overlay.style.display = 'none'; };
+            document.getElementById('modalConfirmBtn').onclick = () => { onConfirm(); overlay.style.display = 'none'; };
+        }
+
+        function showPromptModal(title, desc, onConfirm) {
+            const overlay = document.getElementById('customModalOverlay');
+            overlay.innerHTML = `
+                <div class="modal-card">
+                    <div class="modal-header">INPUT REQUIRED</div>
+                    <div class="modal-body">
+                        <div style="font-weight:bold; margin-bottom:10px;">${title}</div>
+                        <div style="margin-bottom:15px;">${desc}</div>
+                        <input type="text" id="modalPromptInput" style="width:100%; padding:8px; border:1px solid #ccc;" placeholder="Type value here...">
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn" id="modalCancelBtn">Cancel</button>
+                        <button class="btn btn-primary" id="modalConfirmBtn">Save</button>
+                    </div>
+                </div>
+            `;
+            overlay.style.display = 'flex';
+            const input = document.getElementById('modalPromptInput');
+            input.focus();
+            document.getElementById('modalCancelBtn').onclick = () => { onConfirm(null); overlay.style.display = 'none'; };
+            document.getElementById('modalConfirmBtn').onclick = () => { onConfirm(input.value); overlay.style.display = 'none'; };
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = msg;
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 3500);
+        }
+
+        /* ================= KEYBOARD NAV ================= */
+        document.addEventListener('keydown', (e) => {
+            const isInput = e.target.classList.contains('cell-input');
+            const isSelect = e.target.classList.contains('cell-select');
+            if (!isInput && !isSelect) return;
+            const r = parseInt(e.target.dataset.row);
+            const c = parseInt(e.target.dataset.col);
+            if (e.ctrlKey && e.key === 'a') { e.preventDefault(); selectionStart = { r: 0, c: 0 }; selectionEnd = { r: gridBody.children.length - 1, c: headers.length - 1 }; updateSelectionStyles(); return; }
+            if (e.key === 'ArrowRight' && (isSelect || e.ctrlKey)) {
+                const next = gridBody.children[r] && gridBody.children[r].querySelectorAll('.cell-container')[c + 1];
+                if (next) next.querySelector('.cell-input, .cell-select').focus();
+            } else if (e.key === 'ArrowLeft' && (isSelect || e.ctrlKey)) {
+                const prev = gridBody.children[r] && gridBody.children[r].querySelectorAll('.cell-container')[c - 1];
+                if (prev) prev.querySelector('.cell-input, .cell-select').focus();
+            } else if (e.key === 'ArrowDown') {
+                const nextTr = gridBody.children[r + 1];
+                if (nextTr && nextTr.children[c + 1]) nextTr.children[c + 1].querySelector('.cell-input, .cell-select').focus();
+            } else if (e.key === 'ArrowUp') {
+                const prevTr = gridBody.children[r - 1];
+                if (prevTr && prevTr.children[c + 1]) prevTr.children[c + 1].querySelector('.cell-input, .cell-select').focus();
+            }
+        });
+
+        function selectColumn(colIndex) {
+            selectionStart = { r: 0, c: colIndex };
+            selectionEnd = { r: gridBody.children.length - 1, c: colIndex };
+            updateSelectionStyles();
+            showToast(`Column "${headers[colIndex].toUpperCase()}" selected.`);
+        }
+
+        initGrid();
+        if (requestedModule) {
+            const target = moduleNames().find(m => m.toLowerCase() === requestedModule.toLowerCase());
+            if (target) document.querySelectorAll('.cell-select[data-key="module"]').forEach(select => { select.value = target; });
+            validateRealtime();
+        }
+    </script>
+    <script src="client/cloud-session.js"></script>
+    <script src="client/cloud-records.js"></script>
+</body>
+</html>

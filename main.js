@@ -15,10 +15,13 @@ let activePort = 3000;
 
 function resolveAppIcon() {
     const candidates = [
-        path.join(__dirname, 'CQAI(MAIN).png'),
-        path.join(__dirname, 'CQAI.png'),
-        path.join(__dirname, 'CQLOGO.jpg'),
-        path.join(__dirname, 'BGNEW01.png')
+        app.isPackaged
+            ? path.join(process.resourcesPath, 'CODEQUEST BOX LOGO.png')
+            : path.join(__dirname, 'images', 'CODEQUEST BOX LOGO.png'),
+        path.join(__dirname, 'images', 'CQAI(MAIN).png'),
+        path.join(__dirname, 'images', 'CQAI.png'),
+        path.join(__dirname, 'images', 'CQLOGO.jpg'),
+        path.join(__dirname, 'images', 'BGNEW01.png')
     ];
     for (const iconPath of candidates) {
         if (fs.existsSync(iconPath)) return iconPath;
@@ -36,11 +39,11 @@ function checkFullscreenForUrl(url) {
             mainWindow.setFullScreen(true);
         }
     } else {
-        // All other pages: Maximize window with top titlebar and system taskbar visible
+        // All other pages: Maximize window with top titlebar and system taskbar visible (except mobile preview)
         if (mainWindow.isFullScreen()) {
             mainWindow.setFullScreen(false);
         }
-        if (!mainWindow.isMaximized()) {
+        if (!/mobile\.html/i.test(url) && !mainWindow.isMaximized()) {
             mainWindow.maximize();
         }
     }
@@ -48,17 +51,18 @@ function checkFullscreenForUrl(url) {
 
 function createMainWindow(port) {
     const icon = resolveAppIcon();
+    const isMobileMode = process.env.CQ_VIEW === 'mobile';
 
     mainWindow = new BrowserWindow({
-        width: 1440,
-        height: 900,
-        minWidth: 1024,
-        minHeight: 700,
-        title: 'CodeQuest',
+        width: isMobileMode ? 440 : 1440,
+        height: isMobileMode ? 920 : 900,
+        minWidth: isMobileMode ? 380 : 1024,
+        minHeight: isMobileMode ? 600 : 700,
+        title: isMobileMode ? 'CQ Mobile' : 'CQ',
         icon: icon,
         backgroundColor: '#FFFFFF',
         show: false,
-        frame: false, // Frameless window like ExamPad (removes native OS titlebar)
+        frame: isMobileMode,
         autoHideMenuBar: true,
         webPreferences: {
             preload: path.join(__dirname, 'preload.js'),
@@ -103,12 +107,13 @@ function createMainWindow(port) {
         }
     });
 
-    // Load CodeQuest gateway
-    const targetUrl = `http://localhost:${port}/index.html`;
+    // Load CodeQuest view (mobile for npm run dev, desktop for npm start)
+    const entryFile = isMobileMode ? 'mobile.html' : 'index.html';
+    const targetUrl = `http://localhost:${port}/${entryFile}`;
     mainWindow.loadURL(targetUrl).catch((err) => {
         if (err.code !== 'ERR_ABORTED' && !String(err.message || '').includes('ERR_ABORTED')) {
             console.warn('Failed to load via local server, falling back to local file:', err.message);
-            mainWindow.loadFile(path.join(__dirname, 'index.html'));
+            mainWindow.loadFile(path.join(__dirname, 'html', entryFile));
         }
     });
 

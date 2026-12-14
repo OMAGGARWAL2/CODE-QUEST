@@ -7,11 +7,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary: #3b5998;
-            --primary-dark: #2d4373;
-            --primary-light: #eef2f7;
-            --erp-bg: #e8ecf3;
-            --erp-border: #d0d7e5;
+            --primary: #c026d3;
+            --primary-dark: #a21caf;
+            --primary-light: #fae8ff;
+            --erp-bg: #fdf4ff;
+            --erp-border: #f0abfc;
             --erp-text: #333;
         }
 
@@ -299,6 +299,9 @@
     <script>
         const headers = ['title', 'text', 'opt1', 'opt2', 'opt3', 'opt4', 'answer', 'module'];
         let courseData = JSON.parse(localStorage.getItem('current_editing_course')) || { modules: [{ title: 'Module 1', lessons: [] }] };
+        // Module preselected from Course Creator's double-click bulk tools
+        const preferredModule = (new URLSearchParams(window.location.search).get('module') || '').trim();
+        if (!courseData.modules || courseData.modules.length === 0) courseData.modules = [{ title: 'Module 1', lessons: [] }];
         const gridBody = document.getElementById('gridBody');
         let isSelecting = false;
         let selectionStart = { r: 0, c: 0 };
@@ -312,7 +315,7 @@
             
             if (firstRowInputs.length >= 8) {
                 // Initialized empty
-                if (firstRowSelect) firstRowSelect.value = 'General';
+                if (firstRowSelect) firstRowSelect.value = preferredModule || (courseData.modules[0] && courseData.modules[0].title) || 'Module 1';
             }
             validateRealtime();
         }
@@ -387,6 +390,18 @@
 
             // Handle Section Changes
             const select = tr.querySelector('.cell-select');
+            if (select && preferredModule) {
+                if (!courseData.modules.some(m => m.title === preferredModule)) {
+                    courseData.modules.push({ title: preferredModule, lessons: [] });
+                }
+                if (!Array.from(select.options).some(o => o.value === preferredModule)) {
+                    const opt = document.createElement('option');
+                    opt.value = preferredModule;
+                    opt.textContent = preferredModule;
+                    select.insertBefore(opt, select.lastElementChild);
+                }
+                select.value = preferredModule;
+            }
             if (select) {
                 select.addEventListener('change', (e) => {
                     if (e.target.value === '__NEW__') {
@@ -749,6 +764,7 @@
         }
 
         initGrid();
+        if (preferredModule) document.addEventListener('DOMContentLoaded', () => showToast(`Target module: ${preferredModule}`));
 
         document.addEventListener('keydown', (e) => {
             const isInput = e.target.classList.contains('cell-input');

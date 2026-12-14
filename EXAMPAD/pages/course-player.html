@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CodeQuest - Course Player</title>
+    <title>TESTPAD</title>
     <!-- Google Fonts -->
     <link
         href="https://fonts.googleapis.com/css2?family=Changa+One&family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Hind:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Mulish:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap"
@@ -72,29 +72,32 @@
 
         .tri-orange-line {
             display: flex;
-            height: 7px !important;
-            width: 340px !important;
+            height: 8px !important;
+            width: 290px !important;
             border-radius: 0px;
             overflow: hidden;
-            margin: 4px 0 16px 0;
+            margin: 12px 0 24px 0;
         }
 
         .tri-orange-line div:nth-child(1) {
-            flex: 1;
-            background: #DE6834;
-            opacity: 0.2;
+            width: 72.5px !important;
+            flex: 2.5 1 0 !important;
+            background: #ffeee5 !important;
+            opacity: 1 !important;
         }
 
         .tri-orange-line div:nth-child(2) {
-            flex: 1;
-            background: #DE6834;
-            opacity: 0.5;
+            width: 101.5px !important;
+            flex: 3.5 1 0 !important;
+            background: #e6b9a1 !important;
+            opacity: 1 !important;
         }
 
         .tri-orange-line div:nth-child(3) {
-            flex: 1;
-            background: #DE6834;
-            opacity: 1.0;
+            width: 145px !important;
+            flex: 5 1 0 !important;
+            background: #de6834 !important;
+            opacity: 1 !important;
         }
 
         .header-left-icons {
@@ -240,7 +243,7 @@
         }
 
         body .ace_editor {
-            font-size: var(--editor-font-size, 22px) !important;
+            font-size: var(--editor-font-size, 19px) !important;
             line-height: 1.4 !important;
         }
 
@@ -366,7 +369,7 @@
 
         .ace_autocomplete .ace_rightAlignedText {
             color: #818181 !important;
-            font-size: 13px !important;
+            font-size: 18px !important;
             font-style: normal !important;
             padding-right: 8px !important;
         }
@@ -960,22 +963,21 @@
         }
 
         .q-body {
-            padding: 0;
-            padding-left: 24px;
+            padding: 0 !important;
             flex: 1;
             overflow-y: visible;
             background: transparent;
             font-family: 'Hind', sans-serif !important;
-            font-size: 1.50rem !important;
+            font-size: 15px !important;
             font-weight: 400 !important;
             line-height: 1.6 !important;
-            color: #343a40 !important;
+            color: #333333 !important;
             margin: 0;
             display: block;
             word-wrap: break-word;
             word-break: normal;
             cursor: text;
-            letter-spacing: 0px !important;
+            letter-spacing: 0.2px !important;
             tab-size: 4;
             white-space: inherit;
         }
@@ -992,10 +994,13 @@
         }
 
         .q-body p {
-            margin: 0 0 0.5rem 0;
-            padding: 0;
-            line-height: 1.45;
+            font-family: 'Hind', sans-serif !important;
+            font-size: 15px !important;
             font-weight: 400 !important;
+            color: #333333 !important;
+            line-height: 1.6 !important;
+            margin: 0 0 10px 0 !important;
+            padding: 0;
         }
 
         .q-body ol,
@@ -1018,17 +1023,18 @@
 
         .q-body strong,
         .q-body b {
-            font-weight: 700 !important;
-            color: #111 !important;
+            font-family: 'Hind', sans-serif !important;
+            font-weight: 600 !important;
+            color: #000000 !important;
         }
 
         .prob-title {
-            font-family: 'Mulish', sans-serif !important;
-            font-size: 28px !important;
-            font-weight: 700 !important;
-            color: #111111 !important;
+            font-family: 'Hind', sans-serif !important;
+            font-size: 24px !important;
+            font-weight: 500 !important;
+            color: #333333 !important;
             letter-spacing: 0px !important;
-            line-height: 1.3 !important;
+            line-height: 24px !important;
             margin-bottom: 2px !important;
             display: flex;
             align-items: center;
@@ -1316,16 +1322,37 @@
             text-overflow: ellipsis;
         }
 
-        .sidebar-list {
+        /* Left Sidebar Scrollbar */
+        .sidebar-list,
+        .sidebar-lessons-scroll {
             flex: 1;
-            overflow-y: auto;
+            overflow-y: auto !important;
             padding: 8px 0;
-            -ms-overflow-style: none;
-            scrollbar-width: none;
+            scrollbar-width: thin !important;
+            scrollbar-color: #cbd5e1 transparent !important;
         }
 
-        .sidebar-list::-webkit-scrollbar {
-            display: none;
+        .sidebar-list::-webkit-scrollbar,
+        .sidebar-lessons-scroll::-webkit-scrollbar {
+            width: 6px !important;
+            height: 6px !important;
+            display: block !important;
+        }
+
+        .sidebar-list::-webkit-scrollbar-track,
+        .sidebar-lessons-scroll::-webkit-scrollbar-track {
+            background: transparent !important;
+        }
+
+        .sidebar-list::-webkit-scrollbar-thumb,
+        .sidebar-lessons-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1 !important;
+            border-radius: 4px !important;
+        }
+
+        .sidebar-list::-webkit-scrollbar-thumb:hover,
+        .sidebar-lessons-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8 !important;
         }
 
         .sidebar-item {
@@ -1838,6 +1865,156 @@
     </style>
 
     <style>
+        /* ===== Coding problem grey boxes: SampleCOURSRP style ===== */
+        .q-body pre,
+        .q-body .ql-syntax,
+        .cp-greybox,
+        #qDesc pre,
+        #qDesc .ql-syntax,
+        .ep-block,
+        .ep-block-constraints,
+        .cell-grey-box {
+            background: #ebebeb !important;
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+            font-size: 19px !important;
+            padding: 9.5px 12px !important;
+            border-radius: 4px !important;
+            color: #333333 !important;
+            font-family: Consolas, 'Courier New', monospace, SFMono-Regular !important;
+            line-height: 1.5 !important;
+            white-space: pre !important;
+            overflow: auto !important;
+            overflow-x: auto !important;
+            margin: 4px 0 14px 0 !important;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+        }
+
+        .q-body pre::-webkit-scrollbar,
+        .q-body .ql-syntax::-webkit-scrollbar,
+        .cp-greybox::-webkit-scrollbar,
+        #qDesc pre::-webkit-scrollbar,
+        #qDesc .ql-syntax::-webkit-scrollbar {
+            height: 7px;
+            width: 7px;
+        }
+
+        .q-body pre::-webkit-scrollbar-thumb,
+        .q-body .ql-syntax::-webkit-scrollbar-thumb,
+        .cp-greybox::-webkit-scrollbar-thumb,
+        #qDesc pre::-webkit-scrollbar-thumb,
+        #qDesc .ql-syntax::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
+        }
+
+        .cp-greybox-head,
+        .q-body .cp-greybox-head {
+            font-family: 'Hind', sans-serif !important;
+            font-weight: 600 !important;
+            font-size: 15px !important;
+            color: #000000 !important;
+            line-height: 1.6 !important;
+            margin: 10px 0 4px 0;
+            letter-spacing: 0.1px;
+        }
+
+        .cp-sections,
+        .q-body .cp-sections {
+            margin-top: 8px;
+        }
+
+        /* Page Loader (4-dots pulsing loader like SampleCOURSRP) */
+        #loader-container {
+            position: fixed;
+            z-index: 999999;
+            left: 0;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes ldio-ij9srawx00g {
+            0% {
+                transform: scale(0);
+            }
+            50% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(0);
+            }
+        }
+
+        .loadingio-spinner-message-hn8fd8qi4q6 {
+            width: 200px;
+            height: 200px;
+            display: inline-block;
+            overflow: hidden;
+            background: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .ldio-ij9srawx00g {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform: translateZ(0) scale(1);
+            backface-visibility: hidden;
+            transform-origin: 0 0;
+        }
+
+        .ldio-ij9srawx00g div {
+            box-sizing: content-box;
+        }
+
+        .ldio-ij9srawx00g > div {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            top: 88px;
+            animation: ldio-ij9srawx00g 1s cubic-bezier(0.3, 0, 0.7, 1) infinite;
+        }
+
+        .ldio-ij9srawx00g > div:nth-of-type(4n + 1) {
+            background: #de6834;
+            left: 28px;
+            animation-delay: -0.375s;
+        }
+
+        .ldio-ij9srawx00g > div:nth-of-type(4n + 2) {
+            background: #b85124;
+            left: 68px;
+            animation-delay: -0.25s;
+        }
+
+        .ldio-ij9srawx00g > div:nth-of-type(4n + 3) {
+            background: #cb7b57;
+            left: 108px;
+            animation-delay: -0.125s;
+        }
+
+        .ldio-ij9srawx00g > div:nth-of-type(4n + 4) {
+            background: #923810;
+            left: 148px;
+            animation-delay: 0s;
+        }
+
+        .cp-kw,
+        .q-body .cp-kw { color: #618b00 !important; }
+
         ::selection {
             background: rgba(251, 146, 60, 0.3) !important;
             color: inherit;
@@ -1882,16 +2059,24 @@
 
 <body>
 
+    <!-- Page Refresh Loader (SampleCOURSRP 4-dots style) -->
+    <div id="loader-container">
+        <div class="loadingio-spinner-message-hn8fd8qi4q6">
+            <div class="ldio-ij9srawx00g">
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </div>
+    </div>
+
     <header>
         <div class="header-left-icons" style="gap: 110px;">
-            <a href="../../studentindex.html" class="logo-box"
-                style="display: flex; align-items: center; gap: 12px; text-decoration: none; cursor: pointer;">
-                <img src="../../CODEQUEST BOX LOGO.svg" alt="CodeQuest" style="height: 42px; width: 42px; object-fit: contain;">
-                <div style="display: flex; flex-direction: column; line-height: 1.15;">
-                    <span style="font-family: 'Outfit', sans-serif; font-size: 1.3rem; font-weight: 800; color: #111; letter-spacing: -0.5px; text-transform: uppercase;">CodeQuest</span>
-                    <span style="font-size: 0.72rem; font-weight: 800; color: #df5a22; letter-spacing: 0.8px; text-transform: uppercase;">Course Player</span>
-                </div>
-            </a>
+            <div class="chitkara-logo-red" onclick="window.location.reload();"
+                style="background: transparent; width: auto; height: auto; cursor: pointer;">
+                <img src="../Tests _ Chitkara_files/chitkara.a1beb7f0.png" style="height: 44px; border-radius: 6px;">
+            </div>
             <img src="../Testpad_pra_files_files/menu-1.svg" id="widgetDashboard"
                 style="height: 32px; cursor: pointer;">
             <img src="../Testpad_pra_files_files/statistics.svg" id="widgetAttempts"
@@ -1957,12 +2142,12 @@
         <!-- Grid Popover -->
         <div class="popover grid-popover" id="gridMenu">
             <div class="grid-items">
-                <div class="grid-item" onclick="location.href='../../studentindex.html'">
+                <div class="grid-item" onclick="location.href='./student-dashboard.html'">
                     <img src="../Testpad_pra_files_files/quiz.svg"
                         style="width: 48px; height: 48px; margin-bottom: 4px;">
                     <span>Test</span>
                 </div>
-                <div class="grid-item" onclick="location.href='../../studentindex.html'">
+                <div class="grid-item" onclick="location.href='./student-dashboard.html'">
                     <img src="../Testpad_pra_files_files/folder-2.svg"
                         style="width: 48px; height: 48px; margin-bottom: 4px;">
                     <span>Courses</span>
@@ -2006,7 +2191,7 @@
                         <h2 class="prob-title" id="qTitle" style="margin: 0; line-height: 1.2;">
                             Problem Statement</h2>
                         <i class="far fa-bookmark" id="qBookmarkBtn" onclick="toggleBookState()"
-                            style="color: #DE5B2B; font-size: 1.5rem; cursor: pointer;"></i>
+                            style="color: #DE5B2B; font-size: 1.25rem; font-weight: 300; cursor: pointer; padding: 0; border: none; border-radius: 0; background: transparent; display: inline-flex; align-items: center; justify-content: center; width: auto; height: auto; box-shadow: none; outline: none; transition: color 0.2s;" onmouseover="this.style.color='#EA580C';" onmouseout="this.style.color='#DE5B2B';"></i>
                     </div>
 
                     <div class="tri-orange-line">
@@ -2273,10 +2458,20 @@
             ace.require("ace/ext/language_tools");
 
             courseData = db.getCourseById(courseId);
-            if (!courseData) return location.href = '../../studentindex.html';
+            if (!courseData) return location.href = './student-dashboard.html';
 
             renderSidebar();
             loadLesson(mIdx, lIdx);
+
+            // Hide page refresh loader with smooth fadeout
+            const pageLoader = document.getElementById('loader-container');
+            if (pageLoader) {
+                setTimeout(() => {
+                    pageLoader.style.transition = 'opacity 0.25s ease';
+                    pageLoader.style.opacity = '0';
+                    setTimeout(() => { pageLoader.style.display = 'none'; }, 250);
+                }, 350);
+            }
 
             // Header Popover Logic
             document.getElementById('plusBtn').onclick = (e) => {
@@ -2402,6 +2597,88 @@
         function goNextMod() { if (sidebarMIdx < courseData.modules.length - 1) { sidebarMIdx++; renderSidebar(); } }
         function goPrevMod() { if (sidebarMIdx > 0) { sidebarMIdx--; renderSidebar(); } }
 
+        // ===== Grey-box helpers for coding problem sections =====
+        function cpEscapeHtml(s) {
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        const CP_KEYWORDS = /\b(print|printf|println|which|echo|scanf|cout|cin|cerr|return|import|from|def|class|public|private|protected|static|void|int|float|double|char|bool|boolean|string|new|true|false|null|None|True|False|if|else|elif|for|while|switch|case|break|continue|try|catch|finally|throw|throws|function|const|let|var|async|await|lambda|pass|Scanner|System|String|Math|vector|map|set|sort|sorted|max|min|sum|abs|len|range)\b/g;
+
+        function cpHighlight(s) {
+            return cpEscapeHtml(s).replace(CP_KEYWORDS, '<span class="cp-kw">$1</span>');
+        }
+
+        function cpGreyBox(head, text) {
+            const body = String(text == null ? '' : text).replace(/[\r\n\s]+$/, '');
+            if (!body.trim()) return '';
+            return `<p><strong style="color: rgb(0, 0, 0); font-family: 'Hind', sans-serif;">${head}</strong></p><pre class="ql-syntax" spellcheck="false">${cpEscapeHtml(body)}</pre>`;
+        }
+
+        // Matrix-synced statements embed table-like sample cards and coloured callouts.
+        // The player re-renders those sections as exam-attempt style stacked grey boxes,
+        // so the legacy blocks (intact or flattened by a Quill round-trip) are stripped.
+        function cpStripLegacySections(html, data) {
+            if (!html) return '';
+            const tmp = document.createElement('div');
+            tmp.innerHTML = html;
+            const has = k => !!(data && data[k]);
+            const hasSamples = (((data && data.testCases) || []).some(t => t && t.isSample));
+            // intact two-column "SAMPLE TEST CASE n" cards
+            tmp.querySelectorAll('div').forEach(el => {
+                const txt = (el.textContent || '').trim();
+                if (/^SAMPLE TEST CASE/i.test(txt) && el.querySelector('div[style*="grid-template-columns"]')) el.remove();
+            });
+            // intact h4 Input/Output Format callouts
+            tmp.querySelectorAll('h4, h3').forEach(el => {
+                const t = (el.textContent || '').trim().toLowerCase();
+                if ((t === 'input format' && has('inputFormat')) || (t === 'output format' && has('outputFormat'))) {
+                    const wrap = el.parentElement;
+                    const next = el.nextElementSibling;
+                    if (next && next.tagName === 'DIV') next.remove();
+                    el.remove();
+                    if (wrap && wrap !== tmp && !(wrap.textContent || '').trim() && !wrap.querySelector('img, pre, table')) wrap.remove();
+                }
+            });
+            if (has('constraints')) tmp.querySelectorAll('.ep-block-constraints').forEach(el => el.remove());
+            // flattened remnants after a Course Creator Quill save round-trip
+            tmp.querySelectorAll('p, div, h1, h2, h3, h4, h5, h6').forEach(el => {
+                if (el.children.length > 0) return;
+                const t = (el.textContent || '').trim();
+                if (/^SAMPLE TEST CASE\s*\d*$/i.test(t)) { el.remove(); return; }
+                const next = el.nextElementSibling;
+                const nextIsBox = next && (next.tagName === 'PRE' || next.classList.contains('ql-syntax'));
+                if (hasSamples && /^Sample (Input|Output)$/i.test(t) && nextIsBox) { next.remove(); el.remove(); return; }
+                const tl = t.toLowerCase();
+                if (((tl === 'input format' && has('inputFormat')) || (tl === 'output format' && has('outputFormat'))) && next && next.children.length === 0 && /^(P|DIV)$/.test(next.tagName)) { next.remove(); el.remove(); return; }
+                if (tl === 'constraints' && has('constraints') && next && /^(UL|P|DIV)$/.test(next.tagName)) { next.remove(); el.remove(); return; }
+            });
+            // drop wrappers left empty
+            tmp.querySelectorAll('div').forEach(el => {
+                if (!(el.textContent || '').trim() && !el.querySelector('img, pre, table')) el.remove();
+            });
+            return tmp.innerHTML;
+        }
+
+        function buildCodingGreySections(data, descriptionHtml) {
+            if (!data) return '';
+            const tmp = document.createElement('div');
+            tmp.innerHTML = descriptionHtml || '';
+            const descText = tmp.textContent || '';
+            let html = '';
+            if (data.constraints && !/constraints\s*:/i.test(descText)) html += cpGreyBox('Constraints:', data.constraints);
+            if (data.inputFormat && !/input format\s*:/i.test(descText)) html += cpGreyBox('Input Format:', data.inputFormat);
+            if (data.outputFormat && !/output format\s*:/i.test(descText)) html += cpGreyBox('Output Format:', data.outputFormat);
+            const samples = (data.testCases || []).filter(t => t && t.isSample);
+            if (samples.length && !/sample input/i.test(descText)) {
+                samples.forEach((s, i) => {
+                    const n = samples.length > 1 ? ' ' + (i + 1) : '';
+                    html += cpGreyBox('Sample Input' + n, s.input);
+                    html += cpGreyBox('Sample Output' + n, s.output);
+                });
+            }
+            return html ? '<div class="cp-sections">' + html + '</div>' : '';
+        }
+
         function loadLesson(moduleIdx, lessonIdx) {
             mIdx = moduleIdx;
             lIdx = lessonIdx;
@@ -2431,39 +2708,40 @@
                 bBtn.className = isBookmarked ? 'fas fa-bookmark' : 'far fa-bookmark';
             }
             if (qDesc) {
-                const description = less.data.description || less.data.desc || less.data.instruction || less.data.question || "No description available.";
+                let description = less.data.description || less.data.desc || less.data.instruction || less.data.question || "No description available.";
+                if (less.type === 'coding') description = cpStripLegacySections(description, less.data);
                 qDesc.innerHTML = `<div class="hindi-font-readability">${description}</div>`;
 
                 // Add Diagnostic Styling to the question body
                 qDesc.querySelectorAll('strong, b').forEach(el => {
                     el.style.fontFamily = "'Hind', sans-serif";
                     el.style.fontWeight = "600";
-                    el.style.color = "#111";
+                    el.style.color = "#000000";
                 });
                 qDesc.querySelectorAll('pre, .ql-syntax').forEach(el => {
-                    el.style.fontFamily = "Consolas, 'Courier New', monospace";
+                    el.style.fontFamily = "Consolas, 'Courier New', monospace, SFMono-Regular";
                     el.style.background = "#ebebeb";
-                    el.style.padding = "12px 14px";
-                    el.style.borderRadius = "6px";
-                    el.style.fontSize = "1.15rem";
-                    el.style.margin = "16px 0 18px 0";
-                    el.style.lineHeight = "1.35";
+                    el.style.padding = "9.5px 12px";
+                    el.style.borderRadius = "4px";
+                    el.style.fontSize = "13px";
+                    el.style.margin = "4px 0 14px 0";
+                    el.style.lineHeight = "1.5";
+                    el.style.color = "#333333";
+                    el.classList.add('cp-greybox');
+                    el.style.whiteSpace = 'pre';
+                    el.style.overflow = 'auto';
                     el.innerHTML = el.innerHTML.replace(/[\r\n\s]+$/, '');
                 });
 
-                // Strip inline grey background colors from pasted text to ensure pure white
                 qDesc.style.background = "#fff";
-                qDesc.querySelectorAll("*").forEach(el => {
-                    if (
-                        el.tagName !== "PRE" &&
-                        el.tagName !== "CODE"
-                    ) {
-                        el.style.background = "transparent";
-                    }
-                });
+                qDesc.style.fontSize = "15px";
+                qDesc.style.lineHeight = "1.6";
 
-                qDesc.style.fontSize = "1.35rem";
-                qDesc.style.lineHeight = "1.45";
+                // Structured coding sections: bold heading + grey monospace box (formats, constraints, samples)
+                if (less.type === 'coding') {
+                    const sectionsHtml = buildCodingGreySections(less.data, description);
+                    if (sectionsHtml) qDesc.insertAdjacentHTML('beforeend', sectionsHtml);
+                }
             }
 
             const codingUI = document.getElementById('codingUI');
@@ -4443,7 +4721,7 @@
             requestAnimationFrame(() => {
                 if (window.allCodingEditors) {
                     const eScale = 1 + (rawScale - 1) * 0.12;
-                    const editorSize = (14 * eScale).toFixed(2) + "px";
+                    const editorSize = (19 * eScale).toFixed(2) + "px";
                     document.documentElement.style.setProperty('--editor-font-size', editorSize);
 
                     window.allCodingEditors.forEach(ed => {

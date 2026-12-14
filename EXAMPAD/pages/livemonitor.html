@@ -919,6 +919,12 @@
                             </div>
                         </div>
 
+                        ${a.studentMessage ? `
+                            <div style="margin-top: 10px; padding: 10px 12px; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px; font-size: 0.85rem; font-family: 'Mulish', sans-serif; color: #7c2d12;">
+                                <strong>Student message:</strong> ${String(a.studentMessage).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+                            </div>
+                        ` : ''}
+
                         ${isLive ? `
                             <div style="margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
                                 <button class="btn-action" style="background: #ffffff; color: #344054; border: 1px solid #d0d5dd; font-family: 'Mulish', sans-serif; font-weight: 600;" onclick="event.stopPropagation(); warnStudent('${a.id}')">

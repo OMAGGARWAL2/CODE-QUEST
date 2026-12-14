@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="codequest-api-base" content="">
+    <title>CQ - Login</title>
+
+    <!-- Google Fonts matching login.html -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hind:wght@300;400;500;600;700&family=Mulish:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="images/CODEQUEST BOX LOGO.svg">
+
+    <style>
+        :root {
+            --primary: #e30613;
+            --primary-light: #ff4d4d;
+            --primary-hover: #c70410;
+            --accent: #1e272e;
+            --text: #2d3436;
+            --text-dim: #636e72;
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Mulish', 'Hind', sans-serif;
+        }
+
+        button,
+        input,
+        select,
+        textarea,
+        label,
+        h2,
+        h3,
+        a,
+        span {
+            font-family: 'Mulish', 'Hind', sans-serif;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ===== BACKGROUND: ONLY BGNEW01.png, NO EXTRA ORANGE LAYER ===== */
+        body {
+            background-color: #f0f2f5;
+            background-image: url('images/BGNEW01.png');
+            background-size: cover;
+            background-position: top center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            overflow-y: auto;
+            padding: 24px 12px 36px 12px;
+            box-sizing: border-box;
+        }
+
+        /* --- AUTH CARD --- */
+        .auth-card {
+            width: 100%;
+            max-width: 460px;
+            background: #ffffff;
+            border: none;
+            border-radius: var(--radius);
+            padding: 30px 38px 24px 38px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            position: relative;
+            margin: auto 0;
+            box-sizing: border-box;
+            transform: translateY(0);
+            animation: slideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(15px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* --- TAB SWITCHER REMOVED: SIGN IN / CREATE ID REPLACED BY INLINE LINKS --- */
+
+        /* --- CARD HEADER & LOGO --- */
+        .auth-header {
+            text-align: center;
+            margin-bottom: 16px;
+            margin-top: 2px;
+        }
+
+        .logo-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .logo-box img {
+            height: 56px;
+            width: 56px;
+            object-fit: contain;
+        }
+
+        .logo-text-branding {
+            text-align: left;
+            line-height: 1;
+        }
+
+        .logo-text-branding .main-name {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #000000;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text-branding .sub-name {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--primary);
+            letter-spacing: 2px;
+            margin-top: 2px;
+        }
+
+        .auth-header h2 {
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: #2b2b2b;
+            margin-top: 4px;
+        }
+
+        /* --- FORM SECTIONS --- */
+        .form-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        #signupSection .input-group {
+            margin-bottom: 12px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.98rem;
+            font-weight: 400;
+            color: var(--primary);
+            margin-bottom: 6px;
+            text-align: left;
+        }
+
+        #signupSection .input-group label {
+            font-size: 0.92rem;
+            margin-bottom: 4px;
+        }
+
+        .input-with-action {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 6px;
+            border: 1px solid #e0e0e0;
+            background: #ffffff;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.25s;
+            color: #333333;
+        }
+
+        #signupSection .input-field {
+            padding: 8px 12px;
+            font-size: 0.95rem;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(227, 6, 19, 0.1);
+        }
+
+        .input-field::placeholder {
+            color: #aaa;
+            font-weight: 400;
+            font-size: 0.92rem;
+        }
+
+        /* --- PASSWORD WRAPPER & TOGGLE --- */
+        .password-container {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        .toggle-password:hover {
+            color: var(--primary);
+        }
+
+        .caps-warning {
+            position: absolute;
+            right: 42px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            font-size: 0.78rem;
+            font-weight: 700;
+            display: none;
+        }
+
+        /* --- BUTTONS --- */
+        .btn-primary {
+            width: 155px;
+            margin: 12px auto 0;
+            padding: 10px 16px;
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.08rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .link-forgot {
+            font-size: 1.05rem;
+            color: var(--primary);
+            text-decoration: underline;
+            font-weight: 400;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .link-forgot:hover {
+            color: var(--primary-hover);
+        }
+
+        /* --- RECENT / REMEMBERED CREDENTIALS DROPDOWN --- */
+        .history-toggle {
+            position: absolute;
+            right: 12px;
+            background: none;
+            border: none;
+            color: var(--text-dim);
+            cursor: pointer;
+            padding: 6px;
+            transition: all 0.2s;
+            z-index: 5;
+            font-size: 0.88rem;
+        }
+
+        .history-toggle:hover {
+            color: var(--primary);
+        }
+
+        .history-dropdown {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            width: 100%;
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-top: 2px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+            max-height: 240px;
+            overflow-y: auto;
+            animation: dropdownFade 0.2s ease;
+        }
+
+        @keyframes dropdownFade {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .history-item {
+            padding: 10px 14px;
+            cursor: pointer;
+            transition: background 0.15s;
+            border-bottom: 1px solid #f5f5f5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: left;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .history-item:hover {
+            background: rgba(227, 6, 19, 0.05);
+        }
+
+        .history-item-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .history-item-email {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .history-item-role {
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+        }
+
+        .history-item .delete-btn {
+            color: rgba(227, 6, 19, 0.5);
+            font-size: 0.95rem;
+            padding: 4px;
+            cursor: pointer;
+        }
+
+        .history-item .delete-btn:hover {
+            color: var(--primary);
+        }
+
+        /* --- GOOGLE SIGN IN BUTTON --- */
+        .google-btn-wrap {
+            text-align: center;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed #e5e7eb;
+        }
+
+        .btn-google {
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 8px 16px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #374151;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+        }
+
+        .btn-google:hover {
+            background: #f9fafb;
+            border-color: #9ca3af;
+        }
+
+        /* --- TOAST & NOTIFICATIONS --- */
+        .message-toast {
+            position: fixed;
+            bottom: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 12px 26px;
+            border-radius: 50px;
+            background: #1e272e;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.92rem;
+            z-index: 10000;
+            display: none;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translate(-50%, 40px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translate(-50%, 0);
+                opacity: 1;
+            }
+        }
+
+        /* --- DELETE CONFIRMATION BANNER --- */
+        .delete-banner {
+            display: none;
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            opacity: 0;
+            background: #ffffff;
+            padding: 22px 30px;
+            z-index: 100000;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+            border-radius: 12px;
+            border: 1px solid #eee;
+            text-align: center;
+            flex-direction: column;
+            gap: 16px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            max-width: 400px;
+        }
+
+        /* --- GOOGLE & OTP MODALS --- */
+        .custom-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-inner-card {
+            background: #ffffff;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 420px;
+            padding: 30px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-close-icon {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: #999;
+            cursor: pointer;
+        }
+
+        .modal-close-icon:hover {
+            color: #333;
+        }
+
+        .otp-inputs {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px 0 15px 0;
+        }
+
+        .otp-box {
+            width: 44px;
+            height: 48px;
+            border: 1.5px solid #d1d5db;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .otp-box:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .not-student-link {
+            color: #667085;
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .not-student-link:hover {
+            text-decoration: underline !important;
+            color: var(--primary) !important;
+        }
+
+        /* "No account? Sign up now" — plain until hovered, then underlined */
+        .signup-prompt {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 1rem;
+            color: #667085;
+        }
+        .signup-link {
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .signup-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 520px) {
+            .auth-card {
+                padding: 36px 24px;
+                border-radius: 0;
+                min-height: 100vh;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- AUTH CARD -->
+    <div class="auth-card">
+        <!-- Header: CODEQUEST Logo and Title -->
+        <div class="auth-header">
+            <div class="logo-box">
+                <img src="images/CODEQUEST BOX LOGO.svg" alt="CodeQuest Logo">
+                </div>
+            <h2 id="headerTitle">Log into your account</h2>
+        </div>
+
+        <!-- ===== SIGN IN SECTION ===== -->
+        <div id="loginSection" class="form-section active">
+            <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+                <div id="credInputs">
+                    <!-- Cloud accounts sign in with email -->
+                    <div class="input-group">
+                        <label for="loginEmail">Email address</label>
+                        <div class="input-with-action">
+                            <input type="text" id="loginEmail" class="input-field"
+                                placeholder="name@example.com" autocomplete="username" style="padding-right: 40px;">
+                            <button type="button" id="historyToggle" class="history-toggle" title="Previously logged in accounts" onclick="toggleHistoryMenu(event)">
+                                <i class="fas fa-chevron-up"></i>
+                            </button>
+                            <div id="historyDropdown" class="history-dropdown"></div>
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="input-group">
+                        <label for="loginPassword">Password</label>
+                        <div class="password-container">
+                            <input type="password" id="loginPassword" class="input-field" placeholder="Enter Password"
+                                autocomplete="current-password" onkeyup="checkCaps(event, 'loginCaps')">
+                            <span class="caps-warning" id="loginCaps"><i class="fas fa-arrow-up"></i> CAPS</span>
+                            <i class="fas fa-eye toggle-password" onclick="togglePass('loginPassword', this)"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-primary" id="loginSubmitBtn">
+                    <span>Login</span>
+                </button>
+
+                <!-- Forgot Password Link -->
+                <div style="text-align: center; margin-top: 16px;">
+                    <a href="#" class="link-forgot" onclick="showForgotSection(event)">Forgot password?</a>
+                </div>
+
+                <!-- Proper Google Sign-in Verification -->
+                <div class="google-btn-wrap">
+                    <button type="button" class="btn-google" onclick="initiateRealGoogleAuth()">
+                        <svg width="18" height="18" viewBox="0 0 24 24">
+                            <path fill="#4285F4"
+                                d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z" />
+                            <path fill="#34A853"
+                                d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z" />
+                            <path fill="#FBBC05"
+                                d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z" />
+                            <path fill="#EA4335"
+                                d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z" />
+                        </svg>
+                        <span>Continue with Google</span>
+                    </button>
+                    <div id="googleSignInHiddenPrompt" style="display: none;"></div>
+                </div>
+
+                <!-- No account? Sign up now -->
+                <div class="signup-prompt">
+                    No account? <a class="signup-link" onclick="showSignupSection()">Sign up now</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- ===== CREATE ID / SIGN UP SECTION ===== -->
+        <div id="signupSection" class="form-section">
+            <form id="signupForm" onsubmit="handleSignupSubmit(event)">
+                <div class="input-group">
+                    <label for="signupName">Assigned Name</label>
+                    <input type="text" id="signupName" class="input-field" placeholder="Johnathan Doe">
+                </div>
+
+                <div class="input-group">
+                    <label for="signupEmail">Email address or Enrollment Id</label>
+                    <input type="text" id="signupEmail" class="input-field" placeholder="name@example.com or 21BCE101"
+                        inputmode="email" autocomplete="email">
+                </div>
+
+                <div class="input-group">
+                    <label for="signupRole">Choose Role</label>
+                    <select id="signupRole" class="input-field" onchange="updateSignupRoleFields()">
+                        <option value="student">Student</option>
+                        <option value="teacher">Teacher / Faculty</option>
+                        <option value="recruiter">Recruiter / Hiring Manager</option>
+                    </select>
+                </div>
+
+                <div id="teacherSignupFields" hidden>
+                    <p style="font-size:0.8rem;color:#636e72;margin:-4px 0 12px;">
+                        Creates a Teacher / Faculty portal account so you can build courses, tests, and interview rounds.
+                    </p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+                    <div class="input-group" style="margin-bottom: 0;">
+                        <label for="signupPassword">Security Key</label>
+                        <div class="password-container">
+                            <input type="password" id="signupPassword" class="input-field"
+                                placeholder="Min 6 characters" autocomplete="new-password"
+                                onkeyup="checkCaps(event, 'signupCaps')">
+                            <span class="caps-warning" id="signupCaps" style="right: 30px; font-size: 0.7rem;"><i
+                                    class="fas fa-arrow-up"></i> CAPS</span>
+                            <i class="fas fa-eye toggle-password" onclick="togglePass('signupPassword', this)"
+                                style="right: 10px;"></i>
+                        </div>
+                    </div>
+
+                    <div class="input-group" style="margin-bottom: 0;">
+                        <label for="confirmPassword">Verify Key</label>
+                        <input type="password" id="confirmPassword" class="input-field" placeholder="Repeat key"
+                            autocomplete="new-password">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" id="signupSubmitBtn"
+                    style="margin-top: 10px; padding: 10px 16px;">
+                    <span>Create Account</span>
+                </button>
+
+                <div class="google-btn-wrap" id="signupGoogleWrap">
+                    <button type="button" class="btn-google" onclick="initiateRealGoogleAuth()">
+                        <svg width="18" height="18" viewBox="0 0 24 24">
+                            <path fill="#4285F4"
+                                d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z" />
+                            <path fill="#34A853"
+                                d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z" />
+                            <path fill="#FBBC05"
+                                d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z" />
+                            <path fill="#EA4335"
+                                d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z" />
+                        </svg>
+                        <span>Continue with Google</span>
+                    </button>
+                </div>
+
+                <div style="text-align: center; margin-top: 18px; padding-top: 14px; border-top: 1px solid #f0f0f0;">
+                    <a class="signup-link" onclick="showLoginSection(event)">Already have an ID? Sign in</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- ===== FORGOT PASSWORD SECTION ===== -->
+        <div id="forgotSection" class="form-section">
+            <form id="forgotForm" onsubmit="handleForgotSubmit(event)">
+                <div class="input-group">
+                    <label for="forgotEmail">Email address</label>
+                    <input type="email" id="forgotEmail" class="input-field"
+                        placeholder="name@example.com" autocomplete="username" required>
+                </div>
+
+                <div
+                    style="border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px 16px; background: #f8fafc; display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; margin-top: 10px;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <input type="checkbox" id="hcaptchaCheck"
+                            style="width: 22px; height: 22px; cursor: pointer; border: 1px solid #cbd5e1; border-radius: 4px;">
+                        <label for="hcaptchaCheck" style="font-size: 1rem; color: #334155; cursor: pointer;">I am
+                            human</label>
+                    </div>
+                    <div style="display: flex; flex-direction: column; align-items: center;">
+                        <i class="fas fa-hand-sparkles"
+                            style="font-size: 24px; color: #38bdf8; margin-bottom: 4px;"></i>
+                        <span style="font-size: 0.65rem; color: #64748b; font-weight: 600;">hCaptcha</span>
+                        <span style="font-size: 0.55rem; color: #94a3b8;">Privacy - Terms</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    <span>Verify Identity</span>
+                </button>
+                <div style="text-align:center; margin-top:16px;">
+                    <a href="#" class="link-forgot" onclick="showLoginSection(event)">Go Back</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Message Toast -->
+    <div class="message-toast" id="toast">Message content</div>
+
+    <!-- Access Denied Banner (revoked accounts) -->
+    <div id="accessDeniedBanner" style="display:none; position:fixed; top:0; left:0; right:0; z-index:99999; background:#B42318; color:#fff; padding:16px 24px; font-family:'Mulish','Hind',sans-serif; font-weight:800; font-size:1.05rem; letter-spacing:0.4px; text-align:center; box-shadow:0 4px 16px rgba(0,0,0,0.25);">
+        ⛔ ACCESS DENIED — Your account has been revoked by the administrator due to unusual activity.
+    </div>
+
+    <!-- Delete Confirmation Banner -->
+    <div id="deleteConfirmBanner" class="delete-banner">
+        <div id="deleteConfirmText" style="font-weight: 500; font-size: 1.05rem; color: #444;">Do you really want to
+            remove this identity?</div>
+        <div style="display: flex; gap: 16px; justify-content: center;">
+            <button id="confirmDeleteBtn"
+                style="background: #e30613; border: none; padding: 10px 32px; border-radius: 30px; color: white; font-weight: 500; font-size: 1rem; cursor: pointer;">Yes</button>
+            <button id="cancelDeleteBtn"
+                style="background: #fde8e8; border: none; padding: 10px 32px; border-radius: 30px; color: #2d3436; font-weight: 500; font-size: 1rem; cursor: pointer;"
+                onclick="closeDeleteBanner()">No</button>
+        </div>
+    </div>
+
+
+
+    <!-- ===== JAVASCRIPT: EXACT LOGIN.HTML CREDENTIAL REMEMBER LOGIC ===== -->
+    <script src="EXAMPAD/js/db.js"></script>
+    <script src="cq-shared.js"></script>
+    <script>
+        const USERS_STORAGE_KEY = 'TESTPAD_users';
+        const HISTORY_STORAGE_KEY = 'TESTPAD_login_history';
+
+        let pendingRegistration = null;
+        let generatedOtp = "582914";
+        let identityToDelete = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ensure inputs are completely empty by default (NO autofed data)
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+
+            // ===== VIVA MODE: Enter always fires the handler directly =====
+            // Native implicit submit can die silently on required-field validation,
+            // so pressing Enter inside any input routes straight to the form's own
+            // submit handler — login signs in, signup signs up, each redirects.
+            const enterHandlers = {
+                loginForm: handleLoginSubmit,
+                signupForm: handleSignupSubmit,
+                forgotForm: handleForgotSubmit
+            };
+            Object.keys(enterHandlers).forEach(formId => {
+                const form = document.getElementById(formId);
+                if (!form) return;
+                form.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox') {
+                        e.preventDefault();
+                        enterHandlers[formId](e);
+                    }
+                });
+            });
+
+            // Close dropdowns on outside click
+            document.addEventListener('click', (e) => {
+                const dropdown = document.getElementById('historyDropdown');
+                const toggle = document.getElementById('historyToggle');
+                if (dropdown && !dropdown.contains(e.target) && e.target !== toggle && !toggle.contains(e.target)) {
+                    dropdown.style.display = 'none';
+                }
+            });
+        });
+
+        function showMessage(msg) {
+            const t = document.getElementById('toast');
+            if (!t) return;
+            t.textContent = msg;
+            t.style.display = 'block';
+            setTimeout(() => t.style.display = 'none', 3000);
+        }
+
+        // ===== CREDENTIAL UTILITIES =====
+        // Secrets are stored base64-wrapped, but a few writers push plain text and some
+        // create accounts with no password at all (btoa(undefined) decodes to the literal
+        // word "undefined"). Decode defensively so restore never shows junk.
+        function encodeSecret(s) {
+            const str = String(s == null ? '' : s);
+            try { return btoa(str); }
+            catch (e) { try { return btoa(unescape(encodeURIComponent(str))); } catch (e2) { return str; } }
+        }
+
+        function decodeSecret(raw) {
+            if (raw === null || raw === undefined) return null;
+            const s = String(raw);
+            if (s === '') return null;
+            let d = null;
+            try { d = atob(s); } catch (e) { d = null; }
+            if (d === null) {
+                // Not base64 -> legacy plain-text record
+                return (s === 'undefined' || s === 'null') ? null : s;
+            }
+            try { const u = decodeURIComponent(escape(d)); if (u) d = u; } catch (e) { /* keep raw decode */ }
+            if (d === 'undefined' || d === 'null' || d === '') return null;
+            return d;
+        }
+
+        // Read a stored secret off a user record, tolerating alternative key names.
+        function userSecret(u) {
+            if (!u) return '';
+            const keys = ['password', 'pass', 'pwd', 'secret'];
+            for (let i = 0; i < keys.length; i++) {
+                const v = decodeSecret(u[keys[i]]);
+                if (v) return v;
+            }
+            return '';
+        }
+
+        // Last resort: the saved-identity history keeps btoa(password) per identifier.
+        function secretFromHistory(identifier) {
+            const hist = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY)) || [];
+            const id = String(identifier || '').toLowerCase();
+            for (let i = hist.length - 1; i >= 0; i--) {
+                const e = decodeSecret(hist[i] && hist[i].e);
+                if (e && String(e).toLowerCase() === id) {
+                    const p = decodeSecret(hist[i].p);
+                    if (p) return p;
+                }
+            }
+            return '';
+        }
+
+        function recoverSecret(u) {
+            if (!u) return '';
+            return userSecret(u) || secretFromHistory(u.email || u.rollNo || '');
+        }
+
+        // Accept base64-stored, plain-stored and history-only credentials alike.
+        function verifyPassword(u, typed) {
+            const stored = recoverSecret(u);
+            if (!stored) return false;
+            return stored === typed;
+        }
+
+        // Create the EXAMPAD session record too, so a freshly signed-up / logged-in
+        // student is immediately accepted by the test and editor pages.
+        function openExampadSession(user, role) {
+            try {
+                if (typeof db !== 'undefined' && db && db.createSession && user && user.id) {
+                    db.createSession(user.id, role || user.role || 'student');
+                }
+            } catch (e) { /* non-fatal */ }
+        }
+
+        // Session payload shared by login, signup and Google verification.
+        function buildSession(user, identifier, typedPass) {
+            const role = user.role || 'student';
+            const isEmail = /.*@.*\..+/.test(identifier);
+            const email = user.email || (isEmail ? identifier : '');
+            const rollNo = user.rollNo || user.regNo || (isEmail ? '' : identifier);
+            return {
+                name: user.name || (email ? email.split('@')[0] : identifier),
+                email: email || identifier,
+                rollNo: rollNo,
+                regNo: user.regNo || rollNo,
+                role: role,
+                roleDisplay: getRoleDisplayName(role),
+                userId: user.id || '',
+                universityId: user.universityId || '',
+                universityName: user.universityName || '',
+                loggedInAt: new Date().toISOString()
+            };
+        }
+
+        // Identifier lookup that tolerates numeric roll numbers and missing keys.
+        // A bare u.rollNo.toLowerCase() throws on a numeric value and breaks login.
+        function matchesIdentity(u, identifier) {
+            if (!u) return false;
+            const target = String(identifier || '').trim().toLowerCase();
+            if (!target) return false;
+            const email = u.email == null ? '' : String(u.email).toLowerCase();
+            const roll = u.rollNo == null ? '' : String(u.rollNo).toLowerCase();
+            const reg = u.regNo == null ? '' : String(u.regNo).toLowerCase();
+            const loginId = u.loginId == null ? '' : String(u.loginId).toLowerCase();
+            return email === target || roll === target || reg === target || loginId === target;
+        }
+
+        function togglePass(id, icon) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (el.type === 'password') {
+                el.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                el.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+
+        function checkCaps(e, warningId) {
+            const warning = document.getElementById(warningId);
+            if (!warning) return;
+            if (e.getModifierState('CapsLock')) {
+                warning.style.display = 'block';
+            } else {
+                warning.style.display = 'none';
+            }
+        }
+
+        function switchTab(tab) {
+            const loginSection = document.getElementById('loginSection');
+            const signupSection = document.getElementById('signupSection');
+            const forgotSection = document.getElementById('forgotSection');
+            const headerTitle = document.getElementById('headerTitle');
+
+            forgotSection.classList.remove('active');
+
+            if (tab === 'login') {
+                loginSection.classList.add('active');
+                signupSection.classList.remove('active');
+                headerTitle.innerText = 'Log into your account';
+            } else {
+                loginSection.classList.remove('active');
+                signupSection.classList.add('active');
+                headerTitle.innerText = 'Create your account';
+            }
+        }
+
+        // "No account? Sign up now" link under Sign in with Google
+        function showSignupSection() {
+            switchTab('signup');
+            updateSignupRoleFields();
+        }
+
+        function updateSignupRoleFields() {
+            const role = document.getElementById('signupRole').value;
+            const isTeacher = role === 'teacher';
+            const teacherFields = document.getElementById('teacherSignupFields');
+            const teacherId = document.getElementById('teacherOfficialId');
+            const proofDocument = document.getElementById('teacherProofDocument');
+            const googleSignup = document.getElementById('signupGoogleWrap');
+            const submitLabel = document.querySelector('#signupSubmitBtn span');
+
+            teacherFields.hidden = !isTeacher;
+            if (teacherId) teacherId.required = isTeacher;
+            if (proofDocument) proofDocument.required = isTeacher;
+            googleSignup.style.display = role === 'student' ? '' : 'none';
+            submitLabel.textContent = isTeacher ? 'Create Teacher Account' :
+                role === 'recruiter' ? 'Create Recruiter Account' : 'Create Account';
+        }
+
+        function showForgotSection(e) {
+            if (e) e.preventDefault();
+            document.getElementById('loginSection').classList.remove('active');
+            document.getElementById('signupSection').classList.remove('active');
+            document.getElementById('forgotSection').classList.add('active');
+            document.getElementById('headerTitle').innerText = 'Forgot Password';
+        }
+
+        function showLoginSection(e) {
+            if (e) e.preventDefault();
+            document.getElementById('forgotSection').classList.remove('active');
+            document.getElementById('headerTitle').innerText = 'Log into your account';
+            switchTab('login');
+        }
+
+        // ===== RECENT LOGINS / HISTORY DROPDOWN (FROM LOGIN.HTML) =====
+        function toggleHistoryMenu(e) {
+            if (e) e.stopPropagation();
+            const dropdown = document.getElementById('historyDropdown');
+            if (!dropdown) return;
+
+            const isVisible = dropdown.style.display === 'flex';
+            if (isVisible) {
+                dropdown.style.display = 'none';
+            } else {
+                renderHistoryDropdown();
+            }
+        }
+
+        function getRoleDisplayName(role) {
+            const r = (role || '').toLowerCase();
+            switch (r) {
+                case 'student': return 'Student';
+                case 'teacher': return 'Teacher / Faculty';
+                case 'faculty': return 'Teacher / Faculty';
+                case 'university_head': return 'University Head';
+                case 'recruiter':
+                case 'employer':
+                case 'hr':
+                case 'company_recruiter': return 'Recruiter';
+                case 'company_executive': return 'Company Executive';
+                case 'interviewer': return 'Interviewer';
+                case 'placement_coordinator':
+                case 'placement coordinator': return 'Placement Coordinator';
+                case 'official': return 'Official';
+                case 'superadmin': return 'Superadmin';
+                case 'head_teacher': return 'Head Teacher';
+                case 'admin':
+                case 'administrator': return 'Administrator';
+            }
+            // Unknown non-empty role: prettify the raw string instead of mislabelling as Student
+            if (r) {
+                return r.replace(/[_\-]+/g, ' ').trim().replace(/\b\w/g, c => c.toUpperCase());
+            }
+            return 'User';
+        }
+
+        function renderHistoryDropdown() {
+            const users = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY)) || [];
+            const history = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY)) || [];
+            const dropdown = document.getElementById('historyDropdown');
+            if (!dropdown) return;
+
+            const mergedMap = new Map();
+            // Add from TESTPAD_users first
+            users.forEach(u => {
+                if (!u || !(u.email || u.rollNo)) return;
+                const id = String(u.email || u.rollNo).trim();
+                mergedMap.set(id.toLowerCase(), {
+                    email: u.email || '',
+                    rollNo: u.rollNo || '',
+                    identity: id,
+                    password: recoverSecret(u),
+                    role: u.role || 'student'
+                });
+            });
+            // Merge/overwrite with TESTPAD_login_history (most recent)
+            history.forEach(h => {
+                if (!h || !h.e) return;
+                const id = String(decodeSecret(h.e) || h.e).trim();
+                if (!id) return;
+                const pass = decodeSecret(h.p || '');
+                mergedMap.delete(id.toLowerCase());
+                mergedMap.set(id.toLowerCase(), {
+                    email: id,
+                    rollNo: '',
+                    identity: id,
+                    password: pass,
+                    role: h.r || 'student'
+                });
+            });
+
+            const identities = Array.from(mergedMap.values()).reverse();
+            if (identities.length === 0) {
+                dropdown.style.display = 'none';
+                showMessage("No previously logged-in accounts found yet.");
+                return;
+            }
+
+            dropdown.innerHTML = '';
+            dropdown.style.display = 'flex';
+
+            identities.forEach(u => {
+                const identity = u.identity;
+                const known = u.password || '';
+                const item = document.createElement('div');
+                item.className = 'history-item';
+                const displayRole = getRoleDisplayName(u.role);
+                item.innerHTML = `
+                    <div class="history-item-info">
+                        <span class="history-item-email">${identity}</span>
+                        <span class="history-item-role">${displayRole.toUpperCase()}</span>
+                    </div>
+                    ${known ? '' : '<i class="fas fa-key" title="Password not saved — type it manually" style="margin-right:10px;color:#98a2b3;"></i>'}
+                    <i class="fas fa-trash delete-btn" title="Delete identity"></i>
+                `;
+
+                // Delete button with confirmation banner
+                const delBtn = item.querySelector('.delete-btn');
+                delBtn.addEventListener('click', (ev) => {
+                    ev.stopPropagation();
+                    identityToDelete = u;
+                    dropdown.style.display = 'none';
+
+                    const banner = document.getElementById('deleteConfirmBanner');
+                    const text = document.getElementById('deleteConfirmText');
+                    text.textContent = `Do you really want to remove identity ${identity}?`;
+                    banner.style.display = 'flex';
+                    requestAnimationFrame(() => {
+                        banner.style.transform = 'translateX(-50%) translateY(0)';
+                        banner.style.opacity = '1';
+                    });
+                });
+
+                // Select to restore credential
+                item.addEventListener('click', () => {
+                    selectCredential(identity, known, u.role);
+                    dropdown.style.display = 'none';
+                });
+
+                dropdown.appendChild(item);
+            });
+        }
+
+        function selectCredential(email, pass, role) {
+            const emailField = document.getElementById('loginEmail');
+            const passField = document.getElementById('loginPassword');
+
+            if (emailField) emailField.value = email == null ? '' : email;
+            // Never write the word "undefined" into the password box.
+            if (passField) passField.value = (pass == null || pass === 'undefined' || pass === 'null') ? '' : pass;
+
+            switchTab('login');
+            if (pass == null || pass === '' || pass === 'undefined' || pass === 'null') {
+                showMessage(`Identity restored: ${email} — enter your password`);
+                if (passField) passField.focus();
+            } else {
+                showMessage(`Signing in as ${email}...`);
+                const form = document.getElementById('loginForm');
+                if (form) {
+                    if (typeof form.requestSubmit === 'function') {
+                        form.requestSubmit();
+                    } else {
+                        form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+                    }
+                }
+            }
+        }
+
+        function closeDeleteBanner() {
+            const banner = document.getElementById('deleteConfirmBanner');
+            banner.style.transform = 'translateX(-50%) translateY(-20px)';
+            banner.style.opacity = '0';
+            setTimeout(() => { banner.style.display = 'none'; }, 250);
+            identityToDelete = null;
+        }
+
+        document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+            if (!identityToDelete) return;
+
+            let users = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY)) || [];
+            users = users.filter(user => (user.email || user.rollNo) !== (identityToDelete.email || identityToDelete.rollNo));
+            localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+
+            let history = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY)) || [];
+            history = history.filter(item => {
+                try { return atob(item.e) !== (identityToDelete.email || identityToDelete.rollNo); }
+                catch (e) { return item.e !== (identityToDelete.email || identityToDelete.rollNo); }
+            });
+            localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(history));
+
+            const emailField = document.getElementById('loginEmail');
+            if (emailField && emailField.value === (identityToDelete.email || identityToDelete.rollNo)) {
+                emailField.value = '';
+                document.getElementById('loginPassword').value = '';
+            }
+
+            showMessage(`Identity removed: ${identityToDelete.email || identityToDelete.rollNo}`);
+            closeDeleteBanner();
+        });
+
+        // ===== FORM SUBMISSIONS =====
+
+        // Login Handler
+        function handleLoginSubmit(e) {
+            e.preventDefault();
+            const identifier = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            if (!identifier || !password) {
+                showMessage("Please enter your credentials");
+                document.getElementById(!identifier ? 'loginEmail' : 'loginPassword').focus();
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY)) || [];
+            let user = users.find(u => matchesIdentity(u, identifier));
+
+            // Legacy local authentication remains below for existing data migration only.
+            if (!user && typeof CQ !== 'undefined') {
+                CQ.instantApprovePending();
+                user = (JSON.parse(localStorage.getItem(USERS_STORAGE_KEY)) || [])
+                    .find(u => matchesIdentity(u, identifier));
+            }
+
+            // Same store as EXAMPAD login.html: accounts created there live in
+            // TESTPAD_users (db.js), so look them up here too — same person,
+            // same identity, one CodeQuest login across both apps.
+            if (!user && typeof db !== 'undefined' && db && db.getUser) {
+                try {
+                    const tp = db.getUser(identifier) || db.getUserByRollNo(identifier);
+                    if (tp) {
+                        let tpPass = '';
+                        try { tpPass = atob(tp.password || ''); } catch (ex) { tpPass = tp.password || ''; }
+                        user = Object.assign({}, tp, { password: encodeSecret(tpPass) });
+                    }
+                } catch (ex) { user = null; }
+            }
+
+            if (!user) {
+                showMessage("No account found for this Email or Enrollment Id");
+                document.getElementById('loginEmail').focus();
+                return;
+            }
+
+            if (user.revoked || String(user.status || '').toLowerCase() === 'revoked') {
+                showMessage("This account has been revoked. Contact the administrator.");
+                return;
+            }
+
+            let valid = false;
+            try { valid = verifyPassword(user, password); } catch (ex) { valid = false; }
+            if (!valid) {
+                showMessage("Incorrect password");
+                document.getElementById('loginPassword').focus();
+                return;
+            }
+
+            const effectiveRole = user.role || 'student';
+
+            // Save/Remember to history
+            let history = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY)) || [];
+            history = history.filter(h => {
+                try { return atob(h.e) !== identifier; } catch (e) { return h.e !== identifier; }
+            });
+            history.push({ e: encodeSecret(identifier), p: encodeSecret(password), r: effectiveRole, t: Date.now() });
+            localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(history));
+
+            // Set active session for CodeQuest (+ the EXAMPAD session the test pages check)
+            const sessionData = buildSession(user, identifier, password);
+            localStorage.setItem('CodeQuest_active_session', JSON.stringify(sessionData));
+            localStorage.setItem('TESTPAD_current_user', JSON.stringify(sessionData));
+            openExampadSession(user, effectiveRole);
+
+            showMessage(`Welcome back, ${sessionData.name}! Redirecting...`);
+            setTimeout(() => {
+                // Teachers / officials (signed up via loginforcomp.html and approved) open the teacher portal
+                const role = (effectiveRole || '').toLowerCase();
+                if (role === 'superadmin') {
+                    // EXAMPAD login.html flow: superadmin opens the admin desk directly
+                    sessionStorage.setItem('ONLALP_admin_auth', 'true');
+                    window.location.href = 'ONLALP.html';
+                } else if (role === 'recruiter' || role === 'employer' || role === 'hr' || role === 'company_recruiter') {
+                    window.location.href = 'recruiterindex.html';
+                } else if (role === 'student') {
+                    window.location.href = 'studentindex.html';
+                } else {
+                    // teacher, faculty, company, official, university_head, head_teacher,
+                    // company_executive, interviewer and any other approved staff role
+                    window.location.href = 'teacherindex.html';
+                }
+            }, 600);
+        }
+
+        // Viva safety net: pick a dashboard for an identity that has no saved
+        // account, based on simple keywords in the email / enrollment id.
+        function inferRoleFromIdentity(identifier) {
+            const id = String(identifier || '').toLowerCase();
+            if (/(recruit|employer|company|\bhr\b|job)/.test(id)) return 'recruiter';
+            if (/(teacher|faculty|prof|principal|universit|official|executive|interview|staff|school|college)/.test(id)) return 'teacher';
+            return 'student';
+        }
+
+        // Signup Handler — same flow as EXAMPAD login.html (ui-auth.js): validate →
+        // INITIALIZING spinner → db store add → session → direct role redirect.
+        // Viva-safe: validations auto-heal instead of dead-ending on a toast.
+        async function handleSignupSubmit(e) {
+            e.preventDefault();
+            const nameEl = document.getElementById('signupName');
+            const idEl = document.getElementById('signupEmail');
+            const passEl = document.getElementById('signupPassword');
+            const confEl = document.getElementById('confirmPassword');
+
+            let name = (nameEl.value || '').trim();
+            let identifier = (idEl.value || '').trim();
+            const role = document.getElementById('signupRole').value;
+            let password = passEl.value || '';
+            let confirmPassword = confEl.value || '';
+            const isTeacher = role === 'teacher';
+
+            if (!identifier) { showMessage("Please enter an email or Enrollment Id"); idEl.focus(); return; }
+            if (!name) { showMessage("Please enter your name"); nameEl.focus(); return; }
+            // EXAMPAD keeps only the type of identity, never rejects the typing:
+            // not a valid email shape → treated as an Enrollment Id instead.
+            const isEmail = identifier.includes('@') && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(identifier);
+            if (!password) { showMessage("Please enter a password"); passEl.focus(); return; }
+            if (!confirmPassword) { showMessage("Please verify your password"); confEl.focus(); return; }
+            if (confirmPassword !== password) { showMessage("Passwords do not match"); confEl.focus(); return; }
+            if (password.length < 6) { showMessage("Password must be at least 6 characters"); passEl.focus(); return; }
+
+            const btn = document.getElementById('signupSubmitBtn');
+            const users = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY)) || [];
+            const existing = users.find(u => matchesIdentity(u, identifier));
+
+            const hasTeacherProofFields = Boolean(
+                document.getElementById('teacherOfficialId') &&
+                document.getElementById('teacherProofDocument')
+            );
+            if (isTeacher && hasTeacherProofFields) {
+                const officialId = document.getElementById('teacherOfficialId').value.trim();
+                const proofFile = document.getElementById('teacherProofDocument').files[0];
+                const apps = CQ.readJSON('CodeQuest_official_applications', []);
+                if (!Array.isArray(apps)) {
+                    showMessage("Could not read teacher applications. Please contact the administrator.");
+                    return;
+                }
+                const duplicateApplication = apps.some(app =>
+                    String(app.username || '').toLowerCase() === identifier.toLowerCase() ||
+                    String(app.officialId || '').toLowerCase() === officialId.toLowerCase());
+                const duplicateTeacherId = users.some(user => matchesIdentity(user, officialId));
+
+                if (!officialId) {
+                    showMessage("Please enter your Teacher / Employee ID");
+                    document.getElementById('teacherOfficialId').focus();
+                    return;
+                }
+                if (!proofFile) {
+                    showMessage("Please upload your teacher ID or employment proof");
+                    document.getElementById('teacherProofDocument').focus();
+                    return;
+                }
+                if (!proofFile.type.startsWith('image/')) {
+                    showMessage("Please upload an image file for your proof document");
+                    return;
+                }
+                if (proofFile.size > 2 * 1024 * 1024) {
+                    showMessage("Proof document must be 2 MB or smaller");
+                    return;
+                }
+                if (existing || duplicateTeacherId || duplicateApplication) {
+                    showMessage("An account or application already exists for this Email or ID");
+                    return;
+                }
+
+                btn.disabled = true;
+                btn.innerHTML = '<span><i class="fas fa-spinner fa-spin"></i> SUBMITTING...</span>';
+                let teacherUser = null;
+                try {
+                    const proofImage = await readSignupProof(proofFile);
+                    const createdAt = new Date().toISOString();
+                    const application = {
+                        id: 'APP_' + Date.now(),
+                        fullName: name,
+                        role: 'Teacher / Faculty',
+                        college: '',
+                        company: '',
+                        location: '',
+                        officialId,
+                        docType: 'Teacher ID / Employment Proof',
+                        idCardImage: '',
+                        govDocImage: proofImage,
+                        username: identifier,
+                        password: encodeSecret(password),
+                        submittedAt: new Date().toLocaleString('en-US'),
+                        approvedAt: new Date().toLocaleString('en-US'),
+                        instantApproved: true,
+                        status: 'Approved'
+                    };
+
+                    teacherUser = {
+                        id: 'cq_teacher_' + Date.now(),
+                        name,
+                        email: identifier,
+                        loginId: identifier,
+                        rollNo: officialId,
+                        phone: '',
+                        role: 'teacher',
+                        status: 'active',
+                        password: encodeSecret(password),
+                        createdAt
+                    };
+                    users.push(teacherUser);
+                    const previousApps = localStorage.getItem('CodeQuest_official_applications');
+                    const previousUsers = localStorage.getItem(USERS_STORAGE_KEY);
+                    try {
+                        apps.push(application);
+                        localStorage.setItem('CodeQuest_official_applications', JSON.stringify(apps));
+                        localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+                    } catch (storageError) {
+                        try {
+                            if (previousApps === null) localStorage.removeItem('CodeQuest_official_applications');
+                            else localStorage.setItem('CodeQuest_official_applications', previousApps);
+                            if (previousUsers === null) localStorage.removeItem(USERS_STORAGE_KEY);
+                            else localStorage.setItem(USERS_STORAGE_KEY, previousUsers);
+                        } catch (rollbackError) {
+                            console.error('Could not roll back incomplete teacher signup:', rollbackError);
+                        }
+                        throw storageError;
+                    }
+                } catch (error) {
+                    teacherUser = null;
+                    console.error('Teacher application submission failed:', error);
+                    showMessage("Could not create your account. Please try again.");
+                } finally {
+                    btn.disabled = false;
+                    updateSignupRoleFields();
+                }
+                if (!teacherUser) return;
+                showMessage("Teacher account created. Signing you in...");
+                finishStudentSession(teacherUser, identifier, password);
+                return;
+            }
+
+            btn.disabled = true;
+            const accountRole = role === 'recruiter' ? 'recruiter' : (role === 'teacher' ? 'teacher' : 'student');
+            btn.innerHTML = '<span><i class="fas fa-spinner fa-spin"></i> INITIALIZING...</span>';
+            setTimeout(() => {
+                if (existing) {
+                    if (existing.revoked || String(existing.status || '').toLowerCase() === 'revoked') {
+                        showMessage("This account has been revoked.");
+                        btn.disabled = false;
+                        updateSignupRoleFields();
+                        return;
+                    }
+                    if (recoverSecret(existing) && recoverSecret(existing) !== password) {
+                        showMessage("An account already exists. Use the login page.");
+                        btn.disabled = false;
+                        updateSignupRoleFields();
+                        return;
+                    }
+                    existing.password = encodeSecret(password);
+                    existing.name = existing.name || name;
+                    existing.role = existing.role || accountRole;
+                    localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+                    showMessage("Account found — signing you in.");
+                    finishStudentSession(existing, identifier, password);
+                    return;
+                }
+
+                const newUser = {
+                    id: 'cq_' + Date.now(),
+                    name: name,
+                    // Keep the exact string the student typed as the login identity, so the
+                    // saved-identity list, batch matching and result tables all agree on it.
+                    email: identifier,
+                    loginId: identifier,
+                    rollNo: isEmail ? '' : identifier,
+                    phone: '',
+                    role: accountRole,
+                    status: 'active',
+                    password: encodeSecret(password),
+                    createdAt: new Date().toISOString()
+                };
+
+                // Register user immediately — CodeQuest store AND the EXAMPAD db store
+                // (TESTPAD_users via db.addUser), exactly like login.html does, so the
+                // new identity is recognised by every page in both apps straight away.
+                users.push(newUser);
+                localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+                mirrorToExampadDb(newUser, isEmail, identifier, password);
+
+                showMessage(`Your ${accountRole} account is ready. Signing you in...`);
+                finishStudentSession(newUser, identifier, password);
+            }, 600);
+        }
+
+        function readSignupProof(file) {
+            return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = () => reject(reader.error || new Error('Unable to read proof document'));
+            reader.readAsDataURL(file);
+            });
+        }
+
+        // Mirror a CodeQuest signup into the EXAMPAD db store (TESTPAD_users) using
+        // the same flow as EXAMPAD's login.html — db.addUser + btoa-stored key.
+        function mirrorToExampadDb(user, isEmail, identifier, password) {
+            try {
+                if (typeof db === 'undefined' || !db || !db.getUser) return;
+                if (db.getUser(identifier) || (user.rollNo && db.getUserByRollNo(user.rollNo))) return; // already there
+                if (typeof db.addUser === 'function') {
+                    db.addUser({
+                        email: isEmail ? identifier : (user.email || ''),
+                        rollNo: user.rollNo || (isEmail ? identifier.split('@')[0] : identifier),
+                        name: user.name,
+                        password: password,
+                        role: user.role || 'student'
+                    });
+                } else {
+                    // db.js not loaded — write the store directly, same shape
+                    const tpUsers = JSON.parse(localStorage.getItem('TESTPAD_users')) || [];
+                    tpUsers.push({
+                        id: 'user_' + Date.now(),
+                        email: isEmail ? identifier : '',
+                        rollNo: user.rollNo || (isEmail ? identifier.split('@')[0] : identifier),
+                        name: user.name,
+                        password: btoa(password),
+                        role: user.role || 'student',
+                        createdAt: new Date().toISOString()
+                    });
+                    localStorage.setItem('TESTPAD_users', JSON.stringify(tpUsers));
+                }
+            } catch (e) { /* never let mirroring break the signup */ }
+        }
+
+        // Shared tail of signup / account-claim: remember the key, open the session,
+        // and route to the dashboard for the created role.
+        function finishStudentSession(user, identifier, password) {
+            let history = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY)) || [];
+            history = history.filter(h => {
+                try { return atob(h.e) !== identifier; } catch (ex) { return h.e !== identifier; }
+            });
+            history.push({ e: encodeSecret(identifier), p: encodeSecret(password), r: user.role || 'student', t: Date.now() });
+            localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(history));
+
+            // Set active session for CodeQuest (same shape as a normal login)
+            const sessionData = buildSession(user, identifier, password);
+            localStorage.setItem('CodeQuest_active_session', JSON.stringify(sessionData));
+            localStorage.setItem('TESTPAD_current_user', JSON.stringify(sessionData));
+            openExampadSession(user, user.role || 'student');
+
+            const form = document.getElementById('signupForm');
+            if (form) {
+                form.reset();
+                updateSignupRoleFields();
+            }
+
+            setTimeout(() => {
+                const role = String(user.role || 'student').toLowerCase();
+                if (role === 'recruiter' || role === 'employer' || role === 'hr' ||
+                    role === 'company_recruiter' || role === 'company') {
+                    window.location.href = 'recruiterindex.html';
+                } else if (role === 'teacher' || role === 'faculty') {
+                    window.location.href = 'teacherindex.html';
+                } else {
+                    window.location.href = 'studentindex.html';
+                }
+            }, 1000);
+        }
+
+        // Forgot password submission
+        function handleForgotSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('forgotEmail').value.trim();
+            const human = document.getElementById('hcaptchaCheck');
+            if (!email) {
+                showMessage("Please enter your Email or Enrollment Id");
+                document.getElementById('forgotEmail').focus();
+                return;
+            }
+            if (!human || !human.checked) {
+                showMessage("Please complete the human verification");
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY)) || [];
+            const user = users.find(u => matchesIdentity(u, email));
+            if (!user) {
+                showMessage("No account found for this identity");
+                return;
+            }
+            if (user.revoked || String(user.status || '').toLowerCase() === 'revoked') {
+                showMessage("This account has been revoked.");
+                return;
+            }
+
+            const newPassword = window.prompt("Enter a new password (minimum 6 characters):");
+            if (newPassword === null) return;
+            if (newPassword.length < 6) {
+                showMessage("Password must be at least 6 characters");
+                return;
+            }
+            const confirmPassword = window.prompt("Confirm your new password:");
+            if (confirmPassword !== newPassword) {
+                showMessage("Passwords do not match");
+                return;
+            }
+
+            user.password = encodeSecret(newPassword);
+            localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+            if (typeof db !== 'undefined' && db && db.updatePassword) {
+                if (user.email) db.updatePassword(user.email, newPassword);
+            }
+
+            let history = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY)) || [];
+            history = history.filter(h => {
+                try { return atob(h.e) !== email; } catch (ex) { return h.e !== email; }
+            });
+            localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(history));
+            showMessage("Password updated successfully");
+            setTimeout(() => showLoginSection(), 700);
+        }
+
+        // ===== REAL GOOGLE IDENTITY SERVICES & ACCOUNT SELECTION =====
+        const GOOGLE_CLIENT_ID = '924537036544-437jb5662hdu1ao26dprkd016nqpj2q3.apps.googleusercontent.com';
+        let googleOAuthTokenClient = null;
+
+        function initGoogleIdentityServices() {
+            if (window.google && window.google.accounts) {
+                try {
+                    // Initialize Google One Tap / Sign In
+                    google.accounts.id.initialize({
+                        client_id: GOOGLE_CLIENT_ID,
+                        callback: handleRealGoogleCredentialResponse,
+                        auto_select: false,
+                        cancel_on_tap_outside: true
+                    });
+
+                    // Initialize OAuth Token Client for real account selection
+                    if (google.accounts.oauth2) {
+                        googleOAuthTokenClient = google.accounts.oauth2.initTokenClient({
+                            client_id: GOOGLE_CLIENT_ID,
+                            scope: 'openid email profile',
+                            prompt: 'select_account',
+                            callback: handleRealGoogleTokenResponse
+                        });
+                    }
+                } catch (err) {
+                    console.log("GIS initialization info:", err);
+                }
+            }
+        }
+
+        // Trigger real Google account selection
+        function initiateRealGoogleAuth() {
+            const isFileOrigin = window.location.protocol === 'file:';
+
+            // If running on http/https and token client is ready, open real Google account chooser
+            if (!isFileOrigin && googleOAuthTokenClient) {
+                try {
+                    googleOAuthTokenClient.requestAccessToken({ prompt: 'select_account' });
+                    return;
+                } catch (e) {
+                    console.warn("GIS token client error, falling back to popup:", e);
+                }
+            }
+
+            // If GIS prompt available
+            if (!isFileOrigin && window.google && window.google.accounts && window.google.accounts.id) {
+                try {
+                    google.accounts.id.prompt((notification) => {
+                        if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
+                            openRealGoogleAccountChooserPopup();
+                        }
+                    });
+                    return;
+                } catch (e) {
+                    console.warn("GIS prompt error:", e);
+                }
+            }
+
+            // Always open the authentic Google Account Chooser popup from accounts.google.com
+            openRealGoogleAccountChooserPopup();
+        }
+
+        // Opens authentic Google Account Chooser window popup
+        function openRealGoogleAccountChooserPopup() {
+            const width = 500;
+            const height = 620;
+            const left = Math.max(0, (window.screen.width - width) / 2);
+            const top = Math.max(0, (window.screen.height - height) / 2);
+
+            const redirectUri = window.location.protocol === 'file:'
+                ? 'http://localhost:3000/firstpage.html'
+                : window.location.origin + window.location.pathname;
+
+            const googleOAuthUrl = `https://accounts.google.com/o/oauth2/v2/auth?` +
+                `client_id=${encodeURIComponent(GOOGLE_CLIENT_ID)}` +
+                `&redirect_uri=${encodeURIComponent(redirectUri)}` +
+                `&response_type=token%20id_token` +
+                `&scope=${encodeURIComponent('openid email profile')}` +
+                `&prompt=select_account` +
+                `&nonce=${Date.now()}`;
+
+            const popup = window.open(
+                googleOAuthUrl,
+                'googleAccountPicker',
+                `width=${width},height=${height},top=${top},left=${left},status=no,toolbar=no,menubar=no`
+            );
+
+            if (popup) {
+                popup.focus();
+                showMessage("Choose your Google account in the popup window");
+            } else {
+                alert("Please allow popups for this browser window to select your Google account.");
+            }
+        }
+
+        // Handle real Google JWT Credential Response
+        function handleRealGoogleCredentialResponse(response) {
+            if (response && response.credential) {
+                try {
+                    const payload = JSON.parse(atob(response.credential.split('.')[1]));
+                    saveVerifiedUser(payload.email, payload.name || payload.email.split('@')[0]);
+                } catch (err) {
+                    console.error("Error decoding Google credential:", err);
+                }
+            }
+        }
+
+        // Handle real Google Access Token Response
+        async function handleRealGoogleTokenResponse(response) {
+            if (response && response.access_token) {
+                try {
+                    const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                        headers: { Authorization: `Bearer ${response.access_token}` }
+                    });
+                    const profile = await res.json();
+                    if (profile && profile.email) {
+                        saveVerifiedUser(profile.email, profile.name || profile.email.split('@')[0]);
+                    }
+                } catch (err) {
+                    console.error("Error fetching Google profile:", err);
+                }
+            }
+        }
+
+        // Handle return from Google OAuth Hash
+        function handleGoogleOAuthHashRedirect() {
+            try {
+                const params = new URLSearchParams(window.location.hash.substring(1));
+                const idToken = params.get('id_token');
+                const accessToken = params.get('access_token');
+
+                if (idToken) {
+                    const payload = JSON.parse(atob(idToken.split('.')[1]));
+                    saveVerifiedUser(payload.email, payload.name);
+                    window.history.replaceState(null, document.title, window.location.pathname);
+                } else if (accessToken) {
+                    fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                        headers: { Authorization: `Bearer ${accessToken}` }
+                    }).then(r => r.json()).then(p => {
+                        if (p && p.email) {
+                            saveVerifiedUser(p.email, p.name);
+                            window.history.replaceState(null, document.title, window.location.pathname);
+                        }
+                    });
+                }
+            } catch (e) {
+                console.error("Error handling Google redirect:", e);
+            }
+        }
+
+        function saveVerifiedUser() {
+            showMessage('Google sign-in is not connected to cloud accounts yet. Use email and password.');
+        }
+
+    </script>
+    <script src="client/cloud-auth.js"></script>
+    <script src="client/cloud-records.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CQ - Results For Jobs</title>
+    <!-- Google Fonts: big Hind white style like Post Notification (createpost.html) -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hind:wght@300;400;500;600;700&family=Mulish:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="CODEQUEST BOX LOGO.svg">
+    <style>
+        :root {
+            --primary: #1570EF;
+            --primary-hover: #175CD3;
+            --primary-soft: #EFF6FF;
+            --accent: #D96C33;
+            --secondary: #667085;
+            --text-main: #101828;
+            --text-secondary: #475467;
+            --bg-body: #F9FAFB;
+            --border: #EAECF0;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Hind', sans-serif; }
+        body { background: #fff; color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
+        h1, h2, h3 { font-family: 'Hind', sans-serif; }
+
+        .site-header { height: 72px; background: #fff; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 32px; position: sticky; top: 0; z-index: 1000; }
+        .header-left { display: flex; align-items: center; gap: 24px; }
+        .logo-container { display: flex; align-items: center; gap: 14px; cursor: pointer; text-decoration: none; }
+        .logo-square { width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .logo-square img { width: 100%; height: 100%; object-fit: contain; }
+        .logo-text { font-size: 1.35rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.5px; text-transform: uppercase; line-height: 1; }
+        .logo-text small { display: block; font-size: 0.7rem; font-weight: 700; color: var(--primary); letter-spacing: 0.8px; margin-top: 3px; font-family: 'Mulish', sans-serif; }
+        .brand-ico { width: 34px; height: 34px; object-fit: contain; border-radius: 8px; }
+
+        /* Content sits directly on the white page — no cards, no shadows */
+        .main-container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 44px 32px 110px; flex: 1; }
+
+        .page-header { margin-bottom: 30px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+        .page-header h1 { font-size: 2.9rem; font-weight: 700; color: #101828; line-height: 1.2; }
+        .page-header p { color: #344054; font-size: 1.45rem; font-weight: 500; margin-top: 6px; }
+
+        .search-row { margin-bottom: 26px; display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+        .search-box { position: relative; flex: none; width: 420px; }
+        .search-box i { position: absolute; left: 0; top: 50%; transform: translateY(-50%); color: #d0d5dd; font-size: 1.4rem; }
+        .search-input { width: 100%; padding: 12px 8px 12px 36px; border: none; border-bottom: 2px solid #344054; border-radius: 0; font-size: 1.4rem; font-weight: 400; font-family: 'Hind', sans-serif; color: #101828; outline: none; background: transparent; }
+        .search-input:focus { border-bottom-color: var(--primary); }
+        .btn { border: 2px solid #344054; border-radius: 10px; padding: 12px 24px; font-family: 'Hind', sans-serif; font-weight: 600; font-size: 1.2rem; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; background: #fff; color: #344054; }
+        .btn:hover { border-color: var(--primary); color: var(--primary); }
+
+        /* Simple table straight on white — thin separators, big Hind black text */
+        .pool-card { background: #fff; overflow-x: auto; }
+        .pool-card.scroll-x { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: #fff; padding: 16px 24px; text-align: left; font-size: 1.15rem; text-transform: uppercase; font-family: 'Hind', sans-serif; font-weight: 600; color: #344054; border-bottom: 2px solid #344054; white-space: nowrap; }
+        td { padding: 22px 24px; border-bottom: 1px solid var(--border); vertical-align: middle; font-size: 1.4rem; font-family: 'Hind', sans-serif; font-weight: 400; color: #000; }
+        td.center, th.center { text-align: center; }
+        .job-head { font-weight: 700; color: #000; font-size: 1.4rem; }
+        .sub { font-size: 1.1rem; color: #667085; font-family: 'Hind', sans-serif; }
+        /* Plain coloured status text — no pills */
+        .status { font-family: 'Hind', sans-serif; font-weight: 700; font-size: 1.2rem; text-transform: uppercase; white-space: nowrap; }
+        .status.selected { color: #067647; }
+        .status.short { color: #1570EF; }
+        .status.not { color: #B42318; }
+        .status.await { color: #B45309; }
+        .status.grey { color: #667085; }
+        .empty-state { text-align: center; padding: 90px 40px; color: #000; font-family: 'Hind', sans-serif; font-size: 1.05rem; }
+        .empty-state i { font-size: 2.2rem; display: block; margin-bottom: 12px; color: #98a2b3; }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-left">
+        <a href="studentindex.html" class="logo-container">
+            <div class="logo-square"><img src="CODEQUEST BOX LOGO.svg" alt="CodeQuest"></div>
+            <img class="brand-ico" src="JOBSICONMAIN.png" alt="Jobs">
+        </a>
+    </div>
+</header>
+
+<div class="main-container">
+    <div class="page-header">
+        <div>
+            <h1 id="pageTitle">Results For Jobs</h1>
+            <p id="pageSub"></p>
+        </div>
+        <button class="btn" onclick="window.print()"><i class="fas fa-print"></i> Print Statement</button>
+    </div>
+
+    <div class="search-row">
+        <div class="search-box"><i class="fas fa-search"></i><input type="text" class="search-input" id="searchInput" placeholder="Search by company, role or form number..." onkeyup="renderRows()"></div>
+    </div>
+
+    <div class="pool-card scroll-x">
+        <table>
+            <thead>
+                <tr>
+                    <th>Job Role</th>
+                    <th>Company</th>
+                    <th>Form Number</th>
+                    <th>Hiring Test</th>
+                    <th class="center">Score</th>
+                    <th class="center">Percentage</th>
+                    <th class="center">Selection Status</th>
+                </tr>
+            </thead>
+            <tbody id="resBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<script src="EXAMPAD/js/db.js"></script>
+<script src="cq-shared.js"></script>
+<script>
+    function esc(s) { return (s == null ? '' : String(s)).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    let ROWS = [];
+
+    function buildRows() {
+        const s = CQ.session();
+        const tests = CQ.getTests().filter(t => ['interview', 'selection'].includes(String(t.testCategory || '').toLowerCase()) || t.jobId);
+        const store = CQ.publishedStore();
+        const apps = CQ.readJSON('CodeQuest_job_applications', {});
+        const myEmail = String(s.email || '').toLowerCase();
+        const myName = String(s.name || '').toLowerCase();
+        const myRoll = String(s.rollNo || s.regNo || s.roll || '').toLowerCase();
+        ROWS = [];
+
+        tests.forEach(t => {
+            const key = String(t.id || t.code || '');
+            const job = t.jobId ? CQ.jobFor(t.jobId) : null;
+            const applied = t.jobId ? (apps[t.jobId] || []).some(a =>
+                (myEmail && String(a.applicantEmail || '').toLowerCase() === myEmail) ||
+                (myRoll && String(a.applicantRoll || '').toLowerCase() === myRoll) ||
+                (myName && String(a.applicantName || '').toLowerCase() === myName)) : false;
+
+            const pub = store[key];
+            const myPub = (pub && pub.category !== 'university') ? (pub.results || []).find(r => CQ.isMyResult(r)) : null;
+            const myAtt = CQ.myAttemptFor(key);
+
+            if (!myPub && !myAtt && !applied) return; // nothing to show for this student
+
+            const exam = CQ.examForTest(t);
+            const live = myAtt && !myPub ? (exam ? CQ.resultRows(exam).find(r => CQ.isMyResult(r)) : null) : null;
+
+            let status;
+            if (myPub) {
+                const st = String(myPub.status || '');
+                if (st === 'Shortlisted') status = { cls: 'short', label: 'Shortlisted' };
+                else if (st === 'Selected') status = { cls: 'selected', label: 'Selected' };
+                else status = { cls: 'not', label: st || 'Not Selected' };
+            } else if (myAtt) {
+                status = { cls: 'await', label: 'Result Awaits Publication' };
+            } else {
+                status = { cls: 'grey', label: 'Registered - Not Attempted' };
+            }
+
+            const scoreCell = myPub ? `${myPub.score} / ${myPub.totalMarks}` : (live ? `${live.score} / ${live.totalMarks}` : '—');
+            const pctCell = myPub ? `${myPub.percentage.toFixed(1)}%` : (live ? `${live.percentage.toFixed(1)}%` : '—');
+
+            ROWS.push({
+                role: (job && job.title) || 'Hiring Test',
+                company: (pub && pub.company) || (job && job.company) || '—',
+                formNo: (pub && pub.formNumber) || (job && job.formNumber) || '—',
+                testTitle: t.title || 'Untitled Test',
+                testId: key,
+                testType: CQ.categoryLabel(t.testCategory || 'selection'),
+                publishedAt: pub ? pub.publishedAt : '',
+                score: scoreCell, pct: pctCell, status
+            });
+        });
+        ROWS.sort((a, b) => new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0));
+    }
+
+    function renderRows() {
+        const term = (document.getElementById('searchInput').value || '').toLowerCase();
+        const rows = ROWS.filter(r => !term || (r.role + ' ' + r.company + ' ' + r.formNo + ' ' + r.testTitle).toLowerCase().includes(term));
+        const tbody = document.getElementById('resBody');
+        if (!rows.length) {
+            tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><i class="fas fa-inbox"></i>' + (ROWS.length === 0 ? 'No related data' : 'No results match your search.') + '</div></td></tr>';
+            return;
+        }
+        tbody.innerHTML = rows.map(r => `
+            <tr>
+                <td><div class="job-head">${esc(r.role)}</div><div class="sub">${esc(r.testType)}</div></td>
+                <td>${esc(r.company)}</td>
+                <td>${esc(r.formNo)}</td>
+                <td>${esc(r.testTitle)}<div class="sub">${esc(r.testId)}${r.publishedAt ? ' &bull; Published ' + new Date(r.publishedAt).toLocaleDateString() : ''}</div></td>
+                <td class="center">${esc(r.score)}</td>
+                <td class="center">${esc(r.pct)}</td>
+                <td class="center"><span class="status ${r.status.cls}">${esc(r.status.label)}</span></td>
+            </tr>`).join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const s = CQ.session();
+        if (!s || !s.role) {
+            document.getElementById('pageTitle').textContent = 'Sign In Required';
+            document.getElementById('resBody').innerHTML = '<tr><td colspan="7"><div class="empty-state">Please <a href="firstpage.html" style="color:#1570EF;font-weight:700;">log in</a> to view your job test results.</div></td></tr>'; // login link keeps accent blue
+            return;
+        }
+        if (s.universityName) document.getElementById('pageSub').textContent = `Candidate: ${s.name || ''} • ${s.universityName}`;
+        buildRows();
+        renderRows();
+    });
+</script>
+    <script src="client/cloud-session.js"></script>
+    <script src="client/cloud-records.js"></script>
+</body>
+
+</html>

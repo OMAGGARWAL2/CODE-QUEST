@@ -525,9 +525,9 @@
             --primary-light: #FF8D4D;
             --bg-body: #ffffff;
             --bg-sidebar: #f8f9fa;
-            --text-nav: #3c4043;
-            --text-main: #202124;
-            --text-secondary: #5f6368;
+            --text-nav: #000000;
+            --text-main: #000000;
+            --text-secondary: #000000;
             --border: #e0e0e0;
             --radius: 8px;
             --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -536,9 +536,72 @@
         body {
             font-family: 'Hind', sans-serif;
             background-color: transparent;
-            color: var(--text-main);
+            color: #000000;
             margin: 0;
             overflow: hidden;
+        }
+
+        body [style*="color:#333" i],
+        body [style*="color: #333" i],
+        body [style*="color:#444" i],
+        body [style*="color: #444" i],
+        body [style*="color:#555" i],
+        body [style*="color: #555" i],
+        body [style*="color:#666" i],
+        body [style*="color: #666" i],
+        body [style*="color:#777" i],
+        body [style*="color: #777" i],
+        body [style*="color:#888" i],
+        body [style*="color: #888" i],
+        body [style*="color:#999" i],
+        body [style*="color: #999" i],
+        body [style*="color:#64748b" i],
+        body [style*="color: #64748b" i],
+        body [style*="color:#475569" i],
+        body [style*="color: #475569" i],
+        body [style*="color:#475467" i],
+        body [style*="color: #475467" i],
+        body [style*="color:#667085" i],
+        body [style*="color: #667085" i],
+        body [style*="color:#334155" i],
+        body [style*="color: #334155" i],
+        body [style*="color:#344054" i],
+        body [style*="color: #344054" i],
+        body [style*="color:#2d3748" i],
+        body [style*="color: #2d3748" i],
+        body [style*="color:#6b7280" i],
+        body [style*="color: #6b7280" i],
+        body [style*="color:#94a3b8" i],
+        body [style*="color: #94a3b8" i],
+        body [style*="color:#605e5c" i],
+        body [style*="color: #605e5c" i],
+        body [style*="color:#8a8886" i],
+        body [style*="color: #8a8886" i],
+        body [style*="color:#a19f9d" i],
+        body [style*="color: #a19f9d" i],
+        body [style*="color:#9ca3af" i],
+        body [style*="color: #9ca3af" i],
+        body [style*="color:#5f6368" i],
+        body [style*="color: #5f6368" i],
+        body [style*="color:#1e293b" i],
+        body [style*="color: #1e293b" i],
+        body [style*="color:#202124" i],
+        body [style*="color: #202124" i],
+        body [style*="color:#1a1a1b" i],
+        body [style*="color: #1a1a1b" i] {
+            color: #000000 !important;
+        }
+
+        .wizard-step .label,
+        .wizard-step input::placeholder,
+        .wizard-step textarea::placeholder,
+        .question-type {
+            color: #000000 !important;
+        }
+
+        .wizard-step input::placeholder,
+        .wizard-step textarea::placeholder {
+            opacity: 1;
         }
 
         ::selection {
@@ -1023,6 +1086,14 @@
             color: #1a1a1b;
             padding: 12px 0;
             width: 100%;
+        }
+
+        #step-4 #questionHeading {
+            font-family: 'Hind', sans-serif !important;
+            font-size: 26px !important;
+            font-weight: 550 !important;
+            letter-spacing: 0 !important;
+            color: #000000 !important;
         }
 
         .tri-orange-line {
@@ -1648,6 +1719,56 @@
             background: #fff;
         }
 
+        .step4-pane-resizer {
+            width: 6px;
+            align-self: stretch;
+            background: #f8fafc;
+            border-left: 1px solid #eef2f6;
+            border-right: 1px solid #eef2f6;
+            cursor: col-resize;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            touch-action: none;
+        }
+
+        #step-4 .split-builder > .builder-left,
+        #step-4 .split-builder > .builder-right {
+            min-width: 0;
+        }
+
+        .step4-pane-resizer::after {
+            content: "";
+            width: 2px;
+            height: 28px;
+            background: #cbd5e1;
+            transition: background 0.15s ease, height 0.15s ease;
+        }
+
+        .step4-pane-resizer:hover,
+        .step4-pane-resizer.resizing {
+            background: #ffedd5;
+            border-color: #fdba74;
+        }
+
+        .step4-pane-resizer:hover::after,
+        .step4-pane-resizer.resizing::after {
+            height: 36px;
+            background: var(--primary);
+        }
+
+        @media (max-width: 760px) {
+            #step-4 .split-builder {
+                grid-template-columns: minmax(0, 1fr) !important;
+                gap: 8px !important;
+            }
+
+            #step4PaneResizer {
+                display: none;
+            }
+        }
+
         /* Custom Dots Loader */
         .page-loader {
             position: fixed;
@@ -1797,6 +1918,305 @@
             display: block;
         }
 
+        #step-1 .single-line-field {
+            display: grid;
+            grid-template-columns: max-content minmax(0, 1fr);
+            align-items: center;
+            column-gap: 12px;
+        }
+
+        #step-1 .single-line-field > .label,
+        #step-1 .single-line-field > div:first-child .label {
+            margin: 0;
+            white-space: nowrap;
+        }
+
+        #step-1 .step1-metadata-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 24px 20px;
+        }
+
+        #step-1 .step1-metadata-grid .single-line-field {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        #step-1 .step1-metadata-grid .single-line-field > .label {
+            white-space: normal;
+        }
+
+        #step-1 .label {
+            color: #000000 !important;
+            text-transform: none !important;
+        }
+
+        #step-1 input::placeholder,
+        #step-1 textarea::placeholder {
+            color: #000000 !important;
+            opacity: 1;
+        }
+
+        @media (max-width: 900px) {
+            #step-1 .step1-metadata-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 520px) {
+            #step-1 .step1-metadata-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        #step-1 #identityFieldsList {
+            display: grid !important;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        #step-1 #identityFieldsList > .identity-field-row-primary {
+            grid-column: 1 / -1;
+            grid-template-columns: 1.5fr 1.2fr 1.5fr 80px 40px !important;
+        }
+
+        #step-1 #identityFieldsList > .identity-field-row-primary > .input-group:not(:nth-child(4)) {
+            display: grid !important;
+            grid-template-columns: max-content minmax(0, 1fr);
+            align-items: center;
+            column-gap: 10px;
+        }
+
+        #step-1 #identityFieldsList > .identity-field-row-primary > .input-group:not(:nth-child(4)) > .label {
+            margin: 0;
+            white-space: nowrap;
+        }
+
+        #step-1 #identityFieldsList > .identity-field-row-compact {
+            grid-column: span 1;
+            grid-template-columns: minmax(0, 1fr) 40px !important;
+            align-items: start !important;
+            gap: 12px !important;
+            padding: 14px !important;
+            border: 1px solid rgba(217, 108, 51, 0.18) !important;
+            border-radius: 4px !important;
+        }
+
+        #step-1 #identityFieldsList > .identity-field-row-compact > .input-group:not(:nth-child(4)) {
+            display: flex !important;
+            grid-column: 1 / -1;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 4px;
+        }
+
+        #step-1 #identityFieldsList > .identity-field-row-compact > .input-group:nth-child(4) {
+            grid-column: 1;
+            grid-row: 4;
+            align-items: flex-start !important;
+            justify-content: center;
+            padding-bottom: 0 !important;
+        }
+
+        #step-1 #identityFieldsList > .identity-field-row-compact > button {
+            grid-column: 2;
+            grid-row: 4;
+            justify-self: end;
+            align-self: center;
+        }
+
+        @media (max-width: 900px) {
+            #step-1 #identityFieldsList {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            #step-1 #identityFieldsList > .identity-field-row-primary {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+
+            #step-1 #identityFieldsList > .identity-field-row-primary > .input-group:nth-child(3) {
+                grid-column: 1 / -1;
+            }
+
+            #step-1 #identityFieldsList > .identity-field-row-primary > button {
+                justify-self: end;
+            }
+        }
+
+        @media (max-width: 520px) {
+            #step-1 #identityFieldsList {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            #step-1 #identityFieldsList > .identity-field-row-primary {
+                grid-template-columns: minmax(0, 1fr) !important;
+            }
+
+            #step-1 #identityFieldsList > .identity-field-row-primary > .input-group:nth-child(3),
+            #step-1 #identityFieldsList > .identity-field-row-primary > button {
+                grid-column: 1;
+            }
+        }
+
+        .wizard-step input[type="checkbox"] {
+            width: 26px !important;
+            height: 26px !important;
+        }
+
+        .wizard-step .custom-orange-check input[type="checkbox"] {
+            width: 0 !important;
+            height: 0 !important;
+        }
+
+        .step-completion-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .step-completion-overlay.active {
+            display: flex;
+            pointer-events: auto;
+        }
+
+        .step-completion-check {
+            width: clamp(7rem, 20vw, 16rem);
+            height: auto;
+            overflow: visible;
+            filter: drop-shadow(0 8px 24px rgba(22, 163, 74, 0.24));
+            transform-origin: center;
+            animation: step-completion-burst 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .step-completion-circle,
+        .step-completion-path {
+            fill: none;
+            color: #16a34a;
+            stroke: #16a34a;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 6;
+        }
+
+        .step-completion-circle {
+            stroke-dasharray: 227;
+            stroke-dashoffset: 227;
+            animation: step-completion-draw-circle 250ms ease-out forwards;
+        }
+
+        .step-completion-path {
+            stroke-dasharray: 52;
+            stroke-dashoffset: 52;
+            animation: step-completion-draw-check 180ms ease-out 240ms forwards;
+        }
+
+        @keyframes step-completion-draw-circle {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        @keyframes step-completion-draw-check {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        @keyframes step-completion-burst {
+            0% {
+                opacity: 0;
+                transform: scale(0.1);
+            }
+
+            20% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            75% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(4.5);
+            }
+        }
+
+        #step-3 #ipRestrictionEnabled {
+            width: 30px !important;
+            height: 30px !important;
+        }
+
+        #step-2 .accordion-card,
+        #step-2 #sectionLockCard .section-policy-card {
+            background: transparent !important;
+            box-shadow: none !important;
+        }
+
+        #step-2 .accordion-card {
+            border-color: transparent !important;
+        }
+
+        #step-2 #sectionsList > .accordion-card {
+            border: 1px solid rgba(217, 108, 51, 0.28) !important;
+        }
+
+        #step-2 .accordion-card > div:first-child {
+            background: transparent !important;
+            border-bottom-color: transparent !important;
+        }
+
+        #step-2 #sectionLockCard .section-policy-card {
+            padding: 22px 28px !important;
+            border: 0 !important;
+        }
+
+        #step-3 label.sec-toggle {
+            background: transparent !important;
+            padding: 16px 20px !important;
+            border: 0 !important;
+            box-shadow: none !important;
+        }
+
+        .step-indicator {
+            position: relative;
+        }
+
+        .step-complete-tick {
+            position: absolute;
+            top: -4px;
+            left: calc(50% + 12px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            color: var(--primary) !important;
+            z-index: 2;
+        }
+
+        .step-complete-tick svg {
+            display: block;
+            width: 20px;
+            height: 20px;
+        }
+
+        .step-indicator.completed .step-complete-tick {
+            display: inline-flex;
+        }
+
         .wizard-header {
             display: flex;
             justify-content: space-between;
@@ -1828,12 +2248,12 @@
         }
 
         .step-num {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: #fff;
+            width: auto;
+            height: auto;
+            border-radius: 0;
+            background: transparent;
             color: #ef4444;
-            border: 2px solid #ef4444;
+            border: none;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1843,36 +2263,16 @@
         }
 
         .step-indicator.active .step-num {
-            background: #fff;
+            background: transparent;
             color: var(--primary);
-            border-color: var(--primary);
+            border: none;
         }
 
         .step-indicator.completed .step-num {
-            background: #fff;
             color: #10b981;
-            border-color: #10b981;
+            background: transparent;
+            border: none;
             font-size: 1.1rem;
-            position: relative;
-        }
-
-        .step-indicator.completed .step-num::after {
-            content: '\2714';
-            position: absolute;
-            top: -5px;
-            right: -5px;
-            background: #10b981;
-            color: #fff;
-            font-size: 0.65rem;
-            font-family: sans-serif;
-            font-weight: 900;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid #fff;
         }
 
         /* Modernized Calendar (Eye-Relaxer) */
@@ -1976,6 +2376,80 @@
             font-family: 'JetBrains Mono', monospace !important;
             font-weight: 600 !important;
             font-size: 1.05em !important;
+        }
+
+        #step-4 .builder-left,
+        #step-4 .builder-left :not(i):not(svg):not(path),
+        #step-4 #architectSidebar,
+        #step-4 #architectSidebar :not(i):not(svg):not(path) {
+            font-family: 'Hind', sans-serif !important;
+        }
+
+        #step-4 .builder-left {
+            font-size: 22px !important;
+        }
+
+        #step-4 #questionHeading {
+            font-size: 2rem !important;
+        }
+
+        #step-4 .builder-left .ql-editor {
+            font-size: 24px !important;
+            line-height: 1.55 !important;
+        }
+
+        #step-4 #architectSidebar .q-nav-item {
+            font-size: 1.65rem !important;
+        }
+
+        #step-4 #architectSidebar [style*="font-size: 0.65rem"],
+        #step-4 #architectSidebar [style*="font-size: 0.62rem"] {
+            font-size: 1rem !important;
+        }
+
+        #step-4 #editor-container .ql-editor pre,
+        #step-4 #editor-container .ql-editor .ql-syntax,
+        #step-4 #editor-container .ql-editor .cell-grey-box,
+        #step-4 #editor-container .ql-editor .cp-greybox {
+            display: block !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+            background: #ebebeb !important;
+            background-color: #ebebeb !important;
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+            border-radius: 4px !important;
+            color: #333333 !important;
+            font-family: Consolas, 'Courier New', monospace !important;
+            font-size: 19px !important;
+            font-weight: 400 !important;
+            line-height: 1.5 !important;
+            padding: 10px 14px !important;
+            margin: 8px 0 !important;
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+            white-space: pre-wrap !important;
+            word-break: normal !important;
+        }
+
+        #step-4 #editor-container .ql-editor pre *,
+        #step-4 #editor-container .ql-editor .ql-syntax *,
+        #step-4 #editor-container .ql-editor .cell-grey-box *,
+        #step-4 #editor-container .ql-editor .cp-greybox * {
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+            color: inherit !important;
+            font-family: Consolas, 'Courier New', monospace !important;
+            font-size: inherit !important;
+            line-height: inherit !important;
+        }
+
+        #step-4 #editor-container .ql-editor code:not(pre code) {
+            font-family: Consolas, 'Courier New', monospace !important;
         }
 
         .code-header-row {
@@ -2707,9 +3181,12 @@
         <div class="ctx-divider"></div>
         <div class="ctx-item" onclick="window.location.href='excelupload.html'"><i data-lucide="file-spreadsheet"></i>
             Upload MCQ via Excel</div>
+        <div class="ctx-item" onclick="window.location.href='exceluploadLargeMCQ.html'"><i data-lucide="align-left"></i>
+            Large MCQ Architect (Multiline)</div>
         <div class="ctx-item" onclick="window.location.href='exceluploadcode.html'"><i data-lucide="code-2"></i> Code
             Upload
             via Excel</div>
+        <div class="ctx-item" onclick="window.location.href='exceluploadCode-2.html'"><i data-lucide="table"></i> Advanced Code Matrix (Code-2)</div>
     </div>
 
     <!-- Fullscreen Monaco Editor Overlay -->
@@ -2983,6 +3460,59 @@
             background-color: #DE6834 !important;
             background: #DE6834 !important;
             color: #ffffff !important;
+        }
+
+        .import-modal-select {
+            display: block !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+            height: 48px !important;
+            padding: 0 38px 0 12px !important;
+            border: 1.5px solid #d7dee8 !important;
+            border-radius: 4px !important;
+            background-color: #fff !important;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, .05) !important;
+            font: 600 14px 'Montserrat', sans-serif !important;
+            text-overflow: ellipsis !important;
+            transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease !important;
+        }
+
+        .import-modal-select:hover {
+            border-color: #DE6834 !important;
+            box-shadow: 0 4px 10px rgba(222, 104, 52, .12) !important;
+            transform: translateY(-1px);
+        }
+
+        .import-modal-select:focus {
+            border-color: #DE6834 !important;
+            box-shadow: 0 0 0 3px rgba(222, 104, 52, .18) !important;
+            outline: none !important;
+        }
+
+        .course-import-filters {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, .9fr);
+            gap: 12px !important;
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+        }
+
+        #poolGlobalView > div:first-child {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) 190px auto auto;
+            align-items: center;
+            min-width: 0;
+        }
+
+        #poolGlobalView > div:first-child > div:first-child,
+        #poolSearchInput { min-width: 0 !important; }
+
+        @media (max-width: 720px) {
+            .course-import-filters { grid-template-columns: minmax(0, 1fr); }
+            #poolGlobalView > div:first-child { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+            #poolGlobalView > div:first-child > div:first-child { grid-column: 1 / -1; }
         }
 
         ::selection {
@@ -3500,11 +4030,11 @@
         }
 
         .custom-orange-box {
-            width: 20px;
-            height: 20px;
+            width: 28px;
+            height: 28px;
             background: #ffffff;
             border: 1.5px solid #cbd5e1;
-            border-radius: 5px;
+            border-radius: 2px;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
             display: flex;
             align-items: center;
@@ -3516,23 +4046,47 @@
 
         .custom-orange-box::after {
             content: '';
-            width: 10px;
-            height: 10px;
-            background-color: #DE6834;
-            border-radius: 2px;
+            width: 14px;
+            height: 14px;
+            background-color: #C2410C;
+            border-radius: 1px;
             transform: scale(0);
             transition: transform 0.18s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
         .custom-orange-check:hover .custom-orange-box {
-            border-color: #DE6834;
-            box-shadow: 0 2px 6px rgba(222, 104, 52, 0.15);
+            border-color: #C2410C;
+            box-shadow: 0 2px 6px rgba(194, 65, 12, 0.18);
         }
 
         .custom-orange-check input[type="checkbox"]:checked+.custom-orange-box {
-            border-color: #DE6834;
+            border-color: #C2410C;
             background: #ffffff;
-            box-shadow: 0 0 0 2px rgba(222, 104, 52, 0.15);
+            box-shadow: 0 0 0 2px rgba(194, 65, 12, 0.18);
+        }
+
+        #step-1 .step1-time-config {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        #step-1 .step1-time-config > label:not(.label) {
+            padding: 8px 0 !important;
+        }
+
+        #step-1 .step1-time-config > label > span,
+        #step-1 .step1-multiple-sets > label > span,
+        #step-1 .step1-integrity-grid > label > span {
+            color: #111111 !important;
+        }
+
+        #step-1 .step1-integrity-grid {
+            row-gap: 24px !important;
+        }
+
+        #step-1 .step1-integrity-grid > label {
+            padding: 14px 0 !important;
         }
 
         .custom-orange-check input[type="checkbox"]:checked+.custom-orange-box::after {
@@ -4987,6 +5541,29 @@
             </button>
             <i class="fas fa-home" style="color:#DE5B2B; font-size:24px; cursor:pointer; margin-right: 16px;"
                 onclick="showCreatorDashboard()" title="Creator Dashboard"></i>
+            <div style="position: relative; margin-right: 12px;">
+                <button type="button" id="creatorFontSizeToggle" onclick="toggleCreatorFontSizePanel()"
+                    aria-label="Adjust page font size" aria-expanded="false"
+                    style="height: 36px; padding: 0 10px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid #e2e8f0; border-radius: 4px; background: #ffffff; color: #111111; cursor: pointer; font-weight: 700;">
+                    <i class="fas fa-text-height" aria-hidden="true"></i>
+                    <span id="creatorFontSizeValue">100%</span>
+                </button>
+                <div id="creatorFontSizePanel"
+                    style="position: absolute; top: calc(100% + 8px); right: 0; z-index: 10001; display: none; width: 250px; padding: 16px; background: #ffffff; border: 1px solid #e2e8f0; box-shadow: 0 8px 24px rgba(0,0,0,0.16);">
+                    <label for="creatorFontSizeSlider"
+                        style="display: block; margin-bottom: 12px; color: #000000; font-weight: 700;">Font size</label>
+                    <input type="range" id="creatorFontSizeSlider" min="100" max="200" step="5" value="100"
+                        list="creatorFontSizeSteps" oninput="changeCreatorFontSize(this.value)"
+                        style="width: 100%; accent-color: var(--primary); cursor: pointer;">
+                    <datalist id="creatorFontSizeSteps">
+                        <option value="100"></option>
+                        <option value="110"></option>
+                        <option value="125"></option>
+                        <option value="150"></option>
+                        <option value="200"></option>
+                    </datalist>
+                </div>
+            </div>
             <button id="creatorSettingsHeaderBtn" onclick="openCreatorSettingsModal()" title="Exam Creator Settings"
                 style="background: transparent; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; transition: all 0.2s; margin-right: 16px; padding: 0;"
                 onmouseover="this.style.background='rgba(222, 104, 52, 0.12)'; this.style.transform='scale(1.05)';"
@@ -5051,29 +5628,41 @@
         </div>
     </div>
 
+    <div id="stepCompletionOverlay" class="step-completion-overlay" aria-hidden="true">
+        <svg class="step-completion-check" viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="step-completion-circle" cx="50" cy="50" r="36"></circle>
+            <path class="step-completion-path" d="M 32 51 L 44 63 L 69 37"></path>
+        </svg>
+    </div>
+
     <div class="workspace">
         <main class="wizard-container">
             <!-- Progress Bar -->
             <div class="wizard-header">
                 <div class="step-indicator active" id="ind1" onclick="goToStep(1)">
                     <div class="step-num">1</div>
-                    <span>BASIC DETAILS</span>
+                    <span class="step-complete-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12.5 9.5 19 21 5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"></path></svg></span>
+                    <span>Basic Details</span>
                 </div>
                 <div class="step-indicator" id="ind2" onclick="goToStep(2)">
                     <div class="step-num">2</div>
-                    <span>SECTIONS & RULES</span>
+                    <span class="step-complete-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12.5 9.5 19 21 5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"></path></svg></span>
+                    <span>Sections</span>
                 </div>
                 <div class="step-indicator" id="ind3" onclick="goToStep(3)">
                     <div class="step-num">3</div>
-                    <span>NETWORK ACCESS</span>
+                    <span class="step-complete-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12.5 9.5 19 21 5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"></path></svg></span>
+                    <span>IP Restrictions</span>
                 </div>
                 <div class="step-indicator" id="ind4" onclick="goToStep(4)">
                     <div class="step-num">4</div>
-                    <span>QUESTION ARCHITECT</span>
+                    <span class="step-complete-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12.5 9.5 19 21 5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"></path></svg></span>
+                    <span>Question Section</span>
                 </div>
                 <div class="step-indicator" id="ind5" onclick="goToStep(5)">
                     <div class="step-num">5</div>
-                    <span>SECURE DEPLOYMENT</span>
+                    <span class="step-complete-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12.5 9.5 19 21 5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"></path></svg></span>
+                    <span>Publish</span>
                 </div>
             </div>
 
@@ -5098,50 +5687,44 @@
 
                     <div style="display: flex; flex-direction: column; gap: 24px; margin-top: 16px;">
                         <!-- Row 1: Title & Description -->
-                        <div
-                            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px 32px;">
-                            <div class="input-group">
-                                <label class="label">EXAM TITLE</label>
+                        <div class="step1-field-row"
+                            style="display: flex; flex-direction: column; gap: 12px;">
+                            <div class="input-group single-line-field">
+                                <label class="label">Title</label>
                                 <input type="text" id="examTitle" class="clean-input"
                                     style="font-family:'Montserrat', sans-serif; font-weight:600; font-size: 1rem; color: #000; background: transparent; border: none; border-bottom: 2px solid rgba(222, 91, 43, 0.4); padding: 12px 0; width: 100%; box-sizing: border-box;"
                                     placeholder="e.g., Mid-Term Assessment 2026">
                             </div>
 
-                            <div class="input-group">
-                                <label class="label">SUBTITLE / DESCRIPTION</label>
+                            <div class="input-group single-line-field">
+                                <label class="label">Description</label>
                                 <textarea id="examDescription" class="clean-textarea"
                                     style="font-family:'Montserrat', sans-serif; font-weight:600; font-size: 1rem; color: #000; background: transparent; border: none; border-bottom: 2px solid rgba(222, 91, 43, 0.4); padding: 12px 0; min-height: 44px; height: 44px; width: 100%; box-sizing: border-box; resize: none;"
                                     placeholder="Brief instructions or subject info..."></textarea>
                             </div>
                         </div>
 
-                        <!-- Row 2: Duration, Capacity Marks, Academic Credits -->
-                        <div
-                            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px 32px;">
-                            <div class="input-group">
-                                <label class="label">DURATION (MINUTES)</label>
+                        <!-- Rows 2-3: Four assessment fields per row -->
+                        <div class="step1-metadata-grid">
+                            <div class="input-group single-line-field">
+                                <label class="label">Duration</label>
                                 <input type="number" id="examDuration" class="clean-input" value="60"
                                     style="font-family:'Montserrat', sans-serif; font-weight:600; font-size: 1rem; color: #000; background: transparent; border: none; border-bottom: 2px solid rgba(222, 91, 43, 0.4); padding: 12px 0; width: 100%; box-sizing: border-box;">
                             </div>
-                            <div class="input-group">
-                                <label class="label">TOTAL CAPACITY (MARKS)</label>
+                            <div class="input-group single-line-field">
+                                <label class="label">Marks</label>
                                 <input type="number" id="examTotalMarks" class="clean-input" value="100"
                                     style="font-family:'Montserrat', sans-serif; font-weight:600; font-size: 1rem; color: #000; background: transparent; border: none; border-bottom: 2px solid rgba(222, 91, 43, 0.4); padding: 12px 0; width: 100%; box-sizing: border-box;">
                             </div>
-                            <div class="input-group">
-                                <label class="label">ACADEMIC CREDITS</label>
+                            <div class="input-group single-line-field">
+                                <label class="label">Credits</label>
                                 <input type="number" id="examCredits" class="clean-input" value="1" step="0.5"
                                     style="font-family:'Montserrat', sans-serif; font-weight:600; font-size: 1rem; color: #000; background: transparent; border: none; border-bottom: 2px solid rgba(222, 91, 43, 0.4); padding: 12px 0; width: 100%; box-sizing: border-box;">
                             </div>
-                        </div>
-
-                        <!-- Row 3: Negative Marking, Scheduled Start, Scheduled End -->
-                        <div
-                            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px 32px;">
-                            <div class="input-group">
+                            <div class="input-group single-line-field">
                                 <div
                                     style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
-                                    <label class="label" style="margin: 0;">NEGATIVE MARKING</label>
+                                    <label class="label" style="margin: 0;">Negative Marking</label>
                                     <label class="custom-orange-check">
                                         <input type="checkbox" id="enableNegativeMarking"
                                             onchange="document.getElementById('negativeMarking').disabled = !this.checked; if(!this.checked) document.getElementById('negativeMarking').value = 0;">
@@ -5152,13 +5735,13 @@
                                     step="0.25"
                                     style="font-family:'Montserrat', sans-serif; font-weight:600; font-size: 1rem; color: #000; background: transparent; border: none; border-bottom: 2px solid rgba(222, 91, 43, 0.4); padding: 12px 0; width: 100%; box-sizing: border-box;">
                             </div>
-                            <div class="input-group">
-                                <label class="label">SCHEDULED START</label>
+                            <div class="input-group single-line-field">
+                                <label class="label">Start time</label>
                                 <input type="datetime-local" id="scheduleDate" class="clean-input"
                                     style="font-family:'Montserrat', sans-serif; font-weight:600; font-size: 1rem; color: #000; background: transparent; border: none; border-bottom: 2px solid rgba(222, 91, 43, 0.4); padding: 12px 0; width: 100%; box-sizing: border-box; cursor: pointer;">
                             </div>
-                            <div class="input-group">
-                                <label class="label">SCHEDULED END</label>
+                            <div class="input-group single-line-field">
+                                <label class="label">End time</label>
                                 <input type="datetime-local" id="scheduleEndDate" class="clean-input"
                                     style="font-family:'Montserrat', sans-serif; font-weight:600; font-size: 1rem; color: #000; background: transparent; border: none; border-bottom: 2px solid rgba(222, 91, 43, 0.4); padding: 12px 0; width: 100%; box-sizing: border-box; cursor: pointer;">
                             </div>
@@ -5167,20 +5750,40 @@
                         <!-- Row 4: Time Configuration & Multiple Exam Sets -->
                         <div
                             style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px 32px;">
-                            <div class="input-group">
+                            <div class="input-group step1-time-config">
                                 <label class="label" style="margin-bottom: 10px;">TIME CONFIGURATION</label>
                                 <label
                                     style="display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; background: transparent; padding: 4px 0;">
                                     <div class="custom-orange-check">
-                                        <input type="checkbox" id="isUniversalTime">
+                                        <input type="checkbox" id="isUniversalTime" checked>
                                         <span class="custom-orange-box"></span>
                                     </div>
                                     <span
                                         style="font-size: 0.95rem; font-weight: 700; color: #DE5B2B; font-family: 'Montserrat', sans-serif; letter-spacing: 0.4px;">UNIVERSAL
                                         TIME FRAME</span>
                                 </label>
+                                <label
+                                    style="display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; background: transparent; padding: 4px 0;">
+                                    <div class="custom-orange-check">
+                                        <input type="checkbox" id="webcamEnabled">
+                                        <span class="custom-orange-box"></span>
+                                    </div>
+                                    <span
+                                        style="font-size: 0.95rem; font-weight: 700; color: #DE5B2B; font-family: 'Montserrat', sans-serif;">DO
+                                        YOU WANT WEBCAM STREAM?</span>
+                                </label>
+                                <label
+                                    style="display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; background: transparent; padding: 4px 0;">
+                                    <div class="custom-orange-check">
+                                        <input type="checkbox" id="messageButtonEnabled">
+                                        <span class="custom-orange-box"></span>
+                                    </div>
+                                    <span
+                                        style="font-size: 0.95rem; font-weight: 700; color: #DE5B2B; font-family: 'Montserrat', sans-serif;">DO
+                                        YOU WANT MESSAGE BUTTON?</span>
+                                </label>
                             </div>
-                            <div class="input-group">
+                            <div class="input-group step1-multiple-sets">
                                 <label class="label" style="margin-bottom: 10px;">MULTIPLE EXAM SETS</label>
                                 <label
                                     style="display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; background: transparent; padding: 4px 0;">
@@ -5245,8 +5848,8 @@
                         <div style="background: #DE5B2B; flex: 5;"></div>
                     </div>
 
-                    <div
-                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px 36px; margin-top: 16px;">
+                    <div class="step1-integrity-grid"
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px 36px; margin-top: 16px;">
                         <!-- 1. Block Copy-Paste -->
                         <label
                             style="display:flex; justify-content:space-between; align-items:center; background:transparent; padding:10px 0; border:none; cursor:pointer; user-select:none;">
@@ -5389,13 +5992,13 @@
                     </div>
                 </div>
 
-                <!-- Sectional Navigation Policy -->
+                <!-- Lock and IP -->
                 <div class="form-card"
                     style="margin-top: 40px; border-left: 4px solid var(--primary); padding-left: 24px !important; background:transparent;"
                     id="sectionLockCard">
                     <div class="section-title">
                         <!-- <i data-lucide="navigation-2" style="color:var(--primary); width: 28px; height: 28px;"></i> -->
-                        Sectional Navigation Policy
+                        Lock and IP
                     </div>
                     <div class="tri-orange-line">
                         <div style="background: #FFF1E7; flex: 2.5;"></div>
@@ -5403,8 +6006,8 @@
                         <div style="background: #DE5B2B; flex: 5;"></div>
                     </div>
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px;">
-                        <div
-                            style="background: #FFF4ED; padding: 18px 24px; border-radius: 0; border: 1px solid rgba(217, 108, 51, 0.2); box-shadow: 0 4px 12px rgba(217, 108, 51, 0.04); transition: all 0.3s ease;">
+                        <div class="section-policy-card"
+                            style="background: transparent; padding: 22px 28px; border-radius: 0; border: 1px solid rgba(217, 108, 51, 0.25); box-shadow: none; transition: all 0.3s ease;">
                             <label class="sec-toggle"
                                 style="display:flex; align-items:center; gap:16px; cursor:pointer; margin: 0;">
                                 <input type="checkbox" id="sectionLockEnabled"
@@ -5417,8 +6020,8 @@
                                 </div>
                             </label>
                         </div>
-                        <div
-                            style="background: #FFF4ED; padding: 18px 24px; border-radius: 0; border: 1px solid rgba(217, 108, 51, 0.2); box-shadow: 0 4px 12px rgba(217, 108, 51, 0.04); transition: all 0.3s ease;">
+                        <div class="section-policy-card"
+                            style="background: transparent; padding: 22px 28px; border-radius: 0; border: 1px solid rgba(217, 108, 51, 0.25); box-shadow: none; transition: all 0.3s ease;">
                             <label class="sec-toggle"
                                 style="display:flex; align-items:center; gap:16px; cursor:pointer; margin: 0;">
                                 <input type="checkbox" id="requireNetworkConfig"
@@ -5426,8 +6029,7 @@
                                     onchange="document.getElementById('ipRestrictionEnabled').checked = this.checked; if(this.checked) toggleIPConfig(true);">
                                 <div>
                                     <span
-                                        style="font-size:1.05rem; font-weight:800; color:#1a1a1b; font-family: 'Montserrat', sans-serif; display:block;">Network
-                                        & IP Security</span>
+                                        style="font-size:1.05rem; font-weight:800; color:#1a1a1b; font-family: 'Montserrat', sans-serif; display:block;">                                        IP Restrictions</span>
                                 </div>
                             </label>
                         </div>
@@ -5444,7 +6046,7 @@
             <!-- STEP 3: IP Settings (NEW) -->
             <div id="step-3" class="wizard-step">
                 <div class="step-header">
-                    <h2 class="step-title">Step 3: Network & IP Access Control</h2>
+                    <h2 class="step-title">Step 3: IP Restrictions</h2>
                     <div class="tri-orange-line">
                         <div style="background: #FFF1E7; flex: 2.5;"></div>
                         <div style="background: #E6BCA5; flex: 3.5;"></div>
@@ -5457,14 +6059,14 @@
                     <div class="form-card"
                         style="padding: 0 !important; background:transparent; width: 100% !important; box-sizing: border-box; border: none; box-shadow: none;">
                         <label class="sec-toggle"
-                            style="display:flex; justify-content:space-between; align-items:center; background:#fffcfaf2; padding: 12px 16px; border-radius: 0; border: 2px solid rgba(217,108,51,0.2); cursor:pointer; box-shadow: 0 4px 20px rgba(217,108,51,0.05); transition: all 0.3s ease;"
-                            onmouseover="this.style.border='2px solid var(--primary)'; this.style.background='#fff5f0'"
-                            onmouseout="this.style.border='2px solid rgba(217,108,51,0.2)'; this.style.background='#fffcfaf2'">
+                            style="display:flex; justify-content:space-between; align-items:center; background:transparent; padding: 16px 20px; border-radius: 0; border: 2px solid rgba(217,108,51,0.2); cursor:pointer; box-shadow:none; transition: all 0.3s ease;"
+                            onmouseover="this.style.border='2px solid var(--primary)'; this.style.background='transparent'"
+                            onmouseout="this.style.border='2px solid rgba(217,108,51,0.2)'; this.style.background='transparent'">
                             <div style="display:flex; align-items:center; gap:18px;">
                                 <!-- <i data-lucide="shield-check" style="color:var(--primary); width: 28px; height: 28px;"></i> -->
                                 <div class="section-title"
                                     style="margin:0; font-size: 1.1rem; font-family: 'Montserrat', 'Outfit', sans-serif; font-weight: 600; color: #1a1a1b;">
-                                    Enable Advanced Network Restrictions
+                                    Add IP Restrictions
                                 </div>
                             </div>
                             <input type="checkbox" id="ipRestrictionEnabled"
@@ -5849,9 +6451,10 @@
 
                         <!-- Center Rectangle -->
                         <div class="split-builder"
-                            style="flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; background: #ffffff; border: 1px solid rgba(0,0,0,0.08);">
+                            style="flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 6px minmax(0, 1fr); gap: 4px; background: #ffffff; border: 1px solid rgba(0,0,0,0.08);">
                             <!-- Center: Problem -->
                             <div class="builder-left"
+                                id="step4QuestionPane"
                                 style="background: #ffffff; border-radius: 0; padding: 16px; border: 1px solid rgba(0,0,0,0.05);">
                                 <div class="question-id-wrapper">
                                     <div class="question-id-wrapper">
@@ -5903,8 +6506,16 @@
                                                         UPLOAD MCQ VIA EXCEL
                                                     </button>
                                                     <button type="button" class="clean-action-dropdown-item"
+                                                        onclick="window.location.href='exceluploadLargeMCQ.html';">
+                                                        LARGE MCQ ARCHITECT (MULTILINE)
+                                                    </button>
+                                                    <button type="button" class="clean-action-dropdown-item"
                                                         onclick="window.location.href='exceluploadcode.html';">
                                                         UPLOAD CODE VIA EXCEL
+                                                    </button>
+                                                    <button type="button" class="clean-action-dropdown-item"
+                                                        onclick="window.location.href='exceluploadCode-2.html';">
+                                                        ADVANCED CODE MATRIX (CODE-2)
                                                     </button>
                                                     <button type="button" class="clean-action-dropdown-item"
                                                         onclick="openPoolModal(); document.getElementById('threeDotsMenu').style.display='none';">
@@ -6445,8 +7056,14 @@
                                 </div>
                             </div>
 
+                            <div id="step4PaneResizer" class="step4-pane-resizer" role="separator"
+                                aria-orientation="vertical" aria-label="Resize question and preview panes"
+                                aria-controls="step4QuestionPane step4PreviewPane" aria-valuemin="260"
+                                aria-valuenow="260" tabindex="0" title="Drag to resize panes"></div>
+
                             <!-- Right: Logic & Preview -->
                             <div class="builder-right"
+                                id="step4PreviewPane"
                                 style="background: #ffffff; border-radius: 0; padding: 16px; border: 1px solid rgba(0,0,0,0.05); display: flex; flex-direction: column;">
 
                                 <!-- Panel Toggle -->
@@ -6677,7 +7294,7 @@
                                     <div>
                                         <div
                                             style="font-family: 'Montserrat', sans-serif; font-weight:600; font-size:0.95rem; color:#1a1a1b;">
-                                            Mandatory Desktop Application</div>
+                                            Desktop only</div>
                                     </div>
                                 </div>
                                 <input type="checkbox" id="desktopOnly"
@@ -6690,7 +7307,7 @@
                                     <div>
                                         <div
                                             style="font-family: 'Montserrat', sans-serif; font-weight:600; font-size:0.95rem; color:#1a1a1b;">
-                                            Practice Test Mode</div>
+                                            Practice Mode</div>
                                     </div>
                                 </div>
                                 <input type="checkbox" id="isPracticeTest"
@@ -6703,7 +7320,7 @@
                                     <div>
                                         <div
                                             style="font-family: 'Montserrat', sans-serif; font-weight:600; font-size:0.95rem; color:#1a1a1b;">
-                                            ALLOW CTRL+E OPERATIONS</div>
+                                            Edit</div>
                                     </div>
                                 </div>
                                 <input type="checkbox" id="allowCtrlE"
@@ -6713,7 +7330,7 @@
 
                         <div style="display: flex; flex-direction: column; gap: 24px;">
                             <div class="input-group">
-                                <label class="label">ENTRANCE PASSCODE</label>
+                                <label class="label">Test code</label>
                                 <input type="text" id="examPasscode" class="clean-input" placeholder="e.g. EXAM2024"
                                     style="font-family:'Montserrat', sans-serif; font-weight:600; font-size: 1rem; color: #000; background: transparent; border: none; border-bottom: 2px solid rgba(222, 91, 43, 0.4); padding: 12px 0; width: 100%; box-sizing: border-box;">
                                 <label
@@ -6727,7 +7344,7 @@
                             </div>
 
                             <div class="input-group">
-                                <label class="label">MAX TAB SWITCHES</label>
+                                <label class="label">Switches</label>
                                 <input type="number" id="maxTabSwitches" class="clean-input" value="3"
                                     style="font-family:'Montserrat', sans-serif; font-weight:600; font-size: 1rem; color: #000; background: transparent; border: none; border-bottom: 2px solid rgba(222, 91, 43, 0.4); padding: 12px 0; width: 100%; box-sizing: border-box;">
                             </div>
@@ -6742,7 +7359,7 @@
                             </div>
 
                             <div class="input-group">
-                                <label class="label">LATE ENTRY DEADLINE</label>
+                                <label class="label">Deadline</label>
                                 <input type="text" id="entryDeadline" class="clean-input"
                                     placeholder="Select Date & Time"
                                     style="font-family:'Montserrat', sans-serif; font-weight:600; font-size: 1rem; color: #000; background: transparent; border: none; border-bottom: 2px solid rgba(222, 91, 43, 0.4); padding: 12px 0; width: 100%; box-sizing: border-box; cursor: pointer;">
@@ -6764,7 +7381,7 @@
                                     <div>
                                         <div
                                             style="font-family: 'Montserrat', sans-serif; font-weight:600; font-size:0.95rem; color:#1a1a1b;">
-                                            Show Results/Answers to Student after Submission</div>
+                                            Show Results</div>
                                     </div>
                                     <input type="checkbox" id="showResults" checked
                                         style="width:22px; height:22px; accent-color: var(--primary); cursor:pointer;">
@@ -6774,7 +7391,7 @@
                                     <div>
                                         <div
                                             style="font-family: 'Montserrat', sans-serif; font-weight:600; font-size:0.95rem; color:#1a1a1b;">
-                                            Upload and Publish Marks after Test</div>
+                                            Upload Results Immediately</div>
                                     </div>
                                     <input type="checkbox" id="autoPublishResults" checked
                                         style="width:22px; height:22px; accent-color: var(--primary); cursor:pointer;">
@@ -6803,20 +7420,7 @@
                                     <div>
                                         <div
                                             style="font-family: 'Montserrat', sans-serif; font-weight:600; font-size:0.95rem; color:#1a1a1b;">
-                                            Enable Webcam Proctoring</div>
-                                    </div>
-                                </div>
-                                <input type="checkbox" id="webcamEnabled"
-                                    style="width:22px; height:22px; accent-color: var(--primary); cursor:pointer;">
-                            </label>
-
-                            <label class="sec-toggle"
-                                style="display:flex; justify-content:space-between; align-items:center; background:transparent; padding:12px 0; border:none; cursor:pointer;">
-                                <div style="display:flex; align-items:center; gap:12px;">
-                                    <div>
-                                        <div
-                                            style="font-family: 'Montserrat', sans-serif; font-weight:600; font-size:0.95rem; color:#1a1a1b;">
-                                            Enable Microphone Audio-Audit</div>
+                                            Microphone</div>
                                     </div>
                                 </div>
                                 <input type="checkbox" id="micEnabled"
@@ -6829,7 +7433,7 @@
                                     <div>
                                         <div
                                             style="font-family: 'Montserrat', sans-serif; font-weight:600; font-size:0.95rem; color:#1a1a1b;">
-                                            Enable Sequential Section Locking</div>
+                                            Locks</div>
                                     </div>
                                 </div>
                                 <input type="checkbox" id="lockSections"
@@ -6843,7 +7447,7 @@
                                     <div>
                                         <div
                                             style="font-family: 'Montserrat', sans-serif; font-weight:600; font-size:0.95rem; color:#1a1a1b;">
-                                            Block VPN & Proxy</div>
+                                            VPN</div>
                                     </div>
                                 </div>
                                 <input type="checkbox" id="vpnBlocked"
@@ -6872,7 +7476,7 @@
                                     <div>
                                         <div
                                             style="font-family: 'Montserrat', sans-serif; font-weight:600; font-size:0.95rem; color:#1a1a1b;">
-                                            Enable Manual Teacher Review</div>
+                                            Manual Review</div>
                                     </div>
                                 </div>
                                 <input type="checkbox" id="manualGrading"
@@ -6898,38 +7502,22 @@
                             <div style="background: #DE5B2B; flex: 5;"></div>
                         </div>
 
-                        <div
-                            style="position: relative; background: #fff url('../assets/BGNEW01.png') center/cover; padding: 30px; border-radius: 12px; margin-bottom: 24px; box-shadow: 0 8px 24px rgba(0,0,0,0.04); overflow: hidden; font-family: 'Mulish', sans-serif;">
+                        <div class="test-identity-panel"
+                            style="position: relative; background: transparent; padding: 24px 0; border-radius: 0; margin-bottom: 24px; box-shadow: none; overflow: hidden; font-family: 'Mulish', sans-serif;">
 
                             <div id="testIdentityWatermark"
                                 style="position: absolute; inset: 0; opacity: 0.04; pointer-events: none; z-index: 0; background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxODAnIGhlaWdodD0nMTIwJz48dGV4dCB4PSc1MCUnIHk9JzUwJScgdHJhbnNmb3JtPSdyb3RhdGUoLTIwIDkwIDYwKScgdGV4dC1hbmNob3I9J21pZGRsZScgZm9udC1mYW1pbHk9J0FyaWFsLCBzYW5zLXNlcmlmJyBmb250LXNpemU9JzIyJyBmb250LXdlaWdodD0nYm9sZCcgZmlsbD0nIzAwMCc+RVhBTVBBRDwvdGV4dD48L3N2Zz4='); background-repeat: repeat; transition: all 0.3s ease;">
                             </div>
 
-                            <div style="display:flex; flex-direction:column; gap:24px; position: relative; z-index: 1;">
-                                <div style="display:flex; justify-content:space-between; align-items:center;">
-                                    <span
-                                        style="font-size:1.1rem; font-weight:800; color:var(--primary); letter-spacing: 0.5px; text-transform: uppercase; display: flex; align-items: center; gap: 8px;">
-                                        <!-- <i class="fas fa-rocket"></i>  -->
-                                        RELEASE STATUS
-                                    </span>
-                                    <span
-                                        style="background:var(--primary); color:#fff; padding:8px 16px; border-radius: 6px; font-size:0.9rem; font-weight:800; letter-spacing: 0.5px; box-shadow: 0 4px 12px rgba(217, 108, 51, 0.3); display: flex; align-items: center; gap: 6px;">
-                                        <i class="fas fa-file-signature"></i> DRAFT MODE
-                                    </span>
-                                </div>
-                                <div style="display:flex; justify-content:space-between; align-items:center;">
-                                    <div style="display:flex; flex-direction:column; gap: 4px;">
+                            <div style="display:flex; flex-direction:column; align-items:center; gap:18px; position: relative; z-index: 1; text-align:center;">
+                                <div style="display:flex; flex-direction:column; align-items:center; gap:12px; width:100%;">
                                         <span
-                                            style="font-size:1.2rem; font-weight:800; color:#2d3748; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px;">
+                                            style="font-size:1.2rem; font-weight:800; color:#2d3748; letter-spacing: 0.5px; display: flex; align-items: center; gap: 8px; justify-content:center;">
                                             <!-- <i class="fas fa-fingerprint" style="color: var(--primary);"></i> -->
                                             TEST IDENTITY
                                         </span>
-                                        <span
-                                            style="font-size:0.9rem; color:#718096; font-weight:600; padding-left: 26px;">Custom
-                                            unique URL slug</span>
-                                    </div>
                                     <input type="text" id="customTestId" placeholder="e.g. ping456net789"
-                                        style="padding: 14px 20px; border: 2px solid rgba(217, 108, 51, 0.2); background: rgba(255, 255, 255, 0.85); border-radius: 8px; font-family: 'Mulish', sans-serif; color: var(--primary); font-weight: 800; width: 340px; outline: none; text-align: right; font-size: 1.5rem; letter-spacing: 0.5px; transition: all 0.3s ease; user-select: text !important; pointer-events: auto !important; box-shadow: 0 4px 12px rgba(0,0,0,0.04); backdrop-filter: blur(4px);"
+                                        style="padding: 14px 20px; border: 2px solid rgba(217, 108, 51, 0.2); background: rgba(255, 255, 255, 0.55); border-radius: 8px; font-family: 'Mulish', sans-serif; color: var(--primary); font-weight: 800; width: min(420px, 100%); outline: none; text-align: center; font-size: 1.5rem; letter-spacing: 0.5px; transition: all 0.3s ease; user-select: text !important; pointer-events: auto !important; box-shadow: none;"
                                         onfocus="this.style.borderColor='var(--primary)'; this.style.boxShadow='0 6px 16px rgba(217, 108, 51, 0.2), 0 0 0 4px rgba(217, 108, 51, 0.1)'; this.style.transform='translateY(-2px)';"
                                         onblur="this.style.borderColor='rgba(217, 108, 51, 0.2)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.04)'; this.style.transform='translateY(0)';"
                                         oninput="
@@ -7031,25 +7619,19 @@
                             </div>
                         </div>
 
-                        <div style="display: flex; gap: 16px; align-items: center; margin-top: 24px;">
-                            <button class="btn btn-ghost" onclick="previewAsStudent()"
-                                style="flex:1; height:52px; border:2px dashed #ddd; font-weight:700; border-radius: 0; font-size: 0.85rem; color: #555; background: #fff; transition: all 0.2s;"
-                                onmouseover="this.style.borderColor='var(--primary)'; this.style.color='var(--primary)';"
-                                onmouseout="this.style.borderColor='#ddd'; this.style.color='#555';">
+                        <div class="step5-actions" style="display: flex; gap: 16px; align-items: center; margin-top: 24px;">
+                            <button class="btn btn-ghost step5-action-btn" onclick="previewAsStudent()"
+                                style="flex:1; height:52px; border:2px solid #000; font-weight:800; border-radius: 0; font-size: 0.9rem; color: #000; background: #fff; transition: all 0.2s;">
                                 <i class="fas fa-eye" style="margin-right:8px;"></i> PREVIEW
                             </button>
 
-                            <button class="btn btn-ghost" onclick="downloadExamPDF()"
-                                style="flex:1; height:52px; border:2px dashed var(--primary); font-weight:700; border-radius: 0; font-size: 0.85rem; color: var(--primary); background: #fffcfaf2; transition: all 0.2s;"
-                                onmouseover="this.style.background='var(--primary)'; this.style.color='#fff';"
-                                onmouseout="this.style.background='#fffcfaf2'; this.style.color='var(--primary)';">
+                            <button class="btn btn-ghost step5-action-btn" onclick="downloadExamPDF()"
+                                style="flex:1; height:52px; border:2px solid #000; font-weight:800; border-radius: 0; font-size: 0.9rem; color: #000; background: #fff; transition: all 0.2s;">
                                 <i class="fas fa-file-pdf" style="margin-right:8px;"></i> EXPORT PDF
                             </button>
 
-                            <button class="btn btn-run" onclick="publishExam()"
-                                style="flex:1.5; height:52px; font-size:1rem; border-radius: 0; box-shadow:0 4px 15px rgba(217,108,51,0.2); font-weight: 800; font-family: 'Montserrat', sans-serif; transition: all 0.2s;"
-                                onmouseover="this.style.boxShadow='0 6px 20px rgba(217,108,51,0.3)';"
-                                onmouseout="this.style.boxShadow='0 4px 15px rgba(217,108,51,0.2)';">
+                            <button class="btn btn-run step5-action-btn" onclick="publishExam()"
+                                style="flex:1; height:52px; border:2px solid var(--primary); font-size:0.9rem; border-radius: 0; box-shadow:0 4px 15px rgba(217,108,51,0.2); font-weight: 800; font-family: 'Montserrat', sans-serif; transition: all 0.2s;">
                                 <i class="fas fa-globe" style="margin-right:8px;"></i> FINALISE TEST
                             </button>
                         </div>
@@ -7445,6 +8027,7 @@
         let activeAceEditor = null;
         let aceTargetId = null;
         let inlineAceEditors = {}; // Storage for inline editors by DIV ID
+        let languageCodeCache = {}; // Preserve code for every language while workspaces are shown or hidden
         let editingQIndex = -1; // Track which question is being edited
 
         // State management for Undo/Redo
@@ -7901,6 +8484,43 @@
             }, 1200);
         }
 
+        function getOwnedCourseImportSources() {
+            if (typeof db === 'undefined' || !db.getAllCourses) return [];
+            const currentUser = (typeof auth !== 'undefined' && auth.getCurrentUser) ? auth.getCurrentUser() : null;
+            let courses = db.getTeacherCourses && currentUser
+                ? db.getTeacherCourses(currentUser.id)
+                : db.getAllCourses().filter(course => currentUser && course.teacherId === currentUser.id);
+
+            try {
+                const draft = JSON.parse(localStorage.getItem('current_editing_course') || 'null');
+                if (draft && draft.title && Array.isArray(draft.modules)) {
+                    const draftId = draft.id || '__current_course_draft__';
+                    courses = courses.filter(course => course.id !== draftId);
+                    courses.unshift({ ...draft, id: draftId, title: `${draft.title} (Current Draft)` });
+                }
+            } catch (_) { }
+
+            return courses.filter(course => Array.isArray(course.modules) && course.modules.length);
+        }
+
+        function buildCourseImportQuestionIndex(courses) {
+            const questions = [];
+            courses.forEach((course, courseIndex) => {
+                (course.modules || []).forEach((module, moduleIndex) => {
+                    const lessons = module.lessons || module.items || [];
+                    lessons.forEach((lesson, lessonIndex) => {
+                        if (!lesson || !lesson.data) return;
+                        questions.push({
+                            key: String(questions.length), courseIndex, moduleIndex, lessonIndex,
+                            moduleTitle: module.title || `Module ${moduleIndex + 1}`,
+                            lesson, heading: lesson.title || lesson.data.title || 'Untitled Question'
+                        });
+                    });
+                });
+            });
+            return questions;
+        }
+
         window.openPoolModal = function () {
             try {
                 if (typeof db === 'undefined') {
@@ -7912,16 +8532,29 @@
                     return;
                 }
 
-                const pool = db.getQuestionPool();
-                if (!pool || pool.length === 0) {
+                const pool = db.getQuestionPool() || [];
+                const courses = getOwnedCourseImportSources();
+                const courseQuestions = buildCourseImportQuestionIndex(courses);
+                window.examCourseImportCourses = courses;
+                window.examCourseImportQuestions = courseQuestions;
+                if (!pool.length && !courseQuestions.length) {
                     showToast('Question Pool is currently empty');
                     return;
                 }
 
                 const sections = exams.sections || ['General'];
                 const sectionOptions = sections.map(sec => `<option value="${sec}">${sec}</option>`).join('');
+                const courseOptions = courses.map((course, index) => `<option value="${index}">${course.title || 'Untitled Course'}</option>`).join('');
 
                 const html = `
+                <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px; padding:12px; background:#fffcfaf2; border:2px solid rgba(217,108,51,0.15);">
+                    <label for="poolSourceMode" style="font-family:'Montserrat',sans-serif; font-weight:700; color:#333;">Import from</label>
+                    <select id="poolSourceMode" class="import-modal-select" onchange="switchExamPoolSource(this.value)" style="flex:1;">
+                        <option value="pool">Global Question Pool</option>
+                        <option value="course" ${courseQuestions.length ? '' : 'disabled'}>Course → Module → Questions</option>
+                    </select>
+                </div>
+                <div id="poolGlobalView">
                 <div style="margin-bottom: 20px; display: flex; gap: 12px; align-items: center; background: #fffcfaf2; padding: 12px; border-radius: 0; border: 2px solid rgba(217,108,51,0.15);">
                     <div style="flex: 1; position: relative;">
                         <i class="fas fa-search" style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--primary); opacity: 0.6;"></i>
@@ -7929,7 +8562,7 @@
                                style="width: 100%; box-sizing: border-box; padding: 12px 12px 12px 45px; border-radius: 0; border: 1.5px solid #eee; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 0.95rem; outline: none; transition: all 0.2s;"
                                oninput="filterPoolModalItems(this.value)">
                     </div>
-                    <select id="poolTargetSection" style="padding: 12px 16px; border-radius: 0; border: 1.5px solid #eee; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 0.85rem; color: #333; outline: none; cursor: pointer; background: #fff;">
+                    <select id="poolTargetSection" class="import-modal-select" style="width:190px; flex:0 0 190px;">
                         <option value="">Default (Last Section)</option>
                         ${sectionOptions}
                     </select>
@@ -7966,20 +8599,158 @@
                     `;
                 }).join('')}
                 </div>
+                </div>
+                <div id="courseImportView" style="display:none;">
+                    <div class="course-import-filters" style="align-items:center; margin-bottom:14px; padding:12px; background:#fffcfaf2; border:2px solid rgba(217,108,51,0.15);">
+                        <select id="courseImportCourse" class="import-modal-select" onchange="updateCourseImportModules()">
+                            ${courseOptions || '<option value="">No courses available</option>'}
+                        </select>
+                        <select id="courseImportModule" class="import-modal-select" onchange="renderCourseImportQuestions()"></select>
+                        <select id="courseImportTargetSection" class="import-modal-select">
+                            <option value="">Default (Last Section)</option>${sectionOptions}
+                        </select>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
+                        <label style="display:flex; align-items:center; gap:8px; font:700 .85rem 'Montserrat',sans-serif; color:#666; cursor:pointer;">
+                            <input type="checkbox" id="courseImportSelectAll" onchange="toggleCourseImportSelectAll(this.checked)" style="width:18px;height:18px; accent-color:var(--primary);"> SELECT ALL
+                        </label>
+                        <span id="courseImportCount" style="font:600 .75rem 'Montserrat',sans-serif;color:#999;"></span>
+                        <button class="btn btn-run" onclick="importSelectedCourseQuestions()" style="margin-left:auto;height:40px;padding:0 20px;font-family:'Montserrat',sans-serif;font-weight:700;">IMPORT SELECTED (0)</button>
+                    </div>
+                    <div id="courseImportQuestionList" style="max-height:430px;overflow-y:auto;border:1px solid #d4d4d4;background:#fcfcfc;"></div>
+                </div>
             `;
 
                 showModal({
-                    title: 'Global Question Pool',
-                    desc: 'Search and select multiple questions to instantly architect your assessment timeline.',
+                    title: 'Import Questions',
+                    desc: 'Choose questions from the global pool or from one of your courses.',
                     content: html,
                     confirmText: 'Close',
                     onConfirm: () => { },
                     hideCancel: true
                 });
+                if (courses.length) updateCourseImportModules();
             } catch (err) {
                 console.error('Pool Modal Error:', err);
                 showToast('Error opening pool: ' + err.message);
             }
+        };
+
+        window.switchExamPoolSource = (source) => {
+            const poolView = document.getElementById('poolGlobalView');
+            const courseView = document.getElementById('courseImportView');
+            if (poolView) poolView.style.display = source === 'course' ? 'none' : 'block';
+            if (courseView) courseView.style.display = source === 'course' ? 'block' : 'none';
+            if (source === 'course') updateCourseImportModules();
+        };
+
+        window.updateCourseImportModules = () => {
+            const courseSelect = document.getElementById('courseImportCourse');
+            const moduleSelect = document.getElementById('courseImportModule');
+            if (!courseSelect || !moduleSelect) return;
+            const course = (window.examCourseImportCourses || [])[parseInt(courseSelect.value, 10)];
+            moduleSelect.innerHTML = '';
+            (course?.modules || []).forEach((module, index) => {
+                const option = document.createElement('option');
+                option.value = String(index);
+                option.textContent = module.title || `Module ${index + 1}`;
+                moduleSelect.appendChild(option);
+            });
+            renderCourseImportQuestions();
+        };
+
+        window.renderCourseImportQuestions = () => {
+            const list = document.getElementById('courseImportQuestionList');
+            const courseSelect = document.getElementById('courseImportCourse');
+            const moduleSelect = document.getElementById('courseImportModule');
+            if (!list || !courseSelect || !moduleSelect) return;
+            list.innerHTML = '';
+            const courseIndex = parseInt(courseSelect.value, 10);
+            const moduleIndex = parseInt(moduleSelect.value, 10);
+            const questions = (window.examCourseImportQuestions || []).filter(q => q.courseIndex === courseIndex && q.moduleIndex === moduleIndex);
+            const count = document.getElementById('courseImportCount');
+            if (count) count.textContent = `Showing ${questions.length} questions`;
+            const selectAll = document.getElementById('courseImportSelectAll');
+            if (selectAll) selectAll.checked = false;
+
+            questions.forEach(question => {
+                const row = document.createElement('div');
+                row.style.cssText = 'padding:16px 20px;border-bottom:1px solid #d4d4d4;display:flex;gap:14px;align-items:center;background:#fff;';
+                const check = document.createElement('input');
+                check.type = 'checkbox';
+                check.className = 'course-import-question-check';
+                check.value = question.key;
+                check.style.cssText = 'width:20px;height:20px;cursor:pointer;accent-color:var(--primary);';
+                check.addEventListener('change', updateCourseImportSelectedCount);
+                const details = document.createElement('div');
+                details.style.flex = '1';
+                const title = document.createElement('div');
+                title.textContent = question.heading;
+                title.style.cssText = 'font:700 .95rem Montserrat,sans-serif;color:#111;';
+                const meta = document.createElement('div');
+                meta.textContent = `${question.lesson.type || 'Question'} · ${question.moduleTitle}`;
+                meta.style.cssText = 'margin-top:6px;font:600 .72rem Montserrat,sans-serif;color:#777;text-transform:uppercase;';
+                details.append(title, meta);
+                const importButton = document.createElement('button');
+                importButton.type = 'button';
+                importButton.className = 'btn btn-ghost';
+                importButton.textContent = 'IMPORT';
+                importButton.style.cssText = 'height:38px;padding:0 20px;border:2px solid var(--primary);color:var(--primary);font-weight:700;';
+                importButton.addEventListener('click', () => importCourseLessonToExam(question.key));
+                row.append(check, details, importButton);
+                list.appendChild(row);
+            });
+            updateCourseImportSelectedCount();
+        };
+
+        window.updateCourseImportSelectedCount = () => {
+            const checked = document.querySelectorAll('.course-import-question-check:checked').length;
+            const button = document.querySelector('#courseImportView button[onclick="importSelectedCourseQuestions()"]');
+            if (button) button.textContent = `IMPORT SELECTED (${checked})`;
+        };
+
+        window.toggleCourseImportSelectAll = (checked) => {
+            document.querySelectorAll('#courseImportQuestionList .course-import-question-check').forEach(box => { box.checked = checked; });
+            updateCourseImportSelectedCount();
+        };
+
+        function importCourseLessonToExam(questionKey, isSilent = false) {
+            const source = (window.examCourseImportQuestions || []).find(q => q.key === String(questionKey));
+            if (!source) return showToast('Course question not found', 'error');
+            const lesson = source.lesson;
+            const data = lesson.data || {};
+            const type = (lesson.type || data.type || 'coding').toLowerCase();
+            const sectionSelect = document.getElementById('courseImportTargetSection');
+            const targetSec = sectionSelect?.value || (exams.sections?.length ? exams.sections[exams.sections.length - 1] : 'General');
+            const question = {
+                id: 'q_' + Date.now() + Math.random(),
+                type,
+                heading: lesson.title || data.title || 'Imported Course Question',
+                title: data.formattedStatement || data.description || data.question || data.desc || data.content || '',
+                marks: Number(data.marks) || (type === 'coding' ? 10 : 10),
+                section: targetSec,
+                timer: Number(data.timer) || 0,
+                languages: data.languages || Object.keys(data.code || {}),
+                code: data.code || null,
+                testCases: data.testCases || [],
+                options: data.options || [],
+                correct: data.correct || null,
+                assertion: data.assertion || null,
+                reason: data.reason || null
+            };
+            if (type === 'quiz') question.type = 'mcq';
+            exams.questions.push(question);
+            updateQuestionsList();
+            if (!isSilent) showToast(`Imported: ${question.heading}`);
+        }
+
+        window.importSelectedCourseQuestions = () => {
+            const keys = Array.from(document.querySelectorAll('#courseImportQuestionList .course-import-question-check:checked')).map(box => box.value);
+            if (!keys.length) return showToast('Select at least one course question');
+            keys.forEach(key => importCourseLessonToExam(key, true));
+            showToast(`Imported ${keys.length} course question(s)`);
+            const overlay = document.getElementById('customModalOverlay');
+            if (overlay) overlay.style.display = 'none';
         };
 
         window.filterPoolModalItems = (query) => {
@@ -8032,12 +8803,63 @@
             if (overlay) overlay.style.display = 'none';
         };
 
+        function buildImportedPoolStatement(sourceQ) {
+            const statementCandidates = [
+                sourceQ.formattedStatement,
+                sourceQ.problemStatementHtml,
+                sourceQ.questionHtml,
+                sourceQ.statementHtml,
+                sourceQ.contentHtml,
+                sourceQ.description,
+                sourceQ.problemStatement,
+                sourceQ.questionText,
+                sourceQ.question_text,
+                sourceQ.statement,
+                sourceQ.problem,
+                sourceQ.prompt,
+                sourceQ.question,
+                sourceQ.text,
+                sourceQ.title
+            ];
+            const usableStatements = statementCandidates.filter(value => typeof value === 'string' && value.trim());
+            let statement = usableStatements.find(value => /<pre\b|```/i.test(value)) || usableStatements[0] || '';
+
+            const separateCode = [
+                sourceQ.codeSnippet,
+                sourceQ.code_snippet,
+                sourceQ.codeBox,
+                sourceQ.codeBoxContent,
+                sourceQ.codeText,
+                sourceQ.codeContent,
+                sourceQ.code_content,
+                sourceQ.snippetText,
+                sourceQ.codeBlock,
+                sourceQ.code_block,
+                sourceQ.sourceCode,
+                sourceQ.program,
+                sourceQ.questionCode,
+                sourceQ.programCode,
+                sourceQ.snippet,
+                typeof sourceQ.code === 'string' ? sourceQ.code : ''
+            ].find(value => typeof value === 'string' && value.trim());
+
+            if (separateCode && !/<pre\b|```/i.test(statement)) {
+                const escapedCode = separateCode.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                statement += `<div style="margin:10px 0"><pre style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:4px;padding:10px 14px;font-family:Consolas,monospace;font-size:12.5px;margin:0;white-space:pre-wrap;display:block"><code>${escapedCode}</code></pre></div>`;
+            }
+
+            return statement;
+        }
+
         window.importQuestionFromPool = function (poolId, isSilent = false) {
             const pool = db.getQuestionPool();
             const sourceQ = pool.find(q => q.poolId === poolId);
             if (sourceQ) {
                 const newQ = JSON.parse(JSON.stringify(sourceQ));
                 newQ.id = 'q_' + Date.now() + Math.random();
+                const importedStatement = buildImportedPoolStatement(sourceQ);
+                newQ.title = importedStatement;
+                newQ.formattedStatement = importedStatement;
                 delete newQ.poolId;
                 delete newQ.addedAt;
 
@@ -8054,6 +8876,7 @@
 
                 exams.questions.push(newQ);
                 updateQuestionsList();
+                autoSave();
                 if (!isSilent) showToast(`Imported: ${newQ.heading}`);
             }
         };
@@ -9073,6 +9896,7 @@
         let exam = editExamId ? db.getExamById(editExamId) : null;
 
         let currentStep = 1;
+        let stepCompletionAnimating = false;
         let currentQuestionType = 'mcq';
         let exams = exam ? JSON.parse(JSON.stringify(exam)) : {
             title: '',
@@ -9081,6 +9905,7 @@
             totalMarks: 100,
             negativeMarking: 0,
             scheduledDate: null,
+            isUniversalTime: true,
             wifiRestriction: false,
             allowedWifi: null,
             sections: ['General'],
@@ -9099,6 +9924,7 @@
                 shuffleQuestions: false,
                 fullScreenRequired: false,
                 webcamEnabled: false,
+                messageButtonEnabled: false,
                 micEnabled: false,
                 vpnBlocked: false,
                 passcode: '',
@@ -9205,7 +10031,7 @@
             if (document.getElementById('negativeMarking')) document.getElementById('negativeMarking').value = exams.negativeMarking || 0;
             if (document.getElementById('scheduleDate')) document.getElementById('scheduleDate').value = exams.scheduledDate || '';
             if (document.getElementById('scheduleEndDate')) document.getElementById('scheduleEndDate').value = exams.scheduledEndDate || '';
-            if (document.getElementById('isUniversalTime')) document.getElementById('isUniversalTime').checked = exams.isUniversalTime || false;
+            if (document.getElementById('isUniversalTime')) document.getElementById('isUniversalTime').checked = (exams.isUniversalTime !== undefined ? exams.isUniversalTime : true);
             if (document.getElementById('joiningKey')) document.getElementById('joiningKey').value = exams.joiningKey || '';
 
             if (document.getElementById('hasMultipleSets')) {
@@ -9242,6 +10068,7 @@
                 if (document.getElementById('fullScreenRequired')) document.getElementById('fullScreenRequired').checked = exams.security.fullScreenRequired;
                 if (document.getElementById('desktopOnly')) document.getElementById('desktopOnly').checked = exams.security.desktopOnly || false;
                 if (document.getElementById('webcamEnabled')) document.getElementById('webcamEnabled').checked = exams.security.webcamEnabled;
+                if (document.getElementById('messageButtonEnabled')) document.getElementById('messageButtonEnabled').checked = exams.security.messageButtonEnabled || false;
                 if (document.getElementById('micEnabled')) document.getElementById('micEnabled').checked = exams.security.micEnabled;
                 if (document.getElementById('vpnBlocked')) document.getElementById('vpnBlocked').checked = exams.security.vpnBlocked;
                 if (document.getElementById('examPasscode')) document.getElementById('examPasscode').value = exams.security.passcode || '';
@@ -9415,7 +10242,7 @@
             }
 
             container.innerHTML = exams.identityFields.map((f, i) => `
-            <div style="display:grid; grid-template-columns: 1.5fr 1.2fr 1.5fr 80px 40px; gap:16px; align-items:end; background:transparent; border:none; padding:14px 0; border-bottom: 1px solid rgba(217, 108, 51, 0.15); border-radius: 0;">
+            <div class="identity-field-row ${i < 2 ? 'identity-field-row-primary' : 'identity-field-row-compact'}" style="display:grid; grid-template-columns: 1.5fr 1.2fr 1.5fr 80px 40px; gap:16px; align-items:end; background:transparent; border:none; padding:14px 0; border-bottom: 1px solid rgba(217, 108, 51, 0.15); border-radius: 0;">
                 <div class="input-group" style="margin:0;">
                     <label class="label" style="font-size:0.65rem;">FIELD LABEL / QUESTION</label>
                     <input type="text" value="${f.label}" onchange="updateIdentityField(${i}, 'label', this.value)" class="clean-input" style="font-family:'Montserrat', sans-serif; font-weight:600; font-size: 0.9rem; color: #000; background: transparent; border: none; border-bottom: 2px solid rgba(222, 91, 43, 0.4); padding: 12px 0; border-radius: 0; width: 100%; box-sizing: border-box;" placeholder="e.g. Blind Roll Number">
@@ -9461,7 +10288,12 @@
                                     </span>
                                 `).join('')}
                             </div>
-                            <input type="text" id="addIdentityOpt_${i}" onkeypress="if(event.key === 'Enter') { event.preventDefault(); addIdentityFieldOption(${i}, this.value); this.value=''; }" style="border: none; outline: none; padding: 4px 0; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 0.85rem; width: 100%; background: transparent; color:#000;" placeholder="Type option and press Enter">
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                <input type="text" id="addIdentityOpt_${i}" onkeydown="if(event.key === 'Enter') { event.preventDefault(); addIdentityFieldOptionFromInput(${i}); }" style="border: none; outline: none; padding: 4px 0; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 0.85rem; width: 100%; min-width:0; background: transparent; color:#000;" placeholder="Type an option">
+                                <button type="button" onclick="addIdentityFieldOptionFromInput(${i})" title="Add dropdown option" aria-label="Add dropdown option" style="width:30px; height:30px; flex:0 0 30px; border:1px solid rgba(217,108,51,0.3); border-radius:50%; background:transparent; color:var(--primary); cursor:pointer; display:flex; align-items:center; justify-content:center;">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
                         </div>
                     ` : `
                         <input type="text" value="${f.value || ''}" onchange="updateIdentityField(${i}, 'value', this.value)" class="clean-input" style="font-family:'Montserrat', sans-serif; font-weight:600; font-size: 0.9rem; color: #000; background: transparent; border: none; border-bottom: 2px solid rgba(222, 91, 43, 0.4); padding: 12px 0; border-radius: 0; width: 100%; box-sizing: border-box;" placeholder="${f.type === 'testcode' ? '' : 'PLACEHOLDER'}">
@@ -9471,8 +10303,8 @@
                     <label class="label" style="font-size:0.65rem;">MANDATORY</label>
                     <input type="checkbox" onchange="updateIdentityField(${i}, 'required', this.checked)" ${f.required !== false ? 'checked' : ''} style="width:20px; height:20px; margin-top:8px; accent-color: var(--primary); cursor:pointer;">
                 </div>
-                <button onclick="removeIdentityField(${i})" style="width:36px; height:36px; background:rgba(240,68,56,0.08); color:#F04438; border:1px solid rgba(240,68,56,0.2); border-radius: 4px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition: all 0.2s;" onmouseover="this.style.background='#FEE4E2'" onmouseout="this.style.background='rgba(240,68,56,0.08)'" title="Delete Question">
-                    <i class="fas fa-trash-alt"></i>
+                <button onclick="removeIdentityField(${i})" style="width:36px; height:36px; background:rgba(240,68,56,0.08); color:#F04438; border:1px solid rgba(240,68,56,0.2); border-radius: 50%; cursor:pointer; display:flex; align-items:center; justify-content:center; transition: all 0.2s;" onmouseover="this.style.background='#FEE4E2'" onmouseout="this.style.background='rgba(240,68,56,0.08)'" title="Remove Question" aria-label="Remove Question">
+                    <i class="fas fa-times-circle"></i>
                 </button>
             </div>
         `).join('');
@@ -9504,6 +10336,11 @@
                 const input = document.getElementById(`addIdentityOpt_${index}`);
                 if (input) input.focus();
             }, 50);
+        }
+
+        function addIdentityFieldOptionFromInput(index) {
+            const input = document.getElementById(`addIdentityOpt_${index}`);
+            if (input) addIdentityFieldOption(index, input.value);
         }
 
         function removeIdentityFieldOption(index, optIndex) {
@@ -9595,8 +10432,24 @@
                 pasteBtn.innerHTML = '<i class="far fa-clipboard"></i> Paste Test Case';
                 pasteBtn.onclick = () => pasteTestCase();
 
+                const bulkCodeBtn = document.createElement('button');
+                bulkCodeBtn.id = 'bulkCodeBtn';
+                bulkCodeBtn.className = 'btn btn-ghost';
+                bulkCodeBtn.style = 'border:1px dashed #ddd; background:#fff; height:40px; align-items:center; justify-content:center; gap:8px; font-weight:600; cursor:pointer; padding:0 16px;';
+                bulkCodeBtn.innerHTML = '<i class="fas fa-code"></i> Add Codes in ONE GO';
+                bulkCodeBtn.onclick = () => openBulkCodingModal();
+
+                const bulkTestCaseBtn = document.createElement('button');
+                bulkTestCaseBtn.id = 'bulkTestCaseBtn';
+                bulkTestCaseBtn.className = 'btn btn-ghost';
+                bulkTestCaseBtn.style = 'border:1px dashed #ddd; background:#fff; height:40px; align-items:center; justify-content:center; gap:8px; font-weight:600; cursor:pointer; padding:0 16px;';
+                bulkTestCaseBtn.innerHTML = '<i class="far fa-clipboard"></i> Add Test Cases in ONE GO';
+                bulkTestCaseBtn.onclick = () => openBulkTestCaseModal();
+
                 row.appendChild(addBtn);
                 row.appendChild(pasteBtn);
+                row.appendChild(bulkCodeBtn);
+                row.appendChild(bulkTestCaseBtn);
                 document.getElementById('codingContainer').appendChild(row);
             }
             updatePasteButtonVisibility();
@@ -9809,6 +10662,116 @@
             container.appendChild(div);
         }
 
+        function parseBulkExamTestCases(text) {
+            const caseMarker = /(?:^|\n)\s*\/\/(S|H)(\d+)\s*(?:\r?\n|$)([\s\S]*?)(?=(?:\r?\n)\s*\/\/(?:S|H)\d+\s*(?:\r?\n|$)|$)/gi;
+            const sections = String(text || '').split(/^\s*\/\/NEXT(?:\s+QUESTION)?\s*$/im);
+            const allCases = [];
+            sections.forEach(section => {
+                caseMarker.lastIndex = 0;
+                let match;
+                while ((match = caseMarker.exec(section)) !== null) {
+                    const body = match[3];
+                    const inputMarker = /(?:^|\n)\s*\/\/I\s*(?:\r?\n|$)/i.exec(body);
+                    const outputMarker = /(?:^|\n)\s*\/\/O\s*(?:\r?\n|$)/i.exec(body);
+                    if (!inputMarker || !outputMarker || outputMarker.index < inputMarker.index) continue;
+                    const inputStart = inputMarker.index + inputMarker[0].length;
+                    const outputStart = outputMarker.index + outputMarker[0].length;
+                    allCases.push({
+                        type: match[1].toUpperCase(),
+                        index: parseInt(match[2], 10),
+                        input: body.slice(inputStart, outputMarker.index).trim(),
+                        output: body.slice(outputStart).trim()
+                    });
+                }
+            });
+            return allCases;
+        }
+
+        function openBulkTestCaseModal() {
+            showModal({
+                title: 'Add Test Cases in ONE GO',
+                desc: 'Add test cases to this current Advanced Coding question. Use //S1 or //H1, //I for input, and //O for output.',
+                confirmText: 'Add Test Cases',
+                content: `
+                    <textarea id="bulkCurrentTestCases" spellcheck="false" style="width:100%;height:330px;resize:vertical;padding:12px;border:1px solid #cbd5e1;border-radius:4px;font:13px/1.5 Consolas,'Courier New',monospace;box-sizing:border-box;white-space:pre;" placeholder="//S1\n//I\n1 2\n//O\n3\n//S2\n//I\n4 5\n//O\n9\n//H1\n//I\n10 20\n//O\n30"></textarea>`,
+                onConfirm: () => {
+                    const cases = parseBulkExamTestCases(document.getElementById('bulkCurrentTestCases')?.value || '');
+                    if (!cases.length) {
+                        showToast('No test cases found. Use //S1 or //H1 with //I and //O.', 'error');
+                        return;
+                    }
+                    cases.forEach(tc => {
+                        addTestCaseRow(tc.input, tc.output, tc.type === 'S' ? 0 : 2, tc.type === 'S');
+                    });
+                    showToast(`Added ${cases.length} test case(s) to the current question.`, 'success');
+                }
+            });
+            setTimeout(() => document.getElementById('bulkCurrentTestCases')?.focus(), 80);
+        }
+
+        function parseBulkExamCodeText(text) {
+            if (!text || !text.trim()) return null;
+            const cleaned = text
+                .replace(/^\s*\/\/START\b[^\r\n]*(?:\r?\n|$)/i, '')
+                .replace(/\s*\/\/END\b[^\r\n]*(?:\r?\n|$)\s*$/i, '')
+                .split(/^\s*\/\/NEXT(?:\s+QUESTION)?\s*$/im)[0]
+                .trim();
+            if (!cleaned) return null;
+
+            let prefix = '', middle = '', suffix = '';
+            const markerPattern =
+                /\/\/(?:LOWERHEAD(?:\s+CODE)?|UPPER|PREFIX)\b|\/\/(?:MIDDLE(?:\s+CODE)?|MID)\b|\/\/(?:LOWER\s*DRIVER(?:\s+CODE)?|LOWER|SUFFIX)\b/gi;
+            const markers = Array.from(cleaned.matchAll(markerPattern));
+            if (!markers.length) {
+                middle = cleaned;
+            } else {
+                const unmarked = cleaned.substring(0, markers[0].index).trim();
+                if (unmarked) middle = unmarked;
+                markers.forEach((marker, index) => {
+                    const contentStart = marker.index + marker[0].length;
+                    const contentEnd = index + 1 < markers.length ? markers[index + 1].index : cleaned.length;
+                    const content = cleaned.substring(contentStart, contentEnd).trim();
+                    const section = marker[0].replace(/^\/\//, '').replace(/\s+/g, ' ').trim().toUpperCase();
+                    if (/^(LOWERHEAD(?: CODE)?|UPPER|PREFIX)$/.test(section)) prefix = content;
+                    else if (/^(MIDDLE(?: CODE)?|MID)$/.test(section)) middle = content;
+                    else if (/^(LOWER\s*DRIVER(?: CODE)?|LOWER|SUFFIX)$/.test(section)) suffix = content;
+                });
+            }
+            return { prefix, middle, suffix };
+        }
+
+        function openBulkCodingModal() {
+            showModal({
+                title: 'Add Codes in ONE GO',
+                desc: 'Paste code for the current Advanced Coding question. Use //Lowerhead code, //Middle code, and //Lower Driver code.',
+                confirmText: 'Add Codes',
+                content: `
+                    <textarea id="bulkCurrentCode" spellcheck="false" style="width:100%;height:360px;resize:vertical;padding:12px;border:1px solid #cbd5e1;border-radius:4px;font:13px/1.5 Consolas,'Courier New',monospace;box-sizing:border-box;white-space:pre;" placeholder="//START\n//Lowerhead code\nimports or required data structures\n//Middle code\nstudent solution stub\n//Lower Driver code\nrunner code\n//END"></textarea>`,
+                onConfirm: () => {
+                    const selectedLanguages = Array.from(document.querySelectorAll('#langSelectorGrid input:checked')).map(cb => cb.value);
+                    if (!selectedLanguages.length) {
+                        showToast('Select at least one language first.', 'error');
+                        return;
+                    }
+                    const code = parseBulkExamCodeText(document.getElementById('bulkCurrentCode')?.value || '');
+                    if (!code) {
+                        showToast('No code found. Paste code or use the //START and //END format.', 'error');
+                        return;
+                    }
+                    selectedLanguages.forEach(l => {
+                        const prefix = inlineAceEditors[`code_prefix_${l}`];
+                        const middle = inlineAceEditors[`code_middle_${l}`];
+                        const suffix = inlineAceEditors[`code_suffix_${l}`];
+                        if (prefix) prefix.setValue(code.prefix, -1);
+                        if (middle) middle.setValue(code.middle, -1);
+                        if (suffix) suffix.setValue(code.suffix, -1);
+                    });
+                    showToast(`Added code to ${selectedLanguages.length} selected language(s).`, 'success');
+                }
+            });
+            setTimeout(() => document.getElementById('bulkCurrentCode')?.focus(), 80);
+        }
+
         window.copyTestCase = (btn) => {
             const card = btn.closest('.test-case-card');
             const input = card.querySelector('.t-input').value;
@@ -9949,16 +10912,16 @@
                 let totalGoal = (exams.pools && exams.pools[s] && exams.pools[s].totalGoal) ? exams.pools[s].totalGoal : secQuestions.length;
 
                 return `
-                <div class="accordion-card" style="margin-bottom: 24px; border-radius: 0; border: 1px solid rgba(217, 108, 51, 0.2); background: #fff; overflow: hidden; box-shadow: 0 4px 12px rgba(217, 108, 51, 0.04); padding: 0 !important;">
+                <div class="accordion-card" style="margin-bottom: 24px; border-radius: 0; border: 1px solid rgba(217, 108, 51, 0.2); background: transparent; overflow: hidden; box-shadow: none; padding: 0 !important;">
                     <!-- Accordion Header with ALL Options -->
-                    <div style="background: #FFF4ED; color: #1a1a1b; border-bottom: 1px solid rgba(217, 108, 51, 0.15); padding: 18px 28px; display: flex; justify-content: space-between; align-items: center; transition: background 0.2s; gap: 20px;">
+                    <div style="background: transparent; color: #1a1a1b; border-bottom: 1px solid rgba(217, 108, 51, 0.15); padding: 22px 28px; display: flex; justify-content: space-between; align-items: center; transition: background 0.2s; gap: 20px;">
                         
                         <!-- Left: Title & Rename -->
                         <div style="display: flex; align-items: center; gap: 10px; flex: 1;">
                             <div style="font-weight: 800; font-size: 1.3rem; color: #1a1a1b; font-family: 'Montserrat', sans-serif;">
-                                ${s} - Section ${i + 1}
+                                ${s}
                             </div>
-                            <button onclick="renameSectionPrompt(exams.sections[${i}], ${i})" style="background: transparent; border: none; color: var(--primary); font-size: 1.15rem; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 4px 6px; transition: transform 0.2s;" title="Rename Section" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
+                            <button type="button" onclick="event.stopPropagation(); renameSectionPrompt(${i})" style="background: transparent; border: none; color: var(--primary); font-size: 1.15rem; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 4px 6px; transition: transform 0.2s;" title="Rename Section" onmouseover="this.style.transform='scale(1.15)';" onmouseout="this.style.transform='scale(1)';">
                                 <i class="fas fa-edit"></i>
                             </button>
                         </div>
@@ -10007,7 +10970,7 @@
                     </div>
                     
                     <!-- Accordion Body (Initially Hidden) - ONLY CONTAINS TABLE NOW -->
-                    <div id="secActions_${i}" style="display: none; background: #fff;">
+                    <div id="secActions_${i}" style="display: none; background: transparent;">
                         <!-- Questions Table -->
                         <div style="padding: 24px; overflow-x: auto;">
                             <table style="width: 100%; border-collapse: collapse; min-width: 600px;">
@@ -10061,24 +11024,41 @@
             }
         }
 
-        function renameSectionPrompt(oldName, index) {
-            let newName = prompt("Enter new name for section:", oldName);
-            if (newName && newName.trim() !== '' && newName !== oldName) {
-                newName = newName.trim().toUpperCase().replace(/\s+/g, '_');
-                exams.sections[index] = newName;
+        function renameSectionPrompt(index) {
+            if (!Number.isInteger(index) || index < 0 || index >= exams.sections.length) return;
 
-                if (exams.questions) {
-                    exams.questions.forEach(q => {
-                        if (q.section === oldName) q.section = newName;
-                    });
-                }
-                if (exams.pools && exams.pools[oldName]) {
-                    exams.pools[newName] = exams.pools[oldName];
-                    delete exams.pools[oldName];
-                }
-                updateSectionsList();
-                saveDraft();
+            const oldName = exams.sections[index];
+            const enteredName = prompt("Enter new name for section:", oldName);
+            if (enteredName === null) return;
+
+            const newName = enteredName.trim().toUpperCase().replace(/\s+/g, '_');
+            if (!newName) {
+                showToast('Section name cannot be empty.', 'error');
+                return;
             }
+            if (newName === oldName) return;
+            if (exams.sections.some((section, sectionIndex) => sectionIndex !== index && section === newName)) {
+                showToast('A section with that name already exists.', 'error');
+                return;
+            }
+
+            const questionSection = document.getElementById('questionSection');
+            const selectedSection = questionSection ? questionSection.value : null;
+            exams.sections[index] = newName;
+
+            if (exams.questions) {
+                exams.questions.forEach(q => {
+                    if (q.section === oldName) q.section = newName;
+                });
+            }
+            if (exams.pools && exams.pools[oldName]) {
+                exams.pools[newName] = exams.pools[oldName];
+                delete exams.pools[oldName];
+            }
+            updateSectionsList();
+            if (selectedSection === oldName && questionSection) questionSection.value = newName;
+            autoSave();
+            showToast('Section renamed.');
         }
 
         function removeSection(index) {
@@ -10517,7 +11497,7 @@
         // DEPRECATED dropdown update, logic moved to inline setCorrectOption
         function updateCorrectAnswerOptions() { }
 
-        function goToStep(step, silent = false) {
+        function goToStep(step, silent = false, skipCompletionAnimation = false) {
             lucide.createIcons();
             if (step < 1 || step > 5) return;
 
@@ -10527,6 +11507,24 @@
                 const eDate = document.getElementById('scheduleEndDate').value;
                 if (!isUniv && (!sDate || !eDate)) {
                     showToast('Start and End time are strictly required unless Universal Time Frame is enabled.');
+                    return;
+                }
+            }
+
+            if (!silent && !skipCompletionAnimation && step > currentStep) {
+                if (stepCompletionAnimating) return;
+
+                const overlay = document.getElementById('stepCompletionOverlay');
+                if (overlay) {
+                    stepCompletionAnimating = true;
+                    overlay.classList.remove('active');
+                    void overlay.offsetWidth;
+                    overlay.classList.add('active');
+                    window.setTimeout(() => {
+                        overlay.classList.remove('active');
+                        stepCompletionAnimating = false;
+                        goToStep(step, false, true);
+                    }, 650);
                     return;
                 }
             }
@@ -10647,6 +11645,36 @@
 
         function updateLanguages(savedCodes = null) {
             const langs = Array.from(document.querySelectorAll('#langSelectorGrid input:checked')).map(c => c.value);
+            const capturedCodes = {};
+
+            // Preserve each existing editor before re-rendering the language workspaces.
+            // This prevents selecting another language from destroying code already entered
+            // for Java, C++, C, Python, or JavaScript.
+            Array.from(document.querySelectorAll('#langSelectorGrid input[type="checkbox"]')).forEach(cb => {
+                const l = cb.value;
+                const prefix = inlineAceEditors[`code_prefix_${l}`];
+                const middle = inlineAceEditors[`code_middle_${l}`];
+                const suffix = inlineAceEditors[`code_suffix_${l}`];
+                if (prefix || middle || suffix) {
+                    capturedCodes[l] = {
+                        prefix: prefix ? prefix.getValue() : '',
+                        middle: middle ? middle.getValue() : '',
+                        suffix: suffix ? suffix.getValue() : '',
+                        lockPrefix: document.getElementById(`lock_prefix_${l}`)?.checked,
+                        lockSuffix: document.getElementById(`lock_suffix_${l}`)?.checked,
+                        hidePrefix: document.getElementById(`hide_prefix_${l}`)?.checked,
+                        hideSuffix: document.getElementById(`hide_suffix_${l}`)?.checked
+                    };
+                    languageCodeCache[l] = capturedCodes[l];
+                }
+            });
+
+            const mergedCodes = savedCodes && typeof savedCodes === 'object'
+                ? savedCodes
+                : { ...languageCodeCache, ...capturedCodes };
+            if (savedCodes && typeof savedCodes === 'object') {
+                languageCodeCache = { ...savedCodes };
+            }
 
             // Clean up old editors to prevent memory leak
             Object.values(inlineAceEditors).forEach(ed => ed.destroy());
@@ -10700,13 +11728,13 @@
             // Init Ace for each new div after DOM update
             langs.forEach(l => {
                 let code = null;
-                if (savedCodes && typeof savedCodes === 'object') {
-                    code = savedCodes[l] || savedCodes[l.toLowerCase()] || savedCodes[l.charAt(0).toUpperCase() + l.slice(1).toLowerCase()] ||
-                        (l.toLowerCase() === 'cpp' ? (savedCodes['C++'] || savedCodes['cpp'] || savedCodes['CPP']) : null) ||
-                        (l.toLowerCase() === 'javascript' ? (savedCodes['JavaScript'] || savedCodes['js'] || savedCodes['javascript']) : null) ||
-                        (l.toLowerCase() === 'python' ? (savedCodes['Python'] || savedCodes['python']) : null) ||
-                        (l.toLowerCase() === 'java' ? (savedCodes['Java'] || savedCodes['java']) : null) ||
-                        (l.toLowerCase() === 'c' ? (savedCodes['C'] || savedCodes['c']) : null);
+                if (mergedCodes && typeof mergedCodes === 'object') {
+                    code = mergedCodes[l] || mergedCodes[l.toLowerCase()] || mergedCodes[l.charAt(0).toUpperCase() + l.slice(1).toLowerCase()] ||
+                        (l.toLowerCase() === 'cpp' ? (mergedCodes['C++'] || mergedCodes['cpp'] || mergedCodes['CPP']) : null) ||
+                        (l.toLowerCase() === 'javascript' ? (mergedCodes['JavaScript'] || mergedCodes['js'] || mergedCodes['javascript']) : null) ||
+                        (l.toLowerCase() === 'python' ? (mergedCodes['Python'] || mergedCodes['python']) : null) ||
+                        (l.toLowerCase() === 'java' ? (mergedCodes['Java'] || mergedCodes['java']) : null) ||
+                        (l.toLowerCase() === 'c' ? (mergedCodes['C'] || mergedCodes['c']) : null);
                 }
 
                 initAceInline(`code_prefix_${l}`, l, code ? (code.prefix !== undefined ? code.prefix : '// Global declarations...') : '// Global declarations...');
@@ -10768,6 +11796,7 @@
             const sq = document.getElementById('shuffleQuestions');
             const fs = document.getElementById('fullScreenRequired');
             const wc = document.getElementById('webcamEnabled');
+            const messageButton = document.getElementById('messageButtonEnabled');
             const mc = document.getElementById('micEnabled');
             const vpn = document.getElementById('vpnBlocked');
             const psc = document.getElementById('examPasscode');
@@ -10788,6 +11817,7 @@
                 shuffleQuestions: sq ? sq.checked : false,
                 fullScreenRequired: fs ? fs.checked : false,
                 webcamEnabled: wc ? wc.checked : false,
+                messageButtonEnabled: messageButton ? messageButton.checked : false,
                 micEnabled: mc ? mc.checked : false,
                 vpnBlocked: vpn ? vpn.checked : false,
                 lockSections: lks ? lks.checked : false,
@@ -11171,7 +12201,12 @@
 
             if (q.type === 'coding') {
                 const checkBoxes = document.querySelectorAll('#langSelectorGrid input[type="checkbox"]');
-                const activeLangs = Array.isArray(q.languages) ? q.languages.map(l => String(l).toLowerCase()) : ['python', 'java', 'cpp', 'javascript', 'c'];
+                let activeLangs = Array.isArray(q.languages)
+                    ? q.languages.map(l => String(l).toLowerCase())
+                    : [];
+                if (activeLangs.length === 0 && q.code && typeof q.code === 'object') {
+                    activeLangs = Object.keys(q.code).map(l => String(l).toLowerCase());
+                }
                 checkBoxes.forEach(cb => {
                     const cbVal = String(cb.value).toLowerCase();
                     cb.checked = activeLangs.includes(cbVal) || activeLangs.some(al => al.includes(cbVal) || cbVal.includes(al));
@@ -11269,6 +12304,11 @@
 
         function resetBuilder() {
             editingQIndex = -1;
+            languageCodeCache = {};
+            Object.values(inlineAceEditors).forEach(ed => {
+                if (ed && typeof ed.destroy === 'function') ed.destroy();
+            });
+            inlineAceEditors = {};
             if (document.getElementById('questionHeading')) {
                 document.getElementById('questionHeading').value = persistentHeadingText || '';
             }
@@ -11289,6 +12329,9 @@
             if (document.getElementById('numericTolerance')) document.getElementById('numericTolerance').value = '0';
             if (document.getElementById('allowedExtensions')) document.getElementById('allowedExtensions').value = '';
             if (document.getElementById('maxFileSize')) document.getElementById('maxFileSize').value = '10';
+            document.querySelectorAll('#langSelectorGrid input[type="checkbox"]').forEach(cb => { cb.checked = false; });
+            const languageTemplates = document.getElementById('languageCodeTemplates');
+            if (languageTemplates) languageTemplates.innerHTML = '';
 
             selectQuestionType('mcq');
             updateQuestionsList();
@@ -12148,13 +13191,6 @@
                     if (starterCode) {
                         out += `<div style="margin: 6px 0; background: #f8fafc; border: 1px solid #cbd5e1; padding: 6px 10px; font-family: Consolas, 'Courier New', monospace; font-size: 11.5px; white-space: pre-wrap;"><strong>Starter Code:</strong><br>${starterCode.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>`;
                     }
-                    if (Array.isArray(q.testCases) && q.testCases.length > 0) {
-                        out += `<div style="margin-top: 5px; font-size: 11.5px;"><strong>Sample Test Cases:</strong><ul style="margin: 3px 0 0 0; padding-left: 16px;">`;
-                        q.testCases.forEach((tc, tcIdx) => {
-                            out += `<li><strong>Case ${tcIdx + 1}:</strong> Input: <code>${tc.input || ''}</code> | Output: <code>${tc.output || ''}</code> ${tc.marks ? `<em>(${tc.marks} Marks)</em>` : ''}</li>`;
-                        });
-                        out += `</ul></div>`;
-                    }
                 } else {
                     let optsArray = [];
                     if (Array.isArray(q.options) && q.options.length > 0) {
@@ -12671,6 +13707,72 @@
 
         function goBack() { window.location.href = './teacher-dashboard.html'; }
 
+        function initStep4PaneResizer() {
+            const builder = document.querySelector('#step-4 .split-builder');
+            const resizer = document.getElementById('step4PaneResizer');
+            if (!builder || !resizer) return;
+
+            const dividerWidth = 6;
+            const gap = 4;
+            const minPaneWidth = 260;
+            let isResizing = false;
+            let previousCursor = '';
+            let previousUserSelect = '';
+
+            const setLeftPaneWidth = (requestedWidth) => {
+                const availablePaneWidth = builder.clientWidth - dividerWidth - gap * 2;
+                const maxPaneWidth = availablePaneWidth - minPaneWidth;
+                if (maxPaneWidth < minPaneWidth) return;
+
+                const leftWidth = Math.round(Math.max(minPaneWidth, Math.min(maxPaneWidth, requestedWidth)));
+                const rightWidth = availablePaneWidth - leftWidth;
+                builder.style.gridTemplateColumns = `${leftWidth}fr ${dividerWidth}px ${rightWidth}fr`;
+                resizer.setAttribute('aria-valuemax', maxPaneWidth);
+                resizer.setAttribute('aria-valuenow', leftWidth);
+            };
+
+            const initialLeftWidth = parseFloat(getComputedStyle(builder).gridTemplateColumns);
+            if (Number.isFinite(initialLeftWidth)) setLeftPaneWidth(initialLeftWidth);
+
+            resizer.addEventListener('pointerdown', (event) => {
+                if (event.button !== 0) return;
+                isResizing = true;
+                previousCursor = document.body.style.cursor;
+                previousUserSelect = document.body.style.userSelect;
+                document.body.style.cursor = 'col-resize';
+                document.body.style.userSelect = 'none';
+                resizer.classList.add('resizing');
+                resizer.focus();
+                event.preventDefault();
+            });
+
+            document.addEventListener('pointermove', (event) => {
+                if (!isResizing) return;
+                const builderRect = builder.getBoundingClientRect();
+                const pointerOffset = event.clientX - builderRect.left - builder.clientLeft - gap - dividerWidth / 2;
+                setLeftPaneWidth(pointerOffset);
+            });
+
+            const stopResizing = () => {
+                if (!isResizing) return;
+                isResizing = false;
+                document.body.style.cursor = previousCursor;
+                document.body.style.userSelect = previousUserSelect;
+                resizer.classList.remove('resizing');
+            };
+
+            document.addEventListener('pointerup', stopResizing);
+            document.addEventListener('pointercancel', stopResizing);
+
+            resizer.addEventListener('keydown', (event) => {
+                if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+                event.preventDefault();
+                const currentWidth = parseFloat(getComputedStyle(builder).gridTemplateColumns);
+                if (!Number.isFinite(currentWidth)) return;
+                setLeftPaneWidth(currentWidth + (event.key === 'ArrowRight' ? 24 : -24));
+            });
+        }
+
         // --- SPLIT PANE RESIZER LOGIC ---
         function initResizer() {
             const resizer = document.getElementById('splitResizer');
@@ -12715,6 +13817,23 @@
                 workspace.classList.add('sidebar-open');
                 icon.className = 'fas fa-chevron-right';
             }
+        }
+
+        function toggleCreatorFontSizePanel() {
+            const panel = document.getElementById('creatorFontSizePanel');
+            const toggle = document.getElementById('creatorFontSizeToggle');
+            if (!panel || !toggle) return;
+
+            const isOpen = panel.style.display === 'block';
+            panel.style.display = isOpen ? 'none' : 'block';
+            toggle.setAttribute('aria-expanded', String(!isOpen));
+        }
+
+        function changeCreatorFontSize(value) {
+            const scale = Math.max(100, Math.min(200, Number(value) || 100));
+            const valueLabel = document.getElementById('creatorFontSizeValue');
+            if (valueLabel) valueLabel.textContent = scale + '%';
+            document.body.style.zoom = scale / 100;
         }
 
         // --- Teacher Wellness Popup Logic ---
@@ -15108,26 +16227,7 @@
                         </div>
                     `;
                 } else if (q.type === 'coding') {
-                    const allTCs = (q.testCases && Array.isArray(q.testCases) && q.testCases.length > 0) ? q.testCases : [];
-                    let testCasesHtml = '';
-                    if (allTCs.length > 0) {
-                        testCasesHtml = `
-                            <div style="margin-top: 16px;">
-                                <div style="display: flex; flex-direction: column; gap: 12px;">
-                                    ${allTCs.map((tc, tcIdx) => `
-                                        <div style="padding: 12px 16px; background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 0; font-family: Consolas, 'Courier New', monospace !important; font-size: 0.98rem; line-height: 1.6;">
-                                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-weight: 700; color: #1e293b; font-size: 0.92rem;">
-                                                <span style="color: ${tc.isSample ? '#DE6834' : '#475569'};">${tc.isSample ? 'Sample Test Case' : 'Hidden Test Case'} ${tcIdx + 1}</span>
-                                                ${tc.marks ? `<span style="font-size: 0.85rem; color: #64748b; font-weight: 600;">${tc.marks} Marks</span>` : ''}
-                                            </div>
-                                            <div style="margin-bottom: 4px;"><strong>Input:</strong> <span style="background: #f8fafc; padding: 2px 6px; border: 1px solid #e2e8f0;">${tc.input || '(empty)'}</span></div>
-                                            <div><strong>Output:</strong> <span style="background: #f8fafc; padding: 2px 6px; border: 1px solid #e2e8f0;">${tc.output || '(empty)'}</span></div>
-                                        </div>
-                                    `).join('')}
-                                </div>
-                            </div>
-                        `;
-                    }
+                    const testCasesHtml = '';
                     detailsHtml = `
                         <div style="margin-top: 14px;">
                             ${q.code ? `
@@ -19546,6 +20646,7 @@
         initPage();
         startSessionTimer();
         initResizer();
+        initStep4PaneResizer();
         initAIModalResizer();
         applyCreatorWatermark();
         selectQuestionType('mcq');

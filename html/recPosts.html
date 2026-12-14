@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CQ - Notifications</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800;900&family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="CODEQUEST BOX LOGO.svg">
+
+    <!-- ===== Timeline CSS — pure Roboto, no remote assets (fast render) ===== -->
+    <style>
+        /* ---------- CodeQuest header (kept) ---------- */
+        :root { --cp-blue:#2e5b87; --cp-blue-2:#3a6ea5; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #fff; font-family: 'Roboto', sans-serif; color: #404040; min-height: 100vh; }
+
+        /* ---------- Simple white CodeQuest header (Mulish) ---------- */
+        .site-header { height: 72px; background: #fff; border-bottom: 1px solid #eaecf0; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; position: sticky; top: 0; z-index: 1000; }
+        .header-left { display: flex; align-items: center; }
+        .logo-container { display: flex; align-items: center; gap: 14px; cursor: pointer; text-decoration: none; }
+        .logo-square { width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .logo-square img { width: 100%; height: 100%; object-fit: contain; }
+        .logo-text { font-family: 'Mulish', sans-serif; font-size: 1.35rem; font-weight: 800; color: #101828; letter-spacing: -0.5px; text-transform: uppercase; line-height: 1; }
+        .logo-text small { display: block; font-size: 0.7rem; font-weight: 700; color: #D92D20; letter-spacing: 0.8px; margin-top: 3px; }
+        .avatar { width: 40px; height: 40px; background: #D92D20; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* ---------- CodeQuest page shell (ChalkPad centered white card + right sidebar on grey) ---------- */
+        .wrap { max-width: 1220px; margin: 0 auto; padding: 22px 20px 80px; }
+        .cq-layout { display: flex; gap: 26px; align-items: flex-start; }
+        .cq-panel { flex: 1; min-width: 0; background: #fff; border: 1px solid #eaecf0; border-radius: 4px; box-shadow: 0 2px 12px rgba(0,0,0,0.05); padding: 22px 30px 30px; margin-top: 6px; }
+        .cq-card-head { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #e5e8ee; padding-bottom: 14px; margin-bottom: 6px; }
+        .cq-card-head .ch-ico { width: 34px; height: 34px; border-radius: 50%; background: #5D82C6; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+        .cq-card-head h1 { font-size: 1.25rem; font-weight: 400; color: #333; font-family: 'Roboto', sans-serif; }
+        .cq-card-head .ph-count { color: #526273; font-size: 0.95rem; }
+        .cq-feed { min-width: 0; padding-left: 40px; }
+        .cq-side { width: 270px; flex-shrink: 0; padding-top: 6px; }
+
+        /* sidebar boxes — sit on the grey page, outside the white card (Roboto) */
+        .sb-box { margin-bottom: 24px; }
+        .sb-h { display: flex; align-items: center; gap: 9px; font: 700 15px 'Roboto'; color: #24344d; border-bottom: 1px solid #d7dee8; padding-bottom: 8px; margin-bottom: 6px; }
+        .sb-h .sb-ico { width: 22px; height: 22px; border-radius: 50%; background: #5D82C6; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 0.7rem; }
+        .sb-item { display: block; border-left: 3px solid #cfd8e3; padding: 8px 0 8px 14px; margin: 2px 0; font: 400 14px 'Roboto'; color: #3a4a5f; cursor: pointer; text-decoration: none; }
+        .sb-item:hover { color: #2e5b87; border-left-color: #5D82C6; }
+        .sb-item.active { color: #2e5b87; font-weight: 700; border-left-color: #5D82C6; }
+        .sb-item .cnt { float: right; color: #427FED; font-weight: 700; }
+
+        /* ============ ChalkPad timeline — VERBATIM ============ */
+        .ui-timeline-container-parent { display: inline-table; margin: 20px 0 50px 0 !important; }
+        #ui-timeline-container { margin-top: 0; display: inline-block; vertical-align: top; }
+
+        .ui-timeline {
+            margin: 0 0 0 6.6em; width: auto; color: #fff;
+            padding: 0.2em 0 3em 3em; font-size: 1.2em; font-weight: 300;
+            line-height: 1.4; position: relative; border: solid #E7EAEF;
+            border-width: 0 0 0 5px;
+            -webkit-transition: all .3s ease-in-out; -moz-transition: all .3s ease-in-out;
+            -o-transition: all .3s ease-in-out; transition: all .3s ease-in-out;
+        }
+        .ui-timeline:hover { cursor: pointer; border-color: #5D82C6; }
+
+        .ui-feed:hover { cursor: pointer; }
+        .ui-feed-icon { display: inline-flex; align-items: center; justify-content: center; vertical-align: top; }
+        .ui-feed-icon i { color: #FFF; font-size: 15px; }
+
+        .ui-feed-icon-0 { position: absolute; top: -1px; left: -22px; background-color: #55A592; border-radius: 50%; width: 38px; height: 38px; z-index: 50; box-shadow: 0 2px 3px 0px #C7C7C7; }
+        .ui-feed-icon-1 { position: absolute; top: -1px; left: -22px; background-color: #8D7EC3; border-radius: 50%; width: 38px; height: 38px; z-index: 50; box-shadow: 0 2px 3px 0px #C7C7C7; }
+        .ui-feed-icon-2A { position: absolute; top: -1px; left: -22px; background-color: #DE8040; border-radius: 50%; width: 38px; height: 38px; z-index: 50; box-shadow: 0 2px 3px 0px #C7C7C7; }
+        .ui-feed-icon-2B { position: absolute; top: -1px; left: -22px; background-color: #4DA0E6; border-radius: 50%; width: 38px; height: 38px; z-index: 50; box-shadow: 0 2px 3px 0px #C7C7C7; }
+
+        /* Category label to the LEFT of the node, with a small pointer line */
+        .cq-cat { position: absolute; top: 10px; left: -135px; width: 120px; text-align: right; font: 600 12px 'Roboto'; word-wrap: break-word; }
+        .cq-cat::after { content: ''; display: inline-block; width: 16px; height: 2px; background: #9aa7b8; margin-left: 6px; vertical-align: middle; }
+
+        .ui-feed-content { display: inline-block; width: 100%; }
+        .ui-feed-info { font: 13px 'Roboto'; color: #404040; margin-top: 2px; padding-bottom: 15px; }
+
+        .ui-circular-title { display: inline-block; padding-bottom: 8px; font-family: 'Roboto', sans-serif; font-weight: 700; font-size: 15px; color: #16233b; }
+
+        .ui-unread-feed { display: inline-block; float: right; background-color: #C73B3C; color: #FFF; border-radius: 2px; font: 500 11px 'Roboto'; padding: 1px 8px 2px; margin-left: 10px; position: relative; top: 2px; }
+
+        /* Description: compact 3-line preview (scr2) that expands inline — no modal */
+        .ui-circular-description { position: relative; padding-right: 10px; max-height: 54px; overflow: hidden; }
+        .ui-circular-description:not(.expanded) { font-size: 13px; line-height: 18px; }
+        .ui-circular-description:not(.expanded) * { font-size: 13px !important; line-height: 18px !important; }
+        .ui-circular-description.expanded { max-height: none; overflow: visible; }
+        .ui-circular-description:not(.expanded)::after { content: ''; position: absolute; right: 0; bottom: 0; width: 65%; height: 18px; background: linear-gradient(to right, rgba(255,255,255,0), #fff); pointer-events: none; }
+        .ui-circular-description:not(.expanded) .ui-read-more { position: absolute; right: 0; bottom: 0; background: #fff; padding-left: 6px; z-index: 2; }
+        .ui-circular-description ul, .ui-circular-description ol { padding-left: 22px; margin: 6px 0; }
+        .ui-circular-description b, .ui-circular-description strong { font-family: 'Roboto', sans-serif; }
+
+        .ui-read-more { color: #427FED; cursor: pointer; }
+        .ui-read-more:hover { text-decoration: underline; }
+
+        .ui-feed-status { display: inline-block; float: right; background-color: #DD7171; padding: 0px 8px 1px 8px; border-radius: 2px; color: #FFF; font: 12px 'Roboto'; }
+
+        /* Attachments — styled to sit inside the ChalkPad info block */
+        .cq-att-wrap { padding-top: 8px; }
+        .cq-att-head { font: 600 12px 'Roboto'; color: #98a2b3; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 6px; }
+        .cq-att { display: inline-block; color: #427FED; font: 500 13px 'Roboto'; text-decoration: none; background: #f3f7fc; border: 1px solid #dbe6f2; border-radius: 4px; padding: 4px 12px; margin: 0 8px 8px 0; }
+        .cq-att:hover { background: #427FED; color: #fff; border-color: #427FED; }
+
+        .cq-date-sep { width: auto; position: relative; margin: 0 0 0 7.9em; border-left: 5px solid #E7EAEF; padding: 1em 0 1em 3.7em; text-align: center; }
+        .cq-date-sep > div { position: relative; }
+        .cq-date-sep hr { width: 100%; position: absolute; top: -7px; border: none; border-top: 1px solid #e5e5e5; }
+        .cq-date-sep span { position: relative; background-color: #FFF; padding: 0 20px; font: 500 18px Roboto; color: #3D3D3D; }
+
+        .tl-empty { text-align: center; padding: 60px 20px; color: #98a2b3; font: 400 16px 'Roboto'; margin-left: 40px; }
+        .tl-empty i { font-size: 2.4rem; color: #c3ccd6; display: block; margin-bottom: 14px; }
+
+        /* ===== Detail slide-in panel (ChalkPad "More" view) ===== */
+        .md-overlay { position: fixed; inset: 0; background: rgba(16,24,40,0.55); z-index: 5000; display: none; }
+        .md-overlay.open { display: block; }
+        .md-slide { position: absolute; top: 0; right: 0; bottom: 0; width: min(75%, 1280px); background: #fff; padding: 34px 52px 60px; overflow-y: auto; box-shadow: -12px 0 45px rgba(0,0,0,0.3); animation: mdSlide 0.28s ease; }
+        @keyframes mdSlide { from { transform: translateX(70px); opacity: 0; } to { transform: none; opacity: 1; } }
+        .md-tools { display: flex; gap: 14px; justify-content: flex-end; }
+        .md-tool { width: 46px; height: 46px; border-radius: 50%; border: 2px solid #427FED; background: #fff; color: #427FED; font-size: 1.15rem; cursor: pointer; transition: all 0.2s; }
+        .md-tool:hover { background: #427FED; color: #fff; }
+        .md-title { font: 700 2.35rem/1.3 'Roboto'; color: #1d2939; margin: 14px 0 34px; max-width: 92%; }
+        .md-body { font: 400 1.3rem/1.6 'Roboto'; color: #344054; }
+        .md-body ul, .md-body ol { padding-left: 28px; margin: 10px 0; }
+        .md-body p { margin: 0 0 12px; }
+        .md-att-head { font: 700 1.5rem 'Roboto'; color: #1d2939; margin: 44px 0 12px; }
+        .md-att { display: block; color: #2f6fdb; font: 400 1.25rem/1.5 'Roboto'; text-decoration: none; margin-bottom: 10px; word-break: break-all; }
+        .md-att:hover { text-decoration: underline; }
+        .md-divider { border: none; border-top: 1px solid #eaecf0; margin-top: 52px; }
+
+        @media (max-width: 900px) {
+            .cq-panel { padding: 18px 14px 20px; }
+            .cq-layout { flex-direction: column; }
+            .cq-side { width: 100%; padding-top: 0; }
+            .cq-feed { padding-left: 30px; }
+            .ui-timeline, .cq-date-sep { margin-left: 4.5em; width: auto; }
+            .cq-cat { display: none; }
+        }
+        @media (max-width: 720px) {
+            .who-meta { display: none; } .who-card { padding: 6px; }
+            .ui-timeline, .cq-date-sep { padding-left: 2em; }
+            .md-slide { width: 100%; padding: 24px 22px 46px; }
+            .md-title { font-size: 1.6rem; }
+        }
+
+        @media print {
+            .site-header, .cq-side, .md-tools, .md-overlay::before { display: none !important; }
+            .wrap { display: none !important; }
+            .md-overlay { position: static; background: #fff; display: block !important; }
+            .md-slide { position: static; width: 100%; box-shadow: none; padding: 0; animation: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-left">
+        <a href="#" class="logo-container" onclick="goHome(event)">
+            <div class="logo-square"><img src="CODEQUEST BOX LOGO.svg" alt="CodeQuest"></div>
+        </a>
+    </div>
+    <div class="header-right">
+        <div class="avatar"><img src="EXAMPAD/LINUX_TEST_CHITKARA_files/user-icon.3d6e2547.svg" alt="Profile"></div>
+    </div>
+</header>
+
+<div class="wrap">
+    <div class="cq-layout">
+        <div class="cq-panel">
+            <div class="cq-card-head">
+                <span class="ch-ico"><i class="fas fa-list-ul"></i></span>
+                <h1>My Timeline</h1>
+                <span class="ph-count" id="feedCount"></span>
+            </div>
+            <div class="cq-feed">
+                <div class="ui-timeline-container-parent">
+                    <div id="ui-timeline-container">
+                        <div id="feed"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <aside class="cq-side">
+            <div class="sb-box">
+                <div class="sb-h"><span class="sb-ico"><i class="fas fa-filter"></i></span> Filters</div>
+                <div id="filterList"></div>
+            </div>
+            <div class="sb-box">
+                <div class="sb-h"><span class="sb-ico"><i class="fas fa-link"></i></span> Quick Links</div>
+                <div id="quickLinks"></div>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<!-- DETAIL SLIDE-IN PANEL (opens on More) -->
+<div class="md-overlay" id="mdOverlay" onclick="if(event.target===this)closeDetail()">
+    <div class="md-slide">
+        <div class="md-tools">
+            <button class="md-tool" title="Print" onclick="window.print()"><i class="fas fa-print"></i></button>
+            <button class="md-tool" title="Close" onclick="closeDetail()"><i class="fas fa-xmark"></i></button>
+        </div>
+        <h2 class="md-title" id="mdTitle"></h2>
+        <div class="md-body" id="mdBody"></div>
+        <div id="mdAttWrap">
+            <div class="md-att-head">Attachment(s)</div>
+            <div id="mdAtt"></div>
+        </div>
+        <hr class="md-divider">
+    </div>
+</div>
+
+<script>
+    const POSTS_KEY = 'CodeQuest_recruiter_posts';
+    const READ_KEY = 'CodeQuest_read_posts';
+    // category -> node class + label colour + local Font Awesome glyph (no remote assets)
+    const CAT_STYLE = {
+        'circular': { node: 'ui-feed-icon-0', color: '#3f8f7a', glyph: 'fa-file-lines' },
+        'job':      { node: 'ui-feed-icon-1', color: '#8D7EC3',  glyph: 'fa-briefcase' },
+        'notice':   { node: 'ui-feed-icon-2A', color: '#DE8040', glyph: 'fa-bullhorn' },
+        'result':   { node: 'ui-feed-icon-2B', color: '#4DA0E6',  glyph: 'fa-chart-column' }
+    };
+    let currentFilter = 'all';
+
+    function readJSON(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+    function getPosts() { return readJSON(POSTS_KEY, []); }
+    function esc(s) { return (s == null ? '' : String(s)).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function session() { return readJSON('CodeQuest_active_session', null) || readJSON('TESTPAD_current_user', {}); }
+
+    function myRole() {
+        const s = session();
+        const r = (s.role || '').toLowerCase();
+        if (r === 'recruiter' || r === 'admin' || r === 'employer' || r === 'hr' || r === 'company_recruiter') return 'recruiter';
+        if (r === 'teacher' || r === 'faculty' || r === 'official' || r === 'university_head') return 'teacher';
+        return 'student';
+    }
+    function visibleToMe(p) {
+        const role = myRole();
+        const aud = p.audience || 'all';
+        if (role === 'recruiter') return true;
+        if (aud === 'all') return true;
+        if (aud === 'students' && role === 'student') return true;
+        if (aud === 'teachers' && role === 'teacher') return true;
+        return false;
+    }
+    function goHome(e) {
+        e.preventDefault();
+        const role = myRole();
+        location.href = role === 'recruiter' ? 'recruiterindex.html' : (role === 'teacher' ? 'teacherindex.html' : 'studentindex.html');
+    }
+    function fmtDate(iso) { const d = new Date(iso); return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ', ' + d.toLocaleDateString(undefined, { weekday: 'long' }); }
+
+    function fillIdentity() {
+        const nameEl = document.getElementById('whoName');
+        if (!nameEl) return; // simple white header has no identity block
+        const s = session();
+        nameEl.textContent = s.name || s.email || 'Recruiter';
+        document.getElementById('whoRole').textContent = s.roleDisplay || (myRole() === 'recruiter' ? 'Hiring Partner' : myRole() === 'teacher' ? 'Faculty' : 'Student');
+        const bits = [];
+        if (s.userId) bits.push('ID: <b>' + esc(s.userId) + '</b>');
+        if (s.email) bits.push(esc(s.email));
+        document.getElementById('whoId').innerHTML = bits.join(' &nbsp;·&nbsp; ');
+    }
+
+    function readSet() { return readJSON(READ_KEY, []); }
+    function markRead(id) { const s = readSet(); if (!s.includes(id)) { s.push(id); try { localStorage.setItem(READ_KEY, JSON.stringify(s)); } catch (e) {} } }
+
+    function setFilter(cat) {
+        currentFilter = cat;
+        document.querySelectorAll('#filterList .sb-item').forEach(c => c.classList.toggle('active', c.dataset.cat === cat));
+        renderFeed();
+    }
+
+    function styleFor(cat) { return CAT_STYLE[(cat || 'circular').toLowerCase()] || CAT_STYLE.circular; }
+
+    function renderFeed() {
+        const posts = getPosts().filter(visibleToMe)
+            .filter(p => currentFilter === 'all' || (p.category || 'Circular') === currentFilter)
+            .sort((a, b) => b.createdAt - a.createdAt);
+        const el = document.getElementById('feed');
+        document.getElementById('feedCount').textContent = '(' + posts.length + ')';
+        if (!posts.length) {
+            el.innerHTML = `<div class="tl-empty"><i class="far fa-bell-slash"></i>No notifications to show right now.</div>`;
+            return;
+        }
+        const read = readSet();
+        let lastDay = '';
+        el.innerHTML = posts.map(p => {
+            const day = fmtDate(p.createdAt);
+            const sep = day !== lastDay
+                ? `<div class="ui-date-day-div"><div class="cq-date-sep"><div><hr><span>${day}</span></div></div></div>`
+                : '';
+            lastDay = day;
+            const st = styleFor(p.category);
+
+            const titleText = (p.company ? p.company + ' — ' : '') + p.title;
+            const desc = (p.description || '').trim();
+            const hasMore = desc.replace(/<[^>]*>/g, '').trim().length > 150;
+            const moreSpan = hasMore ? ` <span class="ui-read-more trigger" title="Read More" onclick="openDetail(event, '${esc(p.id)}')">More</span>` : '';
+            const unread = read.includes(p.id) ? '' : `<div class="ui-unread-feed">Unread</div>`;
+
+            const atts = (p.attachments || []);
+            const attBlock = atts.length
+                ? `<div class="cq-att-wrap"><div class="cq-att-head"><i class="fas fa-paperclip"></i> Attachment(s)</div>` +
+                  atts.map(a => `<a class="cq-att" href="${a.url}" download="${esc(a.name)}" onclick="event.stopPropagation()"><i class="fas fa-file-arrow-down"></i> ${esc(a.name)}</a>`).join('') + `</div>`
+                : '';
+
+            return `${sep}
+            <div class="ui-timeline" data-post="${esc(p.id)}">
+                <div class="ui-feed" onclick="openDetail(event, '${esc(p.id)}')">
+                    <div class="${st.node} ui-feed-icon"><i class="fas ${st.glyph}"></i><span class="cq-cat" style="color:${st.color};">${esc(p.category || 'Circular')}</span></div>
+                    <div class="ui-feed-content">
+                        <div class="ui-feed-info">
+                            ${unread}
+                            <div class="ui-circular-title">${esc(titleText)}</div>
+                            <div class="ui-circular-description" id="desc-${esc(p.id)}">${desc}${moreSpan}</div>
+                            ${attBlock}
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        }).join('');
+
+        // If deep linked, scroll + highlight (stays clamped to 3 lines — no auto-expand, no modal)
+        const pid = new URLSearchParams(location.search).get('post');
+        if (pid) {
+            const card = el.querySelector(`.ui-timeline[data-post="${pid}"]`);
+            if (card) {
+                markRead(pid);
+                const b = card.querySelector('.ui-unread-feed'); if (b) b.remove();
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                card.style.borderColor = '#5D82C6';
+            }
+        }
+    }
+
+    // ===== Detail slide-in panel (like ChalkPad "More") =====
+    function openDetail(e, id) {
+        if (e) e.stopPropagation();
+        const p = getPosts().find(x => x.id === id); if (!p) return;
+        document.getElementById('mdTitle').textContent = (p.company ? p.company + ' \u2014 ' : '') + p.title;
+        document.getElementById('mdBody').innerHTML = (p.description || '').trim() || '<em>No description.</em>';
+        const atts = p.attachments || [];
+        document.getElementById('mdAttWrap').style.display = atts.length ? 'block' : 'none';
+        document.getElementById('mdAtt').innerHTML = atts.map(a =>
+            `<a class="md-att" href="${a.url}" download="${esc(a.name)}">${esc(a.name)}</a>`
+        ).join('');
+        document.getElementById('mdOverlay').classList.add('open');
+        document.body.style.overflow = 'hidden';
+        // Viewing it counts as read — drop the Unread badge
+        markRead(id);
+        const card = document.querySelector(`.ui-timeline[data-post="${id}"]`);
+        if (card) { const b = card.querySelector('.ui-unread-feed'); if (b) b.remove(); }
+    }
+    function closeDetail() {
+        document.getElementById('mdOverlay').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
+
+    function buildSidebar() {
+        const all = getPosts().filter(visibleToMe);
+        const counts = { all: all.length };
+        ['Circular', 'Job', 'Notice', 'Result'].forEach(c => counts[c] = all.filter(p => (p.category || 'Circular') === c).length);
+        const labels = { all: 'All', Circular: 'Circulars', Job: 'Jobs', Notice: 'Notices', Result: 'Results' };
+        document.getElementById('filterList').innerHTML = Object.keys(labels).map(k =>
+            `<div class="sb-item${currentFilter === k ? ' active' : ''}" data-cat="${k}" onclick="setFilter('${k}')">${labels[k]}<span class="cnt">${counts[k]}</span></div>`
+        ).join('');
+
+        const role = myRole();
+        const links = role === 'recruiter'
+            ? [['createpost.html', 'fa-plus', '#427FED', 'Post Notification'], ['openjobposting.html', 'fa-briefcase', '#DE8040', 'Job Postings'], ['universityview.html', 'fa-user-graduate', '#8D7EC3', 'University Talent'], ['interview-makerforrecruiter.html', 'fa-file-circle-check', '#55A592', 'Selection Tests']]
+            : role === 'teacher'
+                ? [['teacherindex.html', 'fa-house', '#427FED', 'Dashboard'], ['studentindex.html', 'fa-users', '#8D7EC3', 'Students'], ['recPosts.html', 'fa-bell', '#DE8040', 'Notifications']]
+                : [['studentindex.html', 'fa-house', '#427FED', 'Dashboard'], ['university-hub.html', 'fa-building-columns', '#8D7EC3', 'University Hub'], ['recPosts.html', 'fa-bell', '#DE8040', 'Notifications']];
+        document.getElementById('quickLinks').innerHTML = links.map(l =>
+            `<a class="sb-item" href="${l[0]}"><i class="fas ${l[1]}" style="color:${l[2]}"></i> ${l[3]}</a>`
+        ).join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => { fillIdentity(); buildSidebar(); renderFeed(); });
+</script>
+    <script src="client/cloud-session.js"></script>
+    <script src="client/cloud-records.js"></script>
+</body>
+
+</html>

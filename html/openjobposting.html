@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CQ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400;500;600;700;800&family=Hind:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/svg+xml" href="CODEQUEST BOX LOGO.svg">
+    <style>
+        :root {
+            --primary: #D92D20;
+            --primary-hover: #B42318;
+            --primary-soft: #FEF3F2;
+            --secondary: #667085;
+            --text-main: #000000;
+            --text-secondary: #000000;
+            --text-tertiary: #000000;
+            --bg-body: #FFFFFF;
+            --border: #EAECF0;
+            --green: #027A48;
+            --amber: #B45309;
+            --red: #B42318;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Hind', sans-serif; }
+        body { background: var(--bg-body); color: var(--text-main); min-height: 100vh; }
+        h1, h2, h3 { font-family: 'Mulish', sans-serif; }
+
+        .site-header { height: 72px; background: #fff; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 32px; position: sticky; top: 0; z-index: 1000; }
+        .header-left { display: flex; align-items: center; gap: 24px; }
+        .header-right { display: flex; align-items: center; gap: 14px; }
+        .logo-container { display: flex; align-items: center; gap: 14px; cursor: pointer; text-decoration: none; }
+        .logo-square { width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .logo-square img { width: 100%; height: 100%; object-fit: contain; }
+        .avatar { width: 40px; height: 40px; background: var(--primary); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+        .wrap { max-width: 1280px; margin: 0 auto; padding: 36px 32px 90px; }
+        .toolbar { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+        .toolbar h1 { font-size: 2rem; font-weight: 700; }
+        .toolbar .sub { color: #000; font-size: 1.05rem; margin-top: 4px; max-width: 760px; }
+        .btn { border: none; border-radius: 10px; padding: 13px 24px; font-family: 'Mulish', sans-serif; font-weight: 800; font-size: 1rem; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; transition: all 0.2s; }
+        .btn.primary { background: var(--primary); color: #fff; }
+        .btn.primary:hover { background: var(--primary-hover); }
+        .btn.ghost { background: #fff; color: #000; border: 1.5px solid #d0d5dd; }
+        .btn.ghost:hover { border-color: var(--primary); color: var(--primary); }
+        .btn.sm { padding: 8px 14px; font-size: 0.88rem; border-radius: 8px; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* ===== POSTINGS TABLE ===== */
+        .pool-card { background: #fff; border: 1px solid #eaecf0; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); overflow: hidden; }
+        .scroll-x { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        .pool-card table { min-width: 980px; }
+        th { background: #fff; padding: 16px 24px; text-align: left; font-size: 1.05rem; text-transform: uppercase; font-family: 'Mulish', sans-serif; font-weight: 500; color: #000; border-bottom: 1px solid var(--border); }
+        td { padding: 20px 24px; border-bottom: 1px solid var(--border); vertical-align: middle; font-size: 1.25rem; font-family: 'Mulish', sans-serif; font-weight: 400; color: #000; }
+        tr:last-child td { border-bottom: none; }
+        tbody tr:hover td { background: #fcfcfd; }
+        .c-name { font-family: 'Mulish', sans-serif; font-weight: 700; color: #000; font-size: 1.25rem; line-height: 1.3; }
+        .c-sub { color: #000; font-size: 0.95rem; margin-top: 3px; font-family: 'Hind', sans-serif; line-height: 1.45; }
+        .cell-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+        .link-plain { background: none; border: none; padding: 0; cursor: pointer; font-family: 'Mulish', sans-serif; font-weight: 500; font-size: 1.25rem; color: inherit; text-decoration: none; white-space: nowrap; }
+        .link-plain:hover { text-decoration: underline; }
+        .row-action { background: none; border: none; color: var(--secondary); cursor: pointer; padding: 8px; border-radius: 6px; font-size: 1rem; transition: all 0.2s; }
+        .row-action:hover { background: var(--primary-soft); color: var(--primary); }
+
+        .chip { display: inline-flex; align-items: center; gap: 6px; font-family: 'Mulish', sans-serif; font-weight: 700; font-size: 0.78rem; padding: 5px 12px; border-radius: 20px; text-transform: uppercase; white-space: nowrap; }
+        .chip.green { background: #ecfdf3; color: #067647; border: 1px solid #abefc6; }
+        .chip.amber { background: #fffaeb; color: #b45309; border: 1px solid #fedf89; }
+        .chip.grey { background: #f2f4f7; color: #000; border: 1px solid #eaecf0; }
+        .chip.red { background: #fef3f2; color: #b42318; border: 1px solid #fecdca; }
+        .empty-state { padding: 26px; color: #000; font-family: 'Hind', sans-serif; font-size: 1.05rem; }
+        .apps-wrap { border: 1px solid #eaecf0; border-radius: 8px; overflow: hidden; }
+        .apps-wrap table { min-width: 640px; }
+
+        /* ===== MODALS ===== */
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(16,24,40,0.55); z-index: 5000; align-items: flex-start; justify-content: center; padding: 36px 18px; overflow-y: auto; }
+        .modal-card { background: #fff; border: 1px solid #eaecf0; border-radius: 8px; width: 100%; max-width: 720px; padding: 28px 30px; box-shadow: 0 20px 50px rgba(16,24,40,0.18); }
+        .modal-card.wide { max-width: 980px; }
+        .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .modal-head h3 { font-size: 1.4rem; font-weight: 700; }
+        .modal-close { background: #f2f4f7; border: none; width: 34px; height: 34px; border-radius: 8px; font-size: 1rem; cursor: pointer; color: #000; }
+        .modal-foot { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+        .fg { margin-bottom: 16px; }
+        .fr { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .fl { display: block; font-family: 'Mulish', sans-serif; font-size: 0.85rem; font-weight: 700; color: #000; margin-bottom: 7px; }
+        .fi, .fsel, .fta { width: 100%; padding: 11px 13px; border: 1.5px solid #d0d5dd; border-radius: 8px; font-size: 0.98rem; font-family: 'Hind', sans-serif; color: #000; outline: none; background: #fff; }
+        .fi:focus, .fsel:focus, .fta:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+        .fta { min-height: 84px; resize: vertical; line-height: 1.5; }
+
+        /* apply / fee */
+        .fee-box { background: #fffaeb; border: 1px solid #fedf89; border-radius: 8px; padding: 16px 18px; margin-bottom: 18px; }
+        .fee-amt { font-family: 'Mulish', sans-serif; font-weight: 800; font-size: 1.3rem; color: #000; }
+        .qr-img { max-width: 190px; border: 1px solid #eaecf0; border-radius: 8px; margin-top: 10px; display: block; }
+        .paid-flag { color: #067647; font-weight: 700; font-family: 'Mulish', sans-serif; font-size: 0.95rem; }
+
+        /* applicant status badges */
+        .sel-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-family: 'Mulish', sans-serif; font-weight: 700; font-size: 0.78rem; cursor: pointer; border: 1px solid transparent; text-transform: uppercase; }
+        .sel-pending { background: #f2f4f7; color: #000; }
+        .sel-shortlisted { background: #fffaeb; color: #b45309; }
+        .sel-selected { background: #ecfdf3; color: #067647; }
+        .sel-rejected { background: #fef3f2; color: #b42318; }
+        .toast-box { position: fixed; bottom: 24px; right: 24px; background: #101828; color: #fff; padding: 14px 24px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); display: none; z-index: 100000; font-weight: 600; font-family: 'Mulish', sans-serif; }
+        input[type=file] { display: none; }
+        @media (max-width: 720px) { .wrap { padding: 24px 16px 70px; } .fr { grid-template-columns: 1fr; } }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-left">
+        <a href="#" class="logo-container" onclick="goHome(event)">
+            <div class="logo-square"><img src="CODEQUEST BOX LOGO.svg" alt="CodeQuest"></div>
+        </a>
+    </div>
+    <div class="header-right"><div class="avatar"><img src="EXAMPAD/LINUX_TEST_CHITKARA_files/user-icon.3d6e2547.svg" alt="Profile"></div></div>
+</header>
+
+<div class="wrap">
+    <div class="toolbar">
+        <div>
+            <h1 id="pageTitle">Open Positions</h1>
+            <div class="sub" id="pageSub">Browse companies and apply in a few clicks.</div>
+        </div>
+        <div id="recruiterActions" style="display:none; gap:12px;">
+            <button class="btn ghost" onclick="openApplications('')"><i class="fas fa-users"></i> All Applications</button>
+            <button class="btn primary" onclick="location.href='createjob.html'"><i class="fas fa-plus"></i> Create Job Posting</button>
+        </div>
+    </div>
+    <div class="pool-card scroll-x">
+        <table>
+            <thead id="jobHead"></thead>
+            <tbody id="jobRows"></tbody>
+        </table>
+        <div class="empty-state" id="jobEmpty" style="display:none;"></div>
+    </div>
+</div>
+
+<!-- ===== APPLY MODAL (student) ===== -->
+<div class="modal-overlay" id="applyModal">
+    <div class="modal-card">
+        <div class="modal-head"><h3 id="applyTitle">Apply</h3><button class="modal-close" onclick="closeApply()">&#10005;</button></div>
+        <div id="applyQual" class="c-sub" style="margin-bottom:16px;"></div>
+        <div id="applyFee"></div>
+        <form onsubmit="handleSubmitApplication(event)">
+            <input type="hidden" id="aJobId">
+            <div id="applyFields"></div>
+            <div class="modal-foot"><button type="button" class="btn ghost" onclick="closeApply()">Cancel</button><button type="submit" class="btn primary"><i class="fas fa-paper-plane"></i> Submit Application</button></div>
+        </form>
+    </div>
+</div>
+
+<!-- ===== APPLICATIONS MODAL (recruiter) ===== -->
+<div class="modal-overlay" id="appsModal">
+    <div class="modal-card wide">
+        <div class="modal-head"><h3 id="appsTitle">Applications</h3><button class="modal-close" onclick="closeApps()">&#10005;</button></div>
+        <div id="appsBody" style="max-height:66vh; overflow:auto;"></div>
+    </div>
+</div>
+
+<div class="toast-box" id="toast">Done</div>
+
+<script src="cq-shared.js"></script>
+<script>
+    const JOBS_KEY = 'CodeQuest_job_postings';
+    const APPS_KEY = 'CodeQuest_job_applications';
+    const MAX_FILE = 4 * 1024 * 1024;
+    let qrData = '';
+
+    function readJSON(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+    function getJobs() { return readJSON(JOBS_KEY, []); }
+    function saveJobs(v) { try { localStorage.setItem(JOBS_KEY, JSON.stringify(v)); return true; } catch (e) { toast('Storage full — QR/attachment too large.'); return false; } }
+    function getApps() { return readJSON(APPS_KEY, {}); }
+    function saveApps(v) { try { localStorage.setItem(APPS_KEY, JSON.stringify(v)); return true; } catch (e) { toast('Storage full.'); return false; } }
+    function appsFor(jobId) { return getApps()[jobId] || []; }
+    function esc(s) { return (s == null ? '' : String(s)).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function session() { return readJSON('CodeQuest_active_session', null) || readJSON('TESTPAD_current_user', {}); }
+    function myRole() { const r = (session().role || '').toLowerCase(); if (r === 'recruiter' || r === 'admin') return 'recruiter'; if (r === 'teacher' || r === 'faculty' || r === 'official') return 'teacher'; return 'student'; }
+    function goHome(e) { e.preventDefault(); const r = myRole(); location.href = r === 'recruiter' ? 'recruiterindex.html' : (r === 'teacher' ? 'teacherindex.html' : 'studentindex.html'); }
+    function isClosed(job) { return job.deadline && (new Date(job.deadline + 'T23:59:59').getTime() < Date.now()); }
+    function fmtDeadline(d) { if (!d) return ''; return new Date(d).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }); }
+
+    /* ============ RENDER LIST ============ */
+    function renderJobs() {
+        const role = myRole();
+        document.getElementById('recruiterActions').style.display = role === 'recruiter' ? 'flex' : 'none';
+        document.getElementById('pageTitle').textContent = role === 'recruiter' ? 'My Job Postings' : 'Open Positions';
+        document.getElementById('pageSub').textContent = role === 'recruiter'
+            ? ''
+            : 'Browse companies and apply in a few clicks.';
+
+        let jobs = getJobs().sort((a, b) => b.createdAt - a.createdAt);
+        // Auto-assign missing form numbers to every posting (role-based, idempotent)
+        try { if (window.CQ) { CQ.ensureFormNumbers(); jobs = getJobs().sort((a, b) => b.createdAt - a.createdAt); } } catch (e) {}
+        if (role === 'recruiter') {
+            const s = session();
+            jobs = jobs.filter(j => !s.email || j.createdBy === s.email || !j.createdBy);
+        }
+
+        const head = document.getElementById('jobHead');
+        const body = document.getElementById('jobRows');
+        const empty = document.getElementById('jobEmpty');
+        head.innerHTML = role === 'recruiter'
+            ? '<tr><th>Role</th><th>Form</th><th>Deadline</th><th>Fee</th><th>Applicants</th><th>Status</th><th>Actions</th></tr>'
+            : '<tr><th>Role</th><th>Company</th><th>Form</th><th>Deadline</th><th>Fee</th><th>Status</th></tr>';
+        if (!jobs.length) {
+            body.innerHTML = '';
+            empty.textContent = role === 'recruiter' ? 'No postings yet.' : 'No open positions right now.';
+            empty.style.display = 'block';
+            return;
+        }
+        empty.style.display = 'none';
+        const me = session().email || session().name || '';
+        const feeCell = j => j.feeApplicable ? `<span class="chip amber">₹${esc(j.feeAmount || 0)}</span>` : '<span class="c-sub">Free</span>';
+
+        body.innerHTML = jobs.map(j => {
+            const closed = isClosed(j);
+            const count = appsFor(j.id).length;
+            if (role === 'recruiter') {
+                return `<tr>
+                    <td><div class="c-name">${esc(j.title)}</div><div class="c-sub">${esc(j.company)}</div></td>
+                    <td>${j.formNumber ? esc(j.formNumber) : '—'}</td>
+                    <td>${fmtDeadline(j.deadline) || '—'}</td>
+                    <td>${feeCell(j)}</td>
+                    <td>${count}</td>
+                    <td>${closed ? '<span class="chip grey">Closed</span>' : '<span class="chip green">Open</span>'}</td>
+                    <td><div class="cell-actions">
+                        <button class="link-plain" onclick="openApplications('${j.id}')">Applications</button>
+                        <button class="link-plain" onclick="makeTest('${j.id}')">Selection Test</button>
+                        <button class="link-plain" onclick="makeOnlineInterview('${j.id}')">Conduct Online Interview</button>
+                        <button class="row-action" title="Edit posting" onclick="editJob('${j.id}')"><i class="fas fa-pen"></i></button>
+                        <button class="row-action" title="Delete posting" onclick="deleteJob('${j.id}')"><i class="fas fa-trash"></i></button>
+                    </div></td>
+                </tr>`;
+            }
+            const applied = appsFor(j.id).some(a => a.applicantEmail === me || a.applicantName === me);
+            const meta = [j.location, j.type, j.salary].filter(Boolean).map(esc).join(' · ');
+            const desc = (j.description || '').slice(0, 110);
+            const status = closed
+                ? '<span class="chip grey">Closed</span>'
+                : (applied
+                    ? '<span class="chip green">Applied</span>'
+                    : `<button class="btn primary sm" onclick="openApply('${j.id}')">Apply Now</button>`);
+            return `<tr>
+                <td><div class="c-name"${desc ? ` title="${esc(j.description)}"` : ''}>${esc(j.title)}</div>${meta ? `<div class="c-sub">${meta}</div>` : ''}${desc ? `<div class="c-sub">${esc(desc)}${(j.description || '').length > 110 ? '…' : ''}</div>` : ''}</td>
+                <td>${esc(j.company)}</td>
+                <td>${j.formNumber ? esc(j.formNumber) : '—'}</td>
+                <td>${fmtDeadline(j.deadline) || '—'}</td>
+                <td>${feeCell(j)}</td>
+                <td>${status}</td>
+            </tr>`;
+        }).join('');
+    }
+
+    /* ============ JOB CREATE / EDIT (now a dedicated page: createjob.html) ============ */
+    function editJob(id) { location.href = 'createjob.html?id=' + encodeURIComponent(id); }
+    function deleteJob(id) {
+        if (!confirm('Delete this posting and all its applications?')) return;
+        saveJobs(getJobs().filter(j => j.id !== id));
+        const apps = getApps(); delete apps[id]; saveApps(apps);
+        renderJobs(); toast('Posting deleted.');
+    }
+    function makeTest(id) { location.href = 'interview-makerforrecruiter.html?job=' + encodeURIComponent(id); }
+    function makeOnlineInterview(id) { location.href = 'conduct-online.html?job=' + encodeURIComponent(id); }
+
+    /* ============ APPLY (student) ============ */
+    function openApply(id) {
+        const j = getJobs().find(x => x.id === id); if (!j) return;
+        const s = session();
+        document.getElementById('applyTitle').textContent = 'Apply — ' + j.title + ' @ ' + j.company;
+        document.getElementById('applyQual').innerHTML = j.qualification ? `<i class="fas fa-graduation-cap" style="color:var(--primary);"></i> <strong>Eligibility:</strong> ${esc(j.qualification)}` : '';
+        document.getElementById('aJobId').value = j.id;
+        // fee block
+        if (j.feeApplicable) {
+            document.getElementById('applyFee').innerHTML = `<div class="fee-box">
+                <div>Application fee</div><div class="fee-amt">₹${esc(j.feeAmount || 0)}</div>
+                ${j.qr ? `<img class="qr-img" src="${j.qr}" alt="Payment QR"><div class="c-sub" style="margin-top:8px;">Scan &amp; pay, then enter your transaction reference below.</div>` : '<div class="c-sub">Pay the fee, then enter your transaction reference below.</div>'}
+            </div>`;
+        } else {
+            document.getElementById('applyFee').innerHTML = `<div class="fee-box" style="background:#ecfdf3;border-color:#abefc6;"><div class="paid-flag"><i class="fas fa-circle-check"></i> No application fee — free to apply.</div></div>`;
+        }
+        // dynamic fields
+        const fields = (j.fields || []).slice();
+        if (j.feeApplicable) fields.push({ label: 'Payment Transaction Reference', type: 'text', required: true, options: '' });
+        document.getElementById('applyFields').innerHTML = fields.map((f, i) => renderApplyField(f, i, s)).join('');
+        document.getElementById('applyModal').dataset.fields = JSON.stringify(fields.map(f => f.label));
+        document.getElementById('applyModal').style.display = 'flex';
+    }
+    function renderApplyField(f, i, s) {
+        const req = f.required ? 'required' : '';
+        const id = 'af_' + i;
+        let val = '';
+        if (/name/i.test(f.label)) val = s.name || '';
+        if (/email/i.test(f.type) || /email/i.test(f.label)) val = s.email || '';
+        if (/roll|registration/i.test(f.label)) val = s.roll || s.regNo || '';
+        let inner;
+        if (f.type === 'select') {
+            const opts = (f.options || '').split(',').map(o => o.trim()).filter(Boolean).map(o => `<option>${esc(o)}</option>`).join('');
+            inner = `<select class="fsel" id="${id}" ${req}><option value="">Select...</option>${opts}</select>`;
+        } else if (f.type === 'textarea') {
+            inner = `<textarea class="fta" id="${id}" ${req}></textarea>`;
+        } else if (f.type === 'file') {
+            inner = `<input type="file" id="${id}" ${req} onchange="fileChosen(this)"><button type="button" class="btn ghost sm" onclick="document.getElementById('${id}').click()"><i class="fas fa-upload"></i> Choose file</button> <span class="c-sub" id="${id}_fn"></span>`;
+        } else {
+            inner = `<input type="${f.type}" class="fi" id="${id}" value="${esc(val)}" ${req}>`;
+        }
+        return `<div class="fg"><label class="fl">${esc(f.label)}${f.required ? ' *' : ''}</label>${inner}</div>`;
+    }
+    function fileChosen(inp) { const fn = document.getElementById(inp.id + '_fn'); if (fn) fn.textContent = inp.files[0] ? inp.files[0].name : ''; }
+    function handleSubmitApplication(e) {
+        e.preventDefault();
+        const jobId = document.getElementById('aJobId').value;
+        const j = getJobs().find(x => x.id === jobId); if (!j) return;
+        const labels = JSON.parse(document.getElementById('applyModal').dataset.fields || '[]');
+        const s = session();
+        const values = {};
+        let resume = null;
+        const allFields = (j.fields || []).slice();
+        if (j.feeApplicable) allFields.push({ label: 'Payment Transaction Reference', type: 'text' });
+        for (let i = 0; i < allFields.length; i++) {
+            const f = allFields[i];
+            const el = document.getElementById('af_' + i);
+            if (!el) continue;
+            if (f.type === 'file') {
+                if (el.files[0]) {
+                    if (el.files[0].size > MAX_FILE) { toast(`"${el.files[0].name}" too large (max 4 MB).`); return; }
+                    const r = new FileReader();
+                    r.onload = () => { values[f.label] = { file: el.files[0].name, dataURL: r.result }; finishSubmit(jobId, values); };
+                    r.readAsDataURL(el.files[0]);
+                    return; // async; continue in onload
+                } else { values[f.label] = ''; }
+            } else {
+                values[f.label] = el.value;
+            }
+        }
+        finishSubmit(jobId, values);
+    }
+    function finishSubmit(jobId, values) {
+        const s = session();
+        const apps = getApps();
+        const list = apps[jobId] || [];
+        const email = s.email || s.name || 'student';
+        if (list.some(a => a.applicantEmail === email)) { toast('You already applied to this posting.'); return; }
+        list.push({
+            id: 'APP' + Date.now(),
+            jobId, applicantName: s.name || 'Student', applicantEmail: email, applicantRoll: s.roll || s.regNo || '',
+            values, status: 'pending', submittedAt: Date.now()
+        });
+        apps[jobId] = list;
+        if (!saveApps(apps)) return;
+        closeApply(); renderJobs(); toast('Application submitted!');
+    }
+    function closeApply() { document.getElementById('applyModal').style.display = 'none'; }
+
+    /* ============ APPLICATIONS (recruiter) ============ */
+    function openApplications(jobId) {
+        const jobs = getJobs();
+        let target = jobId;
+        if (!target) {
+            // "All Applications" — show first job with apps, or picker
+            if (!jobs.length) { toast('No postings yet.'); return; }
+            target = jobs[0].id;
+        }
+        renderApps(target);
+        document.getElementById('appsModal').style.display = 'flex';
+    }
+    function renderApps(jobId) {
+        const j = getJobs().find(x => x.id === jobId); if (!j) return;
+        const labels = (j.fields || []).map(f => f.label);
+        if (j.feeApplicable) labels.push('Payment Transaction Reference');
+        const list = appsFor(jobId);
+        document.getElementById('appsTitle').textContent = `Applications — ${j.title} (${list.length})`;
+        if (!list.length) { document.getElementById('appsBody').innerHTML = `<div class="empty-state">No applications yet for this posting.</div>`; return; }
+        let head = `<tr><th>#</th><th>Applicant</th>` + labels.map(l => `<th>${esc(l)}</th>`).join('') + `<th>Status</th><th></th></tr>`;
+        let rows = list.map((a, i) => {
+            const cells = labels.map(l => {
+                const v = a.values ? a.values[l] : '';
+                if (v && typeof v === 'object' && v.file) return `<td><a class="link-plain" href="${v.dataURL || '#'}" download="${esc(v.file)}" style="color:var(--primary);"><i class="fas fa-file-arrow-down"></i> ${esc(v.file)}</a></td>`;
+                return `<td><span class="c-sub">${esc(v || '')}</span></td>`;
+            }).join('');
+            return `<tr>
+                <td>${i + 1}</td>
+                <td><div class="c-name">${esc(a.applicantName)}</div><div class="c-sub">${esc(a.applicantRoll || '')}</div></td>
+                ${cells}
+                <td><span class="sel-badge sel-${a.status || 'pending'}">${esc(a.status || 'pending')}</span></td>
+                <td><select class="fsel" style="padding:8px 10px;font-size:0.95rem;max-width:170px;" onchange="setStatus('${jobId}','${a.id}',this.value)">
+                    <option value="pending" ${a.status === 'pending' ? 'selected' : ''}>pending</option>
+                    <option value="shortlisted" ${a.status === 'shortlisted' ? 'selected' : ''}>shortlisted</option>
+                    <option value="selected" ${a.status === 'selected' ? 'selected' : ''}>selected</option>
+                    <option value="rejected" ${a.status === 'rejected' ? 'selected' : ''}>rejected</option>
+                </select></td>
+            </tr>`;
+        }).join('');
+        document.getElementById('appsBody').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px;flex-wrap:wrap;">
+            <select class="fsel" style="max-width:280px;" onchange="renderApps(this.value)">${getJobs().map(x => `<option value="${x.id}" ${x.id === jobId ? 'selected' : ''}>${esc(x.title)} — ${esc(x.company)}</option>`).join('')}</select>
+            <button class="btn ghost sm" onclick="exportApps('${jobId}')"><i class="fas fa-file-csv"></i> Export CSV</button>
+        </div><div class="apps-wrap scroll-x"><table>${head}${rows}</table></div>`;
+    }
+    function setStatus(jobId, appId, status) {
+        const apps = getApps(); const list = apps[jobId] || [];
+        const a = list.find(x => x.id === appId); if (a) { a.status = status; saveApps(apps); renderApps(jobId); toast('Status updated.'); }
+    }
+    function exportApps(jobId) {
+        const j = getJobs().find(x => x.id === jobId); if (!j) return;
+        const labels = (j.fields || []).map(f => f.label); if (j.feeApplicable) labels.push('Payment Transaction Reference');
+        const list = appsFor(jobId);
+        const csvCell = v => `"${String(v == null ? '' : (typeof v === 'object' ? v.file : v)).replace(/"/g, '""')}"`;
+        let csv = ['Name', 'Roll', ...labels, 'Status', 'Submitted'].map(csvCell).join(',') + '\n';
+        list.forEach(a => { csv += [a.applicantName, a.applicantRoll, ...labels.map(l => a.values ? a.values[l] : ''), a.status || 'pending', new Date(a.submittedAt).toLocaleString()].map(csvCell).join(',') + '\n'; });
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = (j.title || 'applications') + '_applications.csv'; a.click();
+    }
+    function closeApps() { document.getElementById('appsModal').style.display = 'none'; }
+
+    function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast._h); toast._h = setTimeout(() => t.style.display = 'none', 3000); }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        renderJobs();
+        const params = new URLSearchParams(location.search);
+        if (params.get('view') === 'applications') openApplications(params.get('job') || '');
+        else if (params.get('job') && myRole() !== 'recruiter') openApply(params.get('job'));
+        document.addEventListener('click', () => {});
+    });
+</script>
+    <script src="client/cloud-session.js"></script>
+    <script src="client/cloud-records.js"></script>
+</body>
+
+</html>

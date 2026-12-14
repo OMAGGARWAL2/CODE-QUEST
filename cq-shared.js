@@ -46,7 +46,9 @@ const CQ = {
         u.rollNo = app.officialId;
         u.role = this.instantRoleFor(app.role) || u.role || 'teacher';
         u.designation = app.role || '';
-        u.password = app.password;
+        // Never blank out (or "undefined"-ify) a working password when an application
+        // record carries no password field.
+        if (app.password) u.password = app.password;
         u.revoked = false;
         localStorage.setItem('TESTPAD_users', JSON.stringify(users));
         return u;

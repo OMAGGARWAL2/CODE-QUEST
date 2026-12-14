@@ -38,7 +38,7 @@ async function fetchWithTimeout(url, options = {}, timeoutMs = 30000) {
 }
 
 /**
- * Direct chat interaction with AI Model (Gemini, Groq, Cerebras, OpenRouter, or OpenAI)
+ * Direct chat interaction with AI Model (Gemini, Groq, Cerebras, OpenRouter, OpenAI, or DeepSeek)
  */
 exports.askAI = async (req, res) => {
     try {
@@ -48,6 +48,11 @@ exports.askAI = async (req, res) => {
         const groqKey = req.headers?.['x-groq-key'] || req.body?.groqKey || (customApiKey && customApiKey.startsWith('gsk_') ? customApiKey : process.env.GROQ_API_KEY);
         const cerebrasKey = req.headers?.['x-cerebras-key'] || req.body?.cerebrasKey || (customApiKey && customApiKey.startsWith('csk-') ? customApiKey : process.env.CEREBRAS_API_KEY);
         const openRouterKey = req.headers?.['x-openrouter-key'] || req.body?.openRouterKey || (customApiKey && customApiKey.startsWith('sk-or-') ? customApiKey : process.env.OPENROUTER_API_KEY);
+        const deepSeekKey = req.headers?.['x-deepseek-key'] || req.body?.deepseekKey || process.env.DEEPSEEK_API_KEY;
+        const cloudflareToken = process.env.CLOUDFLARE_API_TOKEN;
+        const cloudflareAccountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+        const cohereKey = process.env.COHERE_API_KEY;
+        const nvidiaKey = process.env.NVIDIA_API_KEY;
 
         if (!userMessage) {
             return res.status(400).json({ error: "Message content is required." });
@@ -118,9 +123,9 @@ exports.askAI = async (req, res) => {
         }
 
         // 4. Try OpenRouter AI
-        if (openRouterKey && openRouterKey.trim()) {
+        if ((openRouterKey && openRouterKey.trim()) || (process.env.OPENROUTER_FALLBACK_API_KEY && process.env.OPENROUTER_FALLBACK_API_KEY.trim())) {
             try {
-                const orResp = await callOpenRouterChat(openRouterKey.trim(), userMessage);
+                const orResp = await callOpenRouterChatWithFallback((openRouterKey || '').trim(), userMessage);
                 if (orResp) {
                     return res.json({
                         reply: orResp,
@@ -154,14 +159,59 @@ exports.askAI = async (req, res) => {
                 });
             } catch (openAiErr) {
                 console.warn("OpenAI askAI error:", openAiErr.message);
-                return res.status(500).json({
-                    error: `OpenAI API Error: ${openAiErr.message}. Check your API key or quota in settings.`
-                });
+            }
+        }
+
+        // 6. DeepSeek server key as a final fallback
+        if (deepSeekKey && deepSeekKey.trim()) {
+            try {
+                const deepSeekResp = await callDeepSeekChat(deepSeekKey.trim(), userMessage);
+                if (deepSeekResp) {
+                    return res.json({ reply: deepSeekResp, source: "deepseek", processing_time: new Date().toISOString() });
+                }
+            } catch (deepSeekErr) {
+                console.warn("DeepSeek askAI error:", deepSeekErr.message);
+            }
+        }
+
+        // 7. Cloudflare Workers AI server key as the final fallback
+        if (cloudflareToken && cloudflareToken.trim() && cloudflareAccountId && cloudflareAccountId.trim()) {
+            try {
+                const cloudflareResp = await callCloudflareAI(cloudflareToken.trim(), cloudflareAccountId.trim(), userMessage);
+                if (cloudflareResp) {
+                    return res.json({ reply: cloudflareResp, source: "cloudflare-workers-ai", processing_time: new Date().toISOString() });
+                }
+            } catch (cloudflareErr) {
+                console.warn("Cloudflare Workers AI askAI error:", cloudflareErr.message);
+            }
+        }
+
+        // 8. Cohere server key as the final fallback
+        if (cohereKey && cohereKey.trim()) {
+            try {
+                const cohereResp = await callCohereAI(cohereKey.trim(), userMessage);
+                if (cohereResp) {
+                    return res.json({ reply: cohereResp, source: "cohere", processing_time: new Date().toISOString() });
+                }
+            } catch (cohereErr) {
+                console.warn("Cohere askAI error:", cohereErr.message);
+            }
+        }
+
+        // 9. NVIDIA NIM server key as the final fallback
+        if (nvidiaKey && nvidiaKey.trim()) {
+            try {
+                const nvidiaResp = await callNvidiaAI(nvidiaKey.trim(), userMessage);
+                if (nvidiaResp) {
+                    return res.json({ reply: nvidiaResp, source: "nvidia-nim", processing_time: new Date().toISOString() });
+                }
+            } catch (nvidiaErr) {
+                console.warn("NVIDIA NIM askAI error:", nvidiaErr.message);
             }
         }
 
         return res.status(400).json({
-            error: "No AI API key configured. Please provide your Google Gemini, Groq, Cerebras, OpenRouter, or OpenAI API Key in settings."
+            error: "No AI API key configured. Please provide a supported provider key in settings or configure a server key."
         });
 
     } catch (err) {
@@ -172,7 +222,7 @@ exports.askAI = async (req, res) => {
 
 /**
  * AI Controller - generateQuestions
- * 100% Real Live AI Question Generation (Gemini -> Groq -> Cerebras -> OpenRouter -> OpenAI)
+ * Live AI question generation with multi-provider failover, including Cohere and NVIDIA NIM
  * Strictly NO hardcoded fallbacks: uses live multi-provider failover.
  */
 exports.generateQuestions = async (req, res) => {
@@ -205,6 +255,11 @@ exports.generateQuestions = async (req, res) => {
         let customGroqKey = (groqKey || req.headers?.['x-groq-key'] || process.env.GROQ_API_KEY || '').trim();
         let customCerebrasKey = (cerebrasKey || req.headers?.['x-cerebras-key'] || process.env.CEREBRAS_API_KEY || '').trim();
         let customOpenRouterKey = (openRouterKey || req.headers?.['x-openrouter-key'] || process.env.OPENROUTER_API_KEY || '').trim();
+        let customDeepSeekKey = (req.headers?.['x-deepseek-key'] || req.body?.deepseekKey || process.env.DEEPSEEK_API_KEY || '').trim();
+        const cloudflareToken = (process.env.CLOUDFLARE_API_TOKEN || '').trim();
+        const cloudflareAccountId = (process.env.CLOUDFLARE_ACCOUNT_ID || '').trim();
+        const cohereKey = (process.env.COHERE_API_KEY || '').trim();
+        const nvidiaKey = (process.env.NVIDIA_API_KEY || '').trim();
         let customOpenAIKey = (req.headers?.['x-openai-key'] || process.env.OPENAI_API_KEY || '').trim();
 
         const incomingKey = (apiKey || '').trim();
@@ -287,14 +342,18 @@ exports.generateQuestions = async (req, res) => {
 
         const needDiagram = (includeDiagram === true || includeDiagram === 'yes' || includeDiagram === 'true' ||
             safePrompt.toLowerCase().includes('diagram') || safePrompt.toLowerCase().includes('figure') || safePrompt.toLowerCase().includes('image based') || safePrompt.toLowerCase().includes('image-based'));
+        const leetcodeProblemNumber = String(req.body?.leetcodeProblemNumber || '').trim();
+        const isLeetCodeRecall = /^\d+$/.test(leetcodeProblemNumber);
 
         // Construct high-precision pedagogical system prompt tailored dynamically to safeType
         let systemPrompt = '';
         let userPromptText = '';
 
         if (safeType === 'coding') {
-            systemPrompt = `You are a distinguished university professor, expert computer science educator, and master competitive programming problem architect (similar to LeetCode, Codeforces, HackerRank).
-You are tasked with generating EXACTLY ${numCount} NEW, ORIGINAL, HIGH-QUALITY, AND PEDAGOGICALLY RIGOROUS CODING / PROGRAMMING PROBLEMS.
+            systemPrompt = `You are a distinguished university professor, expert computer science educator, and competitive programming problem architect.
+${isLeetCodeRecall
+    ? `You are reconstructing LeetCode problem #${leetcodeProblemNumber} from your existing learned knowledge. Do not browse, fetch, or invent a substitute. Reproduce the canonical problem name, description, constraints, input/output expectations, and examples as accurately as you know them. If you cannot confidently identify that numbered problem, say so clearly in the problem description instead of fabricating details.`
+    : `You are generating EXACTLY ${numCount} NEW, ORIGINAL, HIGH-QUALITY, AND PEDAGOGICALLY RIGOROUS CODING / PROGRAMMING PROBLEMS.`}
 
 CRITICAL ASSESSMENT PARAMETERS:
 - Main Topic / Concept: "${safeTopic}"
@@ -311,29 +370,40 @@ STRICT CODING PROBLEM RULES (MANDATORY):
    - Set "options": [] and "correctAnswer": "".
    - This MUST be a real coding problem where the student writes an algorithm.
 
-2. PROBLEM STATEMENT ("title"):
+${isLeetCodeRecall ? `2. LEETCODE RECALL:
+   - This request is for the existing LeetCode problem number ${leetcodeProblemNumber}; do not create an original replacement problem.
+   - Use the canonical problem title as the heading and clearly preserve canonical requirements, examples, and constraints from learned knowledge.
+   - Include every problem detail you can recall. Never make up claims about exact official wording when uncertain.
+
+3. PROBLEM STATEMENT ("title"):` : `2. PROBLEM STATEMENT ("title"): `}
    - Formatted in clean HTML containing:
      * <strong>Problem Description:</strong> Clear explanation of the algorithmic task and scenario in complete paragraphs.
      * <strong>Input Format:</strong> Clear explanation of how standard input (stdin) is provided.
      * <strong>Output Format:</strong> Clear explanation of how standard output (stdout) should be printed.
      * <strong>Constraints:</strong> Concrete mathematical/algorithmic constraints using LaTeX ($1 \\le N \\le 10^5$, $-10^9 \\le arr[i] \\le 10^9$).
 
-3. MATHEMATICAL & ALGORITHMIC NOTATION:
+${isLeetCodeRecall ? '4' : '3'}. MATHEMATICAL & ALGORITHMIC NOTATION:
    - Wrap all mathematical formulas, algebraic variables, bounds, and equations in standard LaTeX delimiters $ ... $ or $$ ... $$.
 
-4. TEST CASES ("testCases"):
+${isLeetCodeRecall ? '5' : '4'}. TEST CASES ("testCases"):
    - You MUST generate at least ${numSample} sample test cases ("isSample": true) with explanation, and at least ${numHidden} hidden test cases ("isSample": false).
    - Total test cases MUST be at least ${numSample + numHidden}.
    - Each test case MUST have "input" (raw stdin string, use \\n for newlines), "output" (raw stdout string), "marks" (integer), "isSample" (boolean), "explanation" (string).
 
-5. CODE BOILERPLATES ("code"):
+${isLeetCodeRecall ? '6' : '5'}. CODE BOILERPLATES ("code"):
    - Provide complete, syntactically correct boilerplate code objects ONLY for the selected language(s): [${targetLangs.join(', ')}].
    - Each selected language MUST have:
-     * "prefix": driver / imports / headers
-     * "middle": student solution function stub with helpful comments
-     * "suffix": stdin runner reading input and printing function result to stdout
+     * "prefix": ${isLeetCodeRecall ? 'imports/includes and required data-structure declarations only' : 'driver / imports / headers'}
+     * "middle": ${isLeetCodeRecall ? 'class Result with the canonical student method signature and an unimplemented body' : 'student solution function stub with helpful comments'}
+     * "suffix": ${isLeetCodeRecall ? 'language-appropriate stdin runner that calls Result and prints the result' : 'stdin runner reading input and printing function result to stdout'}
+${isLeetCodeRecall ? `   - LEETCODE THREE-PART LAYOUT (MANDATORY):
+     * "prefix" is the upper area. Put imports/includes here, plus only the data-structure type/class definitions required by this problem (for example ListNode, TreeNode, graph Node, queue/stack helpers, or MyQueue). Do not start the solution method, declare class Result or Main, include algorithm/helper functions, or put executable input/output code here. If no support type is required, the prefix contains imports only.
+     * "middle" is the editable student area. Declare class Result and put the exact canonical LeetCode method name and parameter/return types inside it. Leave the method unimplemented with a concise TODO comment and only a minimal language-required placeholder return value when needed for compilation; do not provide algorithm steps, pseudocode, or a solved implementation. Keep the class braces balanced so prefix + middle + suffix compile together.
+     * "suffix" is the lower driver area. Provide the language-appropriate Main/runner that reads the documented stdin format, constructs arrays/lists/trees/graphs as needed, calls the Result method, and prints the returned value in the documented output format. Put all input parsing and execution here. In Java use class Main with public static void main; in Python use the __main__ runner; in C/C++/JavaScript use the valid native entry point and a Main wrapper only if appropriate.
+     * Keep the three regions strictly separated and preserve the exact LeetCode method signature. Never put the student's method implementation in prefix or suffix.` : ''}
+   - JSON AND SOURCE NEWLINES: Keep the response valid JSON. Encode line breaks inside JSON string values with valid JSON escaping so parsing produces real line breaks in each code field. Do not leave literal backslash-n text (\\n) in the generated source outside a language string literal, and never double-escape or place a newline escape between code tokens where it would break syntax. Use a newline escape inside source only when that language specifically requires it inside a quoted string.
 
-6. EXPLANATION ("explanation"):
+${isLeetCodeRecall ? '7' : '6'}. EXPLANATION ("explanation"):
    - Optimal algorithmic approach and Time & Space Complexity analysis using LaTeX notation (e.g. Time: $O(N \\log N)$, Space: $O(1)$).
 
 STRICT OUTPUT FORMAT:
@@ -359,15 +429,18 @@ JSON Schema:
   }
 ]`;
 
-            userPromptText = `MANDATORY: Generate ${numCount} real CODING / ALGORITHM programming challenge(s) for:
+userPromptText = `${isLeetCodeRecall
+    ? `Reconstruct the existing LeetCode problem #${leetcodeProblemNumber} from your learned knowledge. Do not call any website, API, or retrieval tool, and do not substitute an original problem. If you cannot identify it confidently, explicitly say so in the description. Return exactly one problem.
+`
+    : `MANDATORY: Generate ${numCount} real CODING / ALGORITHM programming challenge(s) for:
 Topic: ${safeTopic}
-${safePrompt ? `Custom Instructions / Focus: ${safePrompt}` : ''}
+${safePrompt ? `Custom Instructions / Focus: ${safePrompt}` : ''}`}
 Question Type: coding (NOT multiple choice / MCQ)
 Difficulty Level: ${diff}
 Target Count: ${numCount}
 Target Languages: ${targetLangs.join(', ')}
 Marks per Question: ${itemMarks}
-Requirements: Each question MUST include comprehensive Problem Statement with Input/Output/Constraints, starter boilerplate code ONLY for ${targetLangs.join(', ')}, and at least ${numSample + numHidden} test cases. Do NOT include options or MCQ choices.`;
+Requirements: The response must include a comprehensive statement, input/output formats, constraints, ${numSample} sample and ${numHidden} hidden test cases, and upper/prefix, middle and lower/suffix starter code for ${targetLangs.join(', ')}. Do NOT include options or MCQ choices.`;
 
         } else if (safeType === 'numeric') {
             systemPrompt = `You are a distinguished university professor and expert examiner in STEM disciplines (Mathematics, Physics, Chemistry, Engineering).
@@ -594,7 +667,7 @@ ${needDiagram ? 'Generate Image / Diagram based question with full vector SVG di
         const errorLogs = [];
 
         // Build list of execution tasks
-        // Order: requested provider first (if specified), then Gemini -> Groq -> OpenRouter -> Ollama (Local) -> Cerebras -> OpenAI
+        // Order: requested provider first (if specified), then Gemini -> Groq -> OpenRouter -> Ollama (Local) -> Cerebras -> OpenAI -> DeepSeek -> Cloudflare Workers AI -> Cohere -> NVIDIA NIM
         const executionPlan = [];
 
         if (requestedProvider === 'ollama') executionPlan.push('ollama');
@@ -604,7 +677,7 @@ ${needDiagram ? 'Generate Image / Diagram based question with full vector SVG di
         else if (requestedProvider === 'cerebras' && customCerebrasKey) executionPlan.push('cerebras');
         else if (requestedProvider === 'openai' && customOpenAIKey) executionPlan.push('openai');
 
-        ['gemini', 'groq', 'openrouter', 'ollama', 'cerebras', 'openai'].forEach(p => {
+        ['gemini', 'groq', 'openrouter', 'ollama', 'cerebras', 'openai', 'deepseek', 'cloudflare', 'cohere', 'nvidia'].forEach(p => {
             if (!executionPlan.includes(p)) executionPlan.push(p);
         });
 
@@ -643,8 +716,8 @@ ${needDiagram ? 'Generate Image / Diagram based question with full vector SVG di
                             break;
                         }
                     }
-                } else if (provider === 'openrouter' && customOpenRouterKey) {
-                    const rawOpenRouter = await callOpenRouter(customOpenRouterKey, systemPrompt, userPromptText);
+                } else if (provider === 'openrouter' && (customOpenRouterKey || process.env.OPENROUTER_FALLBACK_API_KEY)) {
+                    const rawOpenRouter = await callOpenRouterWithFallback(customOpenRouterKey, systemPrompt, userPromptText);
                     if (rawOpenRouter) {
                         const valid = safeParseQuestions(rawOpenRouter, safeTopic);
                         if (valid && valid.length > 0) {
@@ -686,6 +759,46 @@ ${needDiagram ? 'Generate Image / Diagram based question with full vector SVG di
                             break;
                         }
                     }
+                } else if (provider === 'deepseek' && customDeepSeekKey) {
+                    const rawDeepSeek = await callDeepSeek(customDeepSeekKey, systemPrompt, userPromptText);
+                    if (rawDeepSeek) {
+                        const valid = safeParseQuestions(rawDeepSeek, safeTopic);
+                        if (valid && valid.length > 0) {
+                            parsedQuestions = valid;
+                            generatedSource = "deepseek (" + (process.env.DEEPSEEK_MODEL || "deepseek-chat") + ")";
+                            break;
+                        }
+                    }
+                } else if (provider === 'cloudflare' && cloudflareToken && cloudflareAccountId) {
+                    const rawCloudflare = await callCloudflareAI(cloudflareToken, cloudflareAccountId, userPromptText, systemPrompt);
+                    if (rawCloudflare) {
+                        const valid = safeParseQuestions(rawCloudflare, safeTopic);
+                        if (valid && valid.length > 0) {
+                            parsedQuestions = valid;
+                            generatedSource = "cloudflare-workers-ai (" + (process.env.CLOUDFLARE_AI_MODEL || "@cf/meta/llama-3.1-8b-instruct") + ")";
+                            break;
+                        }
+                    }
+                } else if (provider === 'cohere' && cohereKey) {
+                    const rawCohere = await callCohereAI(cohereKey, userPromptText, systemPrompt);
+                    if (rawCohere) {
+                        const valid = safeParseQuestions(rawCohere, safeTopic);
+                        if (valid && valid.length > 0) {
+                            parsedQuestions = valid;
+                            generatedSource = "cohere (" + (process.env.COHERE_MODEL || "command-a-plus-05-2026") + ")";
+                            break;
+                        }
+                    }
+                } else if (provider === 'nvidia' && nvidiaKey) {
+                    const rawNvidia = await callNvidiaAI(nvidiaKey, userPromptText, systemPrompt);
+                    if (rawNvidia) {
+                        const valid = safeParseQuestions(rawNvidia, safeTopic);
+                        if (valid && valid.length > 0) {
+                            parsedQuestions = valid;
+                            generatedSource = "nvidia-nim (" + (process.env.NVIDIA_MODEL || "meta/llama-3.3-70b-instruct") + ")";
+                            break;
+                        }
+                    }
                 }
             } catch (err) {
                 console.warn(`Provider [${provider}] failed: ${err.message}. Silently attempting next provider...`);
@@ -696,7 +809,7 @@ ${needDiagram ? 'Generate Image / Diagram based question with full vector SVG di
         // Backup rapid second pass if needed to ensure the paper is ALWAYS synthesized once commanded
         if (!parsedQuestions || !Array.isArray(parsedQuestions) || parsedQuestions.length === 0) {
             console.log("Initiating rapid failover secondary pass across available high-speed models...");
-            for (const provider of ['groq', 'openrouter', 'cerebras', 'gemini']) {
+            for (const provider of ['groq', 'openrouter', 'cerebras', 'gemini', 'deepseek', 'cloudflare', 'cohere', 'nvidia']) {
                 if (parsedQuestions && parsedQuestions.length > 0) break;
                 try {
                     if (provider === 'groq' && customGroqKey) {
@@ -709,8 +822,8 @@ ${needDiagram ? 'Generate Image / Diagram based question with full vector SVG di
                                 break;
                             }
                         }
-                    } else if (provider === 'openrouter' && customOpenRouterKey) {
-                        const raw = await callOpenRouter(customOpenRouterKey, systemPrompt, userPromptText);
+                    } else if (provider === 'openrouter' && (customOpenRouterKey || process.env.OPENROUTER_FALLBACK_API_KEY)) {
+                        const raw = await callOpenRouterWithFallback(customOpenRouterKey, systemPrompt, userPromptText);
                         if (raw) {
                             const json = JSON.parse(cleanJsonResponse(raw));
                             if (Array.isArray(json) && json.length > 0) {
@@ -726,6 +839,46 @@ ${needDiagram ? 'Generate Image / Diagram based question with full vector SVG di
                             if (Array.isArray(json) && json.length > 0) {
                                 parsedQuestions = json;
                                 generatedSource = "cerebras (failover-pass)";
+                                break;
+                            }
+                        }
+                    } else if (provider === 'deepseek' && customDeepSeekKey) {
+                        const raw = await callDeepSeek(customDeepSeekKey, systemPrompt, userPromptText);
+                        if (raw) {
+                            const json = JSON.parse(cleanJsonResponse(raw));
+                            if (Array.isArray(json) && json.length > 0) {
+                                parsedQuestions = json;
+                                generatedSource = "deepseek (failover-pass)";
+                                break;
+                            }
+                        }
+                    } else if (provider === 'cloudflare' && cloudflareToken && cloudflareAccountId) {
+                        const raw = await callCloudflareAI(cloudflareToken, cloudflareAccountId, userPromptText, systemPrompt);
+                        if (raw) {
+                            const json = JSON.parse(cleanJsonResponse(raw));
+                            if (Array.isArray(json) && json.length > 0) {
+                                parsedQuestions = json;
+                                generatedSource = "cloudflare-workers-ai (failover-pass)";
+                                break;
+                            }
+                        }
+                    } else if (provider === 'cohere' && cohereKey) {
+                        const raw = await callCohereAI(cohereKey, userPromptText, systemPrompt);
+                        if (raw) {
+                            const json = JSON.parse(cleanJsonResponse(raw));
+                            if (Array.isArray(json) && json.length > 0) {
+                                parsedQuestions = json;
+                                generatedSource = "cohere (failover-pass)";
+                                break;
+                            }
+                        }
+                    } else if (provider === 'nvidia' && nvidiaKey) {
+                        const raw = await callNvidiaAI(nvidiaKey, userPromptText, systemPrompt);
+                        if (raw) {
+                            const json = JSON.parse(cleanJsonResponse(raw));
+                            if (Array.isArray(json) && json.length > 0) {
+                                parsedQuestions = json;
+                                generatedSource = "nvidia-nim (failover-pass)";
                                 break;
                             }
                         }
@@ -811,12 +964,17 @@ ${needDiagram ? 'Generate Image / Diagram based question with full vector SVG di
             }
 
             const cleanTitle = normalizeQuestionParagraphs(q.title || q.question || q.text || q.problem || '');
+            const cleanProblem = normalizeQuestionParagraphs(q.problem || q.problemStatement || q.problem_statement || q.problemDescription || q.problem_description || q.description || q.content || q.question || q.text || q.title || '');
             const cleanExplanation = q.explanation ? autoWrapLatexDelimiters(normalizeQuestionParagraphs(q.explanation)) : '';
 
             return {
                 id: 'q_ai_' + Date.now() + '_' + idx,
                 heading: q.heading || `${safeTopic} - Question ${idx + 1}`,
                 title: cleanTitle,
+                problem: cleanProblem,
+                constraints: q.constraints || q.constraint || '',
+                inputFormat: q.inputFormat || q.input_format || '',
+                outputFormat: q.outputFormat || q.output_format || '',
                 type: itemType,
                 diagram: svgDiagram,
                 diagramCaption: q.diagramCaption ? autoWrapLatexDelimiters(q.diagramCaption) : (svgDiagram ? `Figure 1: Schematic diagram for ${safeTopic}` : undefined),
@@ -849,6 +1007,78 @@ ${needDiagram ? 'Generate Image / Diagram based question with full vector SVG di
     }
 };
 
+function normalizeEscapedCodeLineBreaks(value) {
+    const source = String(value || '');
+    let result = '';
+    let quote = '';
+    let lineComment = false;
+    let blockComment = false;
+
+    for (let i = 0; i < source.length; i++) {
+        const char = source[i];
+        const next = source[i + 1];
+
+        if (!quote && char === '\\') {
+            let slashCount = 1;
+            while (source[i + slashCount] === '\\') slashCount++;
+            if (source[i + slashCount] === 'n') {
+                result += '\n';
+                i += slashCount;
+                if (lineComment) lineComment = false;
+                continue;
+            }
+        }
+
+        if (lineComment) {
+            result += char;
+            if (char === '\n') lineComment = false;
+            continue;
+        }
+
+        if (blockComment) {
+            if (char === '*' && next === '/') {
+                result += '*/';
+                i++;
+                blockComment = false;
+            } else {
+                result += char;
+            }
+            continue;
+        }
+
+        if (quote) {
+            result += char;
+            if (char === '\\' && i + 1 < source.length) {
+                result += source[++i];
+            } else if (char === quote) {
+                quote = '';
+            }
+            continue;
+        }
+
+        if ((char === '/' && next === '/') || char === '#') {
+            result += char;
+            if (char === '/') result += source[++i];
+            lineComment = true;
+            continue;
+        }
+        if (char === '/' && next === '*') {
+            result += '/*';
+            i++;
+            blockComment = true;
+            continue;
+        }
+        if (char === '"' || char === "'" || char === '`') {
+            quote = char;
+            result += char;
+            continue;
+        }
+        result += char;
+    }
+
+    return result;
+}
+
 /**
  * Normalizes code templates across languages and provides complete fallbacks if needed
  */
@@ -859,9 +1089,9 @@ function normalizeCodeBoilerplates(rawCode, safeTopic, targetLangs = ['Python', 
         for (const alias of [langKey, ...aliases]) {
             if (code[alias] && (code[alias].middle || code[alias].prefix || code[alias].suffix)) {
                 return {
-                    prefix: code[alias].prefix || '',
-                    middle: code[alias].middle || '// Write your solution here\n',
-                    suffix: code[alias].suffix || '',
+                    prefix: normalizeEscapedCodeLineBreaks(code[alias].prefix || ''),
+                    middle: normalizeEscapedCodeLineBreaks(code[alias].middle || '// Write your solution here\n'),
+                    suffix: normalizeEscapedCodeLineBreaks(code[alias].suffix || ''),
                     lockPrefix: true,
                     lockSuffix: true,
                     hidePrefix: false,
@@ -1244,6 +1474,32 @@ function normalizeQuestionParagraphs(title) {
     return str;
 }
 
+function extractBalancedJson(text) {
+    for (let start = 0; start < text.length; start++) {
+        if (text[start] !== '[' && text[start] !== '{') continue;
+        const stack = [];
+        let inString = false;
+        let escaped = false;
+        for (let i = start; i < text.length; i++) {
+            const ch = text[i];
+            if (inString) {
+                if (escaped) escaped = false;
+                else if (ch === '\\') escaped = true;
+                else if (ch === '"') inString = false;
+                continue;
+            }
+            if (ch === '"') { inString = true; continue; }
+            if (ch === '[' || ch === '{') stack.push(ch);
+            else if (ch === ']' || ch === '}') {
+                const open = stack.pop();
+                if ((ch === ']' && open !== '[') || (ch === '}' && open !== '{')) break;
+                if (!stack.length) return text.slice(start, i + 1);
+            }
+        }
+    }
+    return '';
+}
+
 function cleanJsonResponse(raw) {
     if (!raw) return "[]";
     let text = raw.trim();
@@ -1251,18 +1507,8 @@ function cleanJsonResponse(raw) {
     text = text.replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
     text = text.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim();
 
-    // Find the first '[' or '{' and last ']' or '}'
-    const firstBracket = text.indexOf('[');
-    const lastBracket = text.lastIndexOf(']');
-    if (firstBracket !== -1 && lastBracket !== -1 && lastBracket > firstBracket) {
-        text = text.substring(firstBracket, lastBracket + 1);
-    } else {
-        const firstBrace = text.indexOf('{');
-        const lastBrace = text.lastIndexOf('}');
-        if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
-            text = text.substring(firstBrace, lastBrace + 1);
-        }
-    }
+    // Extract one balanced JSON value, ignoring brackets inside quoted text and prose.
+    text = extractBalancedJson(text) || text;
 
     // Sanitize unescaped newlines, control characters, and LaTeX backslashes within JSON string literals
     let sanitized = '';
@@ -1518,6 +1764,116 @@ async function callGroqChat(apiKey, prompt) {
     }
 }
 
+async function callDeepSeek(apiKey, systemPrompt, userContent) {
+    const messages = [];
+    if (systemPrompt) messages.push({ role: "system", content: systemPrompt });
+    messages.push({ role: "user", content: userContent });
+
+    const resp = await fetchWithTimeout("https://api.deepseek.com/chat/completions", {
+        method: "POST",
+        headers: {
+            "Authorization": `Bearer ${apiKey}`,
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            model: process.env.DEEPSEEK_MODEL || "deepseek-chat",
+            messages,
+            temperature: 0.4
+        })
+    }, 30000);
+
+    if (!resp.ok) {
+        const errorText = await resp.text();
+        throw new Error(`DeepSeek API Error (${resp.status}): ${errorText}`);
+    }
+    const data = await resp.json();
+    return data?.choices?.[0]?.message?.content || "";
+}
+
+async function callDeepSeekChat(apiKey, prompt) {
+    return callDeepSeek(apiKey, "", prompt);
+}
+
+async function callCloudflareAI(apiToken, accountId, userContent, systemPrompt = "") {
+    const messages = [];
+    if (systemPrompt) messages.push({ role: "system", content: systemPrompt });
+    messages.push({ role: "user", content: userContent });
+
+    const model = process.env.CLOUDFLARE_AI_MODEL || "@cf/meta/llama-3.1-8b-instruct";
+    const url = `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(accountId)}/ai/run/${model}`;
+    const resp = await fetchWithTimeout(url, {
+        method: "POST",
+        headers: {
+            "Authorization": `Bearer ${apiToken}`,
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ messages, max_tokens: 4096, temperature: 0.4 })
+    }, 30000);
+
+    if (!resp.ok) {
+        const errorText = await resp.text();
+        throw new Error(`Cloudflare Workers AI Error (${resp.status}): ${errorText}`);
+    }
+    const data = await resp.json();
+    return data?.result?.response || data?.result?.choices?.[0]?.message?.content || "";
+}
+
+async function callCohereAI(apiKey, userContent, systemPrompt = "") {
+    const messages = [];
+    if (systemPrompt) messages.push({ role: "system", content: systemPrompt });
+    messages.push({ role: "user", content: userContent });
+
+    const resp = await fetchWithTimeout("https://api.cohere.com/v2/chat", {
+        method: "POST",
+        headers: {
+            "Authorization": `Bearer ${apiKey}`,
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            model: process.env.COHERE_MODEL || "command-a-plus-05-2026",
+            messages,
+            temperature: 0.4
+        })
+    }, 30000);
+
+    if (!resp.ok) {
+        const errorText = await resp.text();
+        throw new Error(`Cohere API Error (${resp.status}): ${errorText}`);
+    }
+    const data = await resp.json();
+    const content = data?.message?.content;
+    if (Array.isArray(content)) return content.map(part => part?.text || "").join("");
+    return typeof content === "string" ? content : "";
+}
+
+async function callNvidiaAI(apiKey, userContent, systemPrompt = "") {
+    const messages = [];
+    if (systemPrompt) messages.push({ role: "system", content: systemPrompt });
+    messages.push({ role: "user", content: userContent });
+
+    const resp = await fetchWithTimeout("https://integrate.api.nvidia.com/v1/chat/completions", {
+        method: "POST",
+        headers: {
+            "Authorization": `Bearer ${apiKey}`,
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            model: process.env.NVIDIA_MODEL || "meta/llama-3.3-70b-instruct",
+            messages,
+            max_tokens: 4096,
+            temperature: 0.4,
+            stream: false
+        })
+    }, 30000);
+
+    if (!resp.ok) {
+        const errorText = await resp.text();
+        throw new Error(`NVIDIA NIM API Error (${resp.status}): ${errorText}`);
+    }
+    const data = await resp.json();
+    return data?.choices?.[0]?.message?.content || "";
+}
+
 /**
  * Call OpenRouter API directly with timeout
  */
@@ -1569,6 +1925,19 @@ async function callOpenRouter(apiKey, systemPrompt, userContent) {
     throw lastError || new Error("All OpenRouter candidate models failed to generate content.");
 }
 
+async function callOpenRouterWithFallback(primaryKey, systemPrompt, userContent) {
+    const keys = [...new Set([primaryKey, process.env.OPENROUTER_FALLBACK_API_KEY].filter(key => typeof key === 'string' && key.trim()).map(key => key.trim()))];
+    let lastError = null;
+    for (const key of keys) {
+        try {
+            return await callOpenRouter(key, systemPrompt, userContent);
+        } catch (err) {
+            lastError = err;
+        }
+    }
+    throw lastError || new Error('No OpenRouter API keys are configured.');
+}
+
 async function callOpenRouterChat(apiKey, prompt) {
     try {
         const model = process.env.OPENROUTER_MODEL || "meta-llama/llama-3.3-70b-instruct";
@@ -1593,6 +1962,15 @@ async function callOpenRouterChat(apiKey, prompt) {
         console.warn(`OpenRouter chat timed out/failed: ${e.message}`);
         return null;
     }
+}
+
+async function callOpenRouterChatWithFallback(primaryKey, prompt) {
+    const keys = [...new Set([primaryKey, process.env.OPENROUTER_FALLBACK_API_KEY].filter(key => typeof key === 'string' && key.trim()).map(key => key.trim()))];
+    for (const key of keys) {
+        const reply = await callOpenRouterChat(key, prompt);
+        if (reply) return reply;
+    }
+    return null;
 }
 
 /**

@@ -24,13 +24,27 @@
     <!-- DB Access -->
     <script src="../js/db.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
     <style>
         /* Custom Scrollbars */
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { opacity: 0.8; }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            opacity: 0.8;
+        }
 
         :root {
             --primary: #DE6834;
@@ -944,6 +958,88 @@
             display: block;
         }
 
+        /* ==================== 3-DOTS CLEAN ACTION DROPDOWN MENUS ==================== */
+        .clean-action-dropdown {
+            background: #ffffff !important;
+            border: 1px solid #eef2f6 !important;
+            border-radius: 8px !important;
+            box-shadow: 0 14px 36px -4px rgba(0, 0, 0, 0.16), 0 4px 12px rgba(0, 0, 0, 0.06) !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+            min-width: 290px !important;
+            display: flex;
+            flex-direction: column;
+            z-index: 10000 !important;
+            font-family: 'Montserrat', sans-serif !important;
+            animation: fadeInDropCC 0.15s ease-out;
+        }
+
+        @keyframes fadeInDropCC {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .clean-action-dropdown-item {
+            display: flex !important;
+            align-items: center !important;
+            gap: 12px !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+            padding: 13px 20px !important;
+            font-size: 0.85rem !important;
+            font-weight: 700 !important;
+            font-family: 'Montserrat', sans-serif !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.4px !important;
+            color: #1e3a5f !important;
+            background: #ffffff !important;
+            border: none !important;
+            border-bottom: 1px solid #f1f5f9 !important;
+            cursor: pointer !important;
+            text-align: left !important;
+            transition: background 0.15s ease, color 0.15s ease !important;
+        }
+
+        .clean-action-dropdown-item:last-child {
+            border-bottom: none !important;
+        }
+
+        .clean-action-dropdown-item:hover {
+            background: #FFF4ED !important;
+            color: #DE6834 !important;
+        }
+
+        .clean-action-dropdown-item i {
+            font-size: 1.05rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .mcq-row-dots {
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: var(--primary);
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(222, 104, 52, 0.1);
+            transition: all 0.2s;
+        }
+
+        .mcq-row-dots:hover {
+            background: var(--primary) !important;
+            color: #fff !important;
+        }
+
         /* Dashbord Carousel & Selection */
         .module-carousel {
             display: flex;
@@ -964,48 +1060,34 @@
         }
 
         .dash-mod-card {
-            flex: 0 0 260px;
+            flex: 0 0 250px;
+            width: 250px;
+            height: 160px;
+            min-height: 160px;
+            box-sizing: border-box;
+            position: relative;
+            padding: 0;
+            border: 0;
+            border-radius: 5px;
             background: #fff;
-            border: 1px solid #eee;
-            border-radius: 12px;
-            padding: 24px;
+            box-shadow: 0 0 6px #00000029;
             cursor: pointer;
-            transition: var(--transition);
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
-            font-family: 'Mulish', sans-serif !important;
+            user-select: none;
+            transition: all .2s cubic-bezier(.4,0,.2,1);
+            font-family: 'Mulish', sans-serif;
         }
 
-        .dash-mod-card * {
-            font-family: 'Mulish', sans-serif !important;
-        }
-
-        .dash-mod-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-        }
-
-        .dash-mod-card.active {
-            background: var(--primary);
-            border-color: var(--primary);
-            box-shadow: 0 10px 25px rgba(217, 108, 51, 0.2);
-        }
-
-        .dash-mod-card.active .mod-dash-idx,
+        .dash-mod-card:hover { background: #fffbf8; box-shadow: 0 2px 8px #00000033; }
+        .dash-mod-card.active { background: #de6834; color: #fff; box-shadow: 0 4px 12px rgba(222,104,52,.35); }
+        .dash-mod-card.active .mod-dash-idx { background: #fff; color: #de6834; }
+        .dash-mod-card.active .mod-dash-stat { color: #fff; }
         .dash-mod-card.active .mod-dash-title,
-        .dash-mod-card.active .mod-dash-stat,
-        .dash-mod-card.active .mod-dash-counts,
-        .dash-mod-card.active .dot-menu-icon {
-            color: #fff !important;
-        }
-
-        .dash-mod-card.active .mod-dash-idx {
-            background: rgba(255, 255, 255, 0.2) !important;
-        }
+        .dash-mod-card.active .mod-dash-counts { color: #fff; }
 
         .dash-card-header {
+            position: relative;
+            padding: 12px 14px 0;
+            height: 40px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -1018,15 +1100,15 @@
         }
 
         .mod-dash-idx {
-            width: 36px;
-            height: 36px;
-            background: #d9d9d9;
+            width: 28px;
+            height: 28px;
+            background: #d8dbe0;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1rem;
-            font-weight: 400;
+            font-size: 14px;
+            font-weight: 700;
             color: #333;
         }
 
@@ -1037,7 +1119,7 @@
             color: var(--primary);
             letter-spacing: 0.5px;
         }
-        
+
         .dot-menu-icon {
             font-size: 1.2rem;
             color: #000;
@@ -1045,20 +1127,36 @@
         }
 
         .mod-dash-title {
-            font-family: 'Outfit', sans-serif;
-            font-size: 1.4rem;
-            font-weight: 400;
-            color: #202124;
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            bottom: 42px;
+            font-family: 'Mulish', sans-serif;
+            font-size: 18px;
+            line-height: 1.25;
+            font-weight: 700;
+            color: #222;
             display: block;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .mod-dash-counts {
+            position: absolute;
+            left: 14px;
+            bottom: 14px;
             display: flex;
             gap: 12px;
-            font-size: 0.9rem;
-            color: #666;
-            font-weight: 400;
+            font-size: 14px;
+            color: #848484;
+            font-weight: 600;
         }
+
+        .mod-dash-counts .details-item { display:inline-flex;align-items:center;gap:4px; }
+        .mod-dash-counts .details-item img { width:18px;height:18px;object-fit:contain; }
+        .mod-dash-counts .details-item i { font-size:12px;color:#848484; }
+        .dash-mod-card.active .mod-dash-counts .details-item i { color:#fff; }
 
         /* Detailed Lesson List */
         .detailed-lesson-list {
@@ -1069,13 +1167,39 @@
 
         .dash-lesson-item {
             display: grid;
-            grid-template-columns: 60px 80px 1fr 120px;
+            grid-template-columns: 40px 60px 80px 1fr 120px;
             gap: 20px;
             align-items: center;
             padding: 20px 32px;
             border-bottom: 1px solid #f8f9fa;
             transition: var(--transition);
             cursor: pointer;
+        }
+
+        .lesson-select-checkbox,
+        .lesson-select-all-checkbox {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .bulk-lesson-delete-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #ef4444;
+            background: #fff;
+            color: #dc2626;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .bulk-lesson-delete-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
         }
 
         .dash-lesson-item:hover {
@@ -1180,6 +1304,46 @@
             transform: translateY(0);
             opacity: 1;
         }
+
+        /* Custom Modal (Matching Exam Creator Exact Style) */
+        .custom-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            backdrop-filter: blur(1.5px);
+            -webkit-backdrop-filter: blur(1.5px);
+        }
+
+        .custom-modal {
+            background: #fff;
+            width: 100%;
+            max-width: 800px;
+            border-radius: 0;
+            padding: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-run {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 2px 4px rgba(222, 104, 52, 0.2);
+            border: none;
+            border-radius: 4px;
+            padding: 8px 22px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-run:hover {
+            background: #c85324;
+            transform: translateY(-1px);
+        }
+
 
         /* Fullscreen Editor Overlay */
         #editorOverlay {
@@ -1342,6 +1506,7 @@
             width: 140px !important;
             height: 26px !important;
         }
+
         .ql-snow .ql-picker.ql-font .ql-picker-label {
             border: 1px solid transparent;
             border-radius: 2px;
@@ -1349,46 +1514,64 @@
             display: flex;
             align-items: center;
         }
+
         .ql-snow .ql-picker.ql-font:hover .ql-picker-label {
             border: 1px solid #c8c6c4;
             background-color: #f3f2f1;
         }
+
         .ql-snow .ql-picker.ql-font.ql-expanded .ql-picker-label {
             border: 1px solid #106ebe !important;
             background-color: #ffffff;
             box-shadow: 0 0 0 1px #106ebe;
         }
+
         .ql-snow .ql-picker.ql-font .ql-picker-options {
             background: #ffffff;
             border: 1px solid #e1dfdd;
             border-radius: 0;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
             max-height: 240px;
             overflow-y: auto;
             margin-top: 5px;
         }
+
         .ql-snow .ql-picker.ql-font .ql-picker-item {
             padding: 8px 12px !important;
             font-size: 1rem !important;
             color: #333 !important;
             transition: background 0.15s;
         }
+
         .ql-snow .ql-picker.ql-font .ql-picker-item:hover {
             background: rgba(222, 104, 52, 0.15) !important;
             color: var(--primary) !important;
         }
+
         .ql-snow .ql-picker.ql-font .ql-picker-options::-webkit-scrollbar {
             width: 6px;
         }
+
         .ql-snow .ql-picker.ql-font .ql-picker-options::-webkit-scrollbar-thumb {
             background: #ccc;
             border-radius: 3px;
         }
+
         .ql-snow .ql-picker.ql-font .ql-picker-options::-webkit-scrollbar-thumb:hover {
             background: var(--primary);
         }
 
         /* Beautiful Custom Context Menu */
+        .context-menu-section {
+            padding: 8px 14px 4px 14px;
+            font-size: 0.62rem;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            color: #b4471f;
+            text-transform: uppercase;
+            font-family: 'Mulish', sans-serif !important;
+        }
+
         .custom-context-menu {
             position: absolute;
             background: #ffffff;
@@ -1404,8 +1587,15 @@
         }
 
         @keyframes contextFadeIn {
-            from { opacity: 0; transform: scale(0.95); }
-            to { opacity: 1; transform: scale(1); }
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
         }
 
         .context-menu-item {
@@ -1498,11 +1688,15 @@
                 style="width:36px; height:36px; border-radius:50%; background:#E0E4EC; color:#555; display:flex; align-items:center; justify-content:center; font-weight:700; cursor:pointer; position:relative;">
                 A
             </div>
-            
-            <div id="zoomSliderPanel" style="position:absolute; top:60px; right:20px; background:#fff; padding:15px 20px; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.15); display:none; z-index:10000; border:1px solid var(--border); align-items:center; gap:15px;">
+
+            <div id="zoomSliderPanel"
+                style="position:absolute; top:60px; right:20px; background:#fff; padding:15px 20px; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.15); display:none; z-index:10000; border:1px solid var(--border); align-items:center; gap:15px;">
                 <span style="font-size:0.8rem; font-weight:700; color:var(--text-secondary);">Zoom</span>
-                <input type="range" id="zoomSlider" min="100" max="200" step="10" value="100" oninput="changeZoom(this.value)" style="width: 150px; cursor: pointer; accent-color: var(--primary);">
-                <span id="zoomVal" style="font-size:0.8rem; font-weight:700; color:var(--primary); width:40px;">100%</span>
+                <input type="range" id="zoomSlider" min="100" max="200" step="10" value="100"
+                    oninput="changeZoom(this.value)"
+                    style="width: 150px; cursor: pointer; accent-color: var(--primary);">
+                <span id="zoomVal"
+                    style="font-size:0.8rem; font-weight:700; color:var(--primary); width:40px;">100%</span>
             </div>
         </div>
     </header>
@@ -1526,38 +1720,40 @@
         <aside class="sidebar" id="viewCurriculumSidebar">
             <div class="sidebar-header">
                 <h3>Curriculum</h3>
-                <button class="btn btn-ghost" style="padding: 4px 8px; font-size: 0.75rem;" onclick="addNewModule()">+
+                <button class="btn btn-ghost" id="sidebarAddModuleBtn" style="padding: 4px 8px; font-size: 0.75rem;"
+                    onclick="addNewModule()">+
                     MODULE</button>
             </div>
             <div class="module-list" id="curriculumList"></div>
         </aside>
 
         <section class="editor-container" id="viewCurriculumContent" style="position: relative;">
-            <button onclick="toggleSidebar()" id="sidebarToggleBtn" style="position: absolute; left: 0; top: 20px; z-index: 100; border: 1px solid var(--border); border-left: none; background: #fff; padding: 12px 8px; border-radius: 0 8px 8px 0; cursor: pointer; color: var(--primary); box-shadow: 2px 0 8px rgba(0,0,0,0.05);">
+            <button onclick="toggleSidebar()" id="sidebarToggleBtn"
+                style="position: absolute; left: 0; top: 20px; z-index: 100; border: 1px solid var(--border); border-left: none; background: #fff; padding: 12px 8px; border-radius: 0 8px 8px 0; cursor: pointer; color: var(--primary); box-shadow: 2px 0 8px rgba(0,0,0,0.05);">
                 <i class="fas fa-chevron-right" id="sidebarToggleIcon"></i>
             </button>
             <div class="editor-content" id="mainEditorArea">
                 <!-- Welcome State -->
                 <div id="welcomeState">
-                    <div class="tri-line">
-                        <div class="tl-1"></div>
-                        <div class="tl-2"></div>
-                        <div class="tl-3"></div>
-                    </div>
                     <div class="course-dash-header">
                         <div style="display: flex; flex-direction: column; gap: 4px;">
-                            <span style="font-size: 0.85rem; color: var(--primary); font-weight: 800; letter-spacing: 1px;">COURSE ARCHITECT</span>
-                            <input type="text" id="dashCourseTitleInput" placeholder="Course Title..." 
-                                style="font-family: 'Outfit'; font-size: 2.2rem; font-weight: 800; color: #202124; border: none; background: transparent; width: 100%; outline: none;"
+                            <input type="text" id="dashCourseTitleInput" placeholder="Course Title..."
+                                style="font-family: 'Mulish', sans-serif; font-size: 1.35rem; font-weight: 700; color: #DE6834; border: none; background: transparent; width: 100%; outline: none;"
                                 onchange="courseData.title = this.value; saveToStorage();">
-                            
-                            <textarea id="dashCourseSummaryInput" rows="2" placeholder="Executive Summary..." 
+                            <div class="tri-line" style="margin: 2px 0 12px;">
+                                <div class="tl-1"></div>
+                                <div class="tl-2"></div>
+                                <div class="tl-3"></div>
+                            </div>
+
+                            <textarea id="dashCourseSummaryInput" rows="2" placeholder="Executive Summary..." hidden
                                 style="font-family: 'Inter'; font-size: 1rem; color: #5f6368; border: none; background: transparent; width: 100%; outline: none; resize: none; margin-top: 4px;"
                                 onchange="courseData.summary = this.value; courseData.description = this.value; saveToStorage();"></textarea>
-                            
-                            <div style="display: flex; align-items: center; gap: 12px; margin-top: 4px;">
-                                <label style="font-size: 0.85rem; font-weight: 700; color: #9aa0a6; text-transform: uppercase;">Category:</label>
-                                <select id="dashCourseCategoryInput" 
+
+                            <div hidden style="display: none; align-items: center; gap: 12px; margin-top: 4px;">
+                                <label
+                                    style="font-size: 0.85rem; font-weight: 700; color: #9aa0a6; text-transform: uppercase;">Category:</label>
+                                <select id="dashCourseCategoryInput"
                                     style="font-family: 'Inter'; font-size: 0.95rem; font-weight: 600; color: #3c4043; border: none; background: transparent; outline: none; cursor: pointer;"
                                     onchange="courseData.category = this.value; saveToStorage();">
                                     <option>Engineering & Technology</option>
@@ -1578,6 +1774,10 @@
                         </div>
                     </div>
 
+                    <div id="assignmentContentQuickAdd" style="display:none;justify-content:flex-end;margin:16px 0 0">
+                        <button class="btn btn-primary" type="button" onclick="addIntellectualContentToAssignment()"><i class="fas fa-plus"></i> Add Intellectual Content</button>
+                    </div>
+
                     <div id="modulesContainer">
                         <div id="moduleCarousel" class="module-carousel">
                             <!-- Module cards dynamically here -->
@@ -1589,7 +1789,13 @@
                                 <h3 id="selectedModName"
                                     style="font-family: 'Outfit'; font-size: 1.2rem; font-weight: 700; color: #3c4043;">
                                     Module Lessons</h3>
-                                <div style="position: relative;">
+                                <div style="display:flex; align-items:center; gap:10px;">
+                                    <button type="button" id="bulkLessonDeleteBtn" class="bulk-lesson-delete-btn"
+                                        onclick="confirmDeleteSelectedLessons()" disabled>
+                                        <i class="fas fa-trash-alt"></i>
+                                        <span id="bulkLessonDeleteLabel">Delete Selected</span>
+                                    </button>
+                                    <div style="position: relative;">
                                     <button class="btn btn-primary" onclick="toggleAddContentDropdown(event)"><i
                                             class="fas fa-plus"></i> Add Intellectual Content</button>
                                     <div id="addContentDropdown" class="content-dropdown">
@@ -1599,12 +1805,34 @@
                                                 class="fas fa-laptop-code"></i> Interactive Tutorial</div>
                                         <div class="dropdown-item" onclick="startNewLessonWithType('reading')"><i
                                                 class="fas fa-book-open"></i> Deep Dive Article</div>
-                                        <div class="dropdown-item" onclick="startNewLessonWithType('coding')"><img
-                                                src="https://course.testpad.chitkara.edu.in/icons/playground.svg"
-                                                style="filter: grayscale(1);"> Coding Challenge</div>
-                                        <div class="dropdown-item" onclick="startNewLessonWithType('mcq')"><img
-                                                src="https://course.testpad.chitkara.edu.in/icons/quiz.svg"
-                                                style="filter: grayscale(1);"> Multiple Choice</div>
+                                        <div class="dropdown-item"
+                                            style="display: flex; align-items: center; justify-content: space-between; padding-right: 10px;"
+                                            onclick="startNewLessonWithType('coding')">
+                                            <div style="display: flex; align-items: center; gap: 10px;">
+                                                <img src="https://course.testpad.chitkara.edu.in/icons/playground.svg"
+                                                    style="filter: grayscale(1);">
+                                                <span>Coding Challenge</span>
+                                            </div>
+                                            <div class="mcq-row-dots"
+                                                onclick="event.stopPropagation(); toggleThreeDotsMenu(event, this);"
+                                                title="Excel Uploads & Advanced Code Matrix (Code-2)">
+                                                <i class="fas fa-ellipsis-v"></i>
+                                            </div>
+                                        </div>
+                                        <div class="dropdown-item"
+                                            style="display: flex; align-items: center; justify-content: space-between; padding-right: 10px;"
+                                            onclick="startNewLessonWithType('mcq')">
+                                            <div style="display: flex; align-items: center; gap: 10px;">
+                                                <img src="https://course.testpad.chitkara.edu.in/icons/quiz.svg"
+                                                    style="filter: grayscale(1);">
+                                                <span>Multiple Choice</span>
+                                            </div>
+                                            <div class="mcq-row-dots"
+                                                onclick="event.stopPropagation(); toggleThreeDotsMenu(event, this);"
+                                                title="Excel Uploads (Long MCQ, Code, MCQ Excel, Pool)">
+                                                <i class="fas fa-ellipsis-v"></i>
+                                            </div>
+                                        </div>
                                         <div class="dropdown-item" onclick="startNewLessonWithType('drawing')"><i
                                                 class="fas fa-paint-brush"></i> Drawing Board</div>
                                         <div class="dropdown-item" onclick="startNewLessonWithType('assertion')"><i
@@ -1627,12 +1855,8 @@
                         </div>
 
                         <div id="dashEmptyState"
-                            style="text-align: center; padding: 100px 40px; background: rgba(255,255,255,0.5); border-radius: 20px; border: 1px dashed #eee;">
-                            <img src="https://course.testpad.chitkara.edu.in/icons/course.svg"
-                                style="width: 80px; opacity: 0.2; margin-bottom: 20px;">
-                            <h2 style="font-family: 'Outfit'; color: #bdc1c6;">Select a module to architect</h2>
-                            <p style="color: #ccc; font-size: 0.9rem; margin-top: 8px;">Click on a module card above to
-                                manage lessons and assessments.</p>
+                            style="text-align: center; padding: 100px 40px;">
+                            <h2 style="margin:0;color:#DE6834;font-family:'Mulish',sans-serif;font-size:1.2rem;font-weight:700;">No module selected</h2>
                         </div>
                     </div>
 
@@ -1735,13 +1959,25 @@
 
                     <div class="field-group">
                         <label class="field-label">Lesson Header</label>
-                        <input type="text" class="premium-input" id="lTitle" placeholder="Enter lesson title..." oninput="updateLessonTypeTitle()">
+                        <div style="display: flex; align-items: center; gap: 8px; position: relative;">
+                            <input type="text" class="premium-input" id="lTitle" placeholder="Enter lesson title..."
+                                oninput="updateLessonTypeTitle()" style="flex: 1;">
+                            <div style="position: relative;">
+                                <button type="button" id="threeDotsBtn" onclick="toggleThreeDotsMenu(event, this)"
+                                    style="background:rgba(217, 108, 51, 0.1); border:none; border-radius:8px; color:var(--primary); font-size:1.2rem; cursor:pointer; width: 44px; height: 46px; display:flex; align-items:center; justify-content:center; font-weight:bold; transition: all 0.2s;"
+                                    title="More options (Upload Long MCQ, Code Excel, MCQ Excel, Pool)"><i
+                                        class="fas fa-ellipsis-v" style="font-size: 1.1rem;"></i></button>
+                            </div>
+                        </div>
                     </div>
 
                     <div id="typeSelector" style="display: none;"></div>
                     <div id="formContainer" style="margin-top: 40px;"></div>
-                    <div id="saveBtnContainer" style="margin-top: 40px; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 24px; display: flex; justify-content: flex-end;">
-                        <button class="btn btn-primary" style="padding: 14px 32px; font-size: 1.15rem; font-weight: 700; border-radius: 12px; box-shadow: 0 4px 12px rgba(222, 91, 43, 0.25);" onclick="saveCurrentLesson()">
+                    <div id="saveBtnContainer"
+                        style="margin-top: 40px; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 24px; display: flex; justify-content: flex-end;">
+                        <button class="btn btn-primary"
+                            style="padding: 14px 32px; font-size: 1.15rem; font-weight: 700; border-radius: 12px; box-shadow: 0 4px 12px rgba(222, 91, 43, 0.25);"
+                            onclick="saveCurrentLesson()">
                             <i class="fas fa-check"></i> SAVE QUESTION
                         </button>
                     </div>
@@ -1830,13 +2066,261 @@
                 <button id="modalCancelBtn" class="btn btn-ghost" onclick="closeModal()">Cancel</button>
             </div>
         </div>
+    
+    <!-- Custom Modal Overlay (Matching Exam Creator) -->
+    <div class="custom-modal-overlay" id="customModalOverlay">
+        <div class="custom-modal" style="position: relative;">
+            <button id="customModalCloseBtn"
+                style="position:absolute; top:16px; right:16px; background:transparent; border:none; font-size:1.6rem; color:#888; cursor:pointer; line-height:1; transition:color 0.2s;"
+                onmouseover="this.style.color='#DE6834'" onmouseout="this.style.color='#888'">&times;</button>
+            <h3 id="customModalTitle" style="margin-top:0; font-family:'Outfit'; font-size: 1.35rem; font-weight: 700; color: #1e293b;">Modal Title</h3>
+            <p id="customModalDesc" style="color:var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.95rem; line-height: 1.5;">Description goes here.</p>
+            <div id="customModalContent"></div>
+            <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:24px;">
+                <button class="btn btn-ghost" id="customModalCancel" style="padding:8px 18px; font-weight:600;">Cancel</button>
+                <button class="btn btn-run" id="customModalConfirm" style="padding:8px 22px; font-weight:700;">Confirm</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <div id="toast-container"></div>
+
+    <!-- ==================== MODULE BULK TOOLS (double-click a module) ==================== -->
+    <style>
+        #moduleToolsOverlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(30, 20, 14, 0.45);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 99990;
+            padding: 20px;
+            animation: mtFade 0.22s ease-out;
+        }
+
+        #moduleToolsOverlay.open { display: flex; }
+
+        @keyframes mtFade { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes mtPop { from { transform: scale(0.94) translateY(14px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+
+        .mt-card {
+            width: min(620px, 94vw);
+            max-height: 88vh;
+            overflow-y: auto;
+            background: #ffffff;
+            border: 1.5px solid #E6BCA5;
+            border-radius: 14px;
+            box-shadow: 0 30px 60px -18px rgba(60, 30, 10, 0.35);
+            animation: mtPop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+            font-family: 'Mulish', 'Hind', sans-serif;
+            scrollbar-width: thin;
+            scrollbar-color: #E6BCA5 transparent;
+        }
+
+        .mt-card::-webkit-scrollbar { width: 6px; }
+        .mt-card::-webkit-scrollbar-thumb { background: #E6BCA5; border-radius: 999px; }
+        .mt-card::-webkit-scrollbar-track { background: transparent; }
+
+        .mt-head {
+            padding: 22px 28px 16px 28px;
+            border-bottom: 1px solid #f4e8df;
+            background: linear-gradient(135deg, #FFF8F3 0%, #ffffff 60%);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .mt-tag {
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 1.6px;
+            color: #DE6834;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .mt-title {
+            margin: 0;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #241a12;
+            letter-spacing: -0.2px;
+        }
+
+        .mt-module-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            padding: 6px 14px;
+            background: #FFEEE5;
+            border: 1.5px solid #E6BCA5;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #b4471f;
+            max-width: 100%;
+        }
+
+        .mt-module-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+        .mt-close {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1.5px solid #e8d8cc;
+            background: #ffffff;
+            color: #8a7a6d;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+
+        .mt-close:hover { background: #fee2e2; color: #ef4444; border-color: #fca5a5; }
+
+        .mt-body { padding: 18px 28px 8px 28px; display: flex; flex-direction: column; gap: 12px; }
+
+        .mt-tool {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            width: 100%;
+            text-align: left;
+            padding: 16px 18px;
+            background: #ffffff;
+            border: 1.5px solid #ece2d9;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+            font-family: inherit;
+        }
+
+        .mt-tool:hover {
+            transform: translateY(-2px);
+            border-color: var(--mt-hue);
+            box-shadow: 0 10px 24px -12px var(--mt-hue);
+        }
+
+        .mt-tool:active { transform: translateY(0); }
+
+        .mt-tool-icon {
+            flex-shrink: 0;
+            width: 46px;
+            height: 46px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            color: #ffffff;
+            background: linear-gradient(140deg, var(--mt-hue), var(--mt-hue-deep));
+            box-shadow: 0 6px 14px -6px var(--mt-hue);
+        }
+
+        .mt-tool-name {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #241a12;
+            margin-bottom: 3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mt-tool-badge {
+            font-size: 0.6rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--mt-soft);
+            color: var(--mt-hue-deep);
+            text-transform: uppercase;
+        }
+
+        .mt-tool-desc { font-size: 0.8rem; color: #7d6f63; line-height: 1.45; font-weight: 600; }
+
+        .mt-tool-arrow { margin-left: auto; flex-shrink: 0; color: var(--mt-hue); font-size: 0.95rem; transition: transform 0.16s; }
+        .mt-tool:hover .mt-tool-arrow { transform: translateX(4px); }
+
+        .mt-foot {
+            padding: 14px 28px 20px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.75rem;
+            color: #9b8b7d;
+            font-weight: 700;
+        }
+
+        .mt-foot kbd {
+            background: #f6efe8;
+            border: 1px solid #e8d8cc;
+            border-radius: 5px;
+            padding: 1px 6px;
+            font-family: inherit;
+            font-size: 0.7rem;
+        }
+
+        @media (max-width: 560px) {
+            .mt-head, .mt-body, .mt-foot { padding-left: 18px; padding-right: 18px; }
+            .mt-tool { gap: 12px; padding: 14px; }
+            .mt-tool-desc { font-size: 0.74rem; }
+        }
+    </style>
+    <div id="moduleToolsOverlay" onclick="if(event.target === this) closeModuleTools()">
+        <div class="mt-card" role="dialog" aria-modal="true" aria-labelledby="mtTitle">
+            <div class="mt-head">
+                <div style="min-width:0;">
+                    <div class="mt-tag">Bulk Import Suite</div>
+                    <h3 class="mt-title" id="mtTitle">Module Tools</h3>
+                    <div class="mt-module-chip"><i class="fas fa-folder-open"></i><span id="mtModuleName">Module</span></div>
+                </div>
+                <button type="button" class="mt-close" onclick="closeModuleTools()" title="Close (Esc)">✕</button>
+            </div>
+            <div class="mt-body">
+                <button type="button" class="mt-tool" style="--mt-hue:#DE5B2B; --mt-hue-deep:#b8441c; --mt-soft:#FFF1E7;" onclick="launchModuleTool('code2')">
+                    <div class="mt-tool-icon"><i class="fas fa-table"></i></div>
+                    <div style="min-width:0;">
+                        <div class="mt-tool-name">Advanced Code Matrix-2 <span class="mt-tool-badge">Coding</span></div>
+                        <div class="mt-tool-desc">Spreadsheet-style coding challenge matrix with Ace editors, sample &amp; hidden test cases and multi-language stubs.</div>
+                    </div>
+                    <i class="fas fa-arrow-right mt-tool-arrow"></i>
+                </button>
+                <button type="button" class="mt-tool" style="--mt-hue:#10a37f; --mt-hue-deep:#0b7a5e; --mt-soft:#e6f7f1;" onclick="launchModuleTool('longmcq')">
+                    <div class="mt-tool-icon"><i class="fas fa-file-code"></i></div>
+                    <div style="min-width:0;">
+                        <div class="mt-tool-name">Long MCQ Architect <span class="mt-tool-badge">Long MCQ</span></div>
+                        <div class="mt-tool-desc">Passage &amp; code-snippet based long MCQs with multi-line statements, options and per-language code blocks.</div>
+                    </div>
+                    <i class="fas fa-arrow-right mt-tool-arrow"></i>
+                </button>
+                <button type="button" class="mt-tool" style="--mt-hue:#d63384; --mt-hue-deep:#a61e66; --mt-soft:#fff0f6;" onclick="launchModuleTool('mcq')">
+                    <div class="mt-tool-icon"><i class="fas fa-check-double"></i></div>
+                    <div style="min-width:0;">
+                        <div class="mt-tool-name">MCQ Module Matrix <span class="mt-tool-badge">MCQ</span></div>
+                        <div class="mt-tool-desc">Classic four-option MCQ bulk grid with answers &amp; validation, embedded straight into this module.</div>
+                    </div>
+                    <i class="fas fa-arrow-right mt-tool-arrow"></i>
+                </button>
+            </div>
+            <div class="mt-foot">
+                <span><i class="fas fa-bullseye"></i> New rows will target this module by default.</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
     </div>
 
     <div id="toast-container"></div>
-
-    <div id="toast-container"></div>
     <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
-    <script src="../js/db.js"></script>
     <script src="../js/video-db.js"></script>
     <script src="../js/auth.js"></script>
     <script>
@@ -2034,6 +2518,13 @@
             document.getElementById('attemptsView').style.display = 'none';
             document.getElementById('digitalLibraryView').style.display = 'none';
 
+            const addBtn = document.getElementById('sidebarAddModuleBtn');
+            if (addBtn) addBtn.innerText = tab === 'assignments' ? '+ ASSIGNMENT' : '+ MODULE';
+            const assignmentQuickAdd = document.getElementById('assignmentContentQuickAdd');
+            if (assignmentQuickAdd) assignmentQuickAdd.style.display = tab === 'assignments' ? 'flex' : 'none';
+            const curTitle = document.querySelector('#viewCurriculumSidebar h3');
+            if (curTitle) curTitle.innerText = tab === 'assignments' ? 'Assignments' : 'Curriculum';
+
             if (tab === 'attempts') {
                 document.getElementById('attemptsView').style.display = 'block';
                 renderAttempts();
@@ -2051,8 +2542,70 @@
         let quillEditor = null;
         let inlineAceEditors = {};
         let editingId = null;
+        let selectedLessonIndexes = new Set();
+
+
+        function saveToStorage() {
+            syncCourseState();
+        }
+
+        function syncCourseState() {
+            const titleEl = document.getElementById('dashCourseTitleInput');
+            const sumEl = document.getElementById('dashCourseSummaryInput');
+            const catEl = document.getElementById('dashCourseCategoryInput');
+            if (titleEl && titleEl.value !== undefined) courseData.title = titleEl.value;
+            if (sumEl && sumEl.value !== undefined) {
+                courseData.summary = sumEl.value;
+                courseData.description = sumEl.value;
+            }
+            if (catEl && catEl.value !== undefined) courseData.category = catEl.value;
+            saveToLocal();
+        }
+
+        function autoSaveCourse() {
+            if (!courseData) return;
+            const hasData = (courseData.title && courseData.title.trim() !== '' && courseData.title !== 'Untitled Course') ||
+                (courseData.summary && courseData.summary.trim() !== '') ||
+                (courseData.modules && courseData.modules.some(m => (m.lessons && m.lessons.length > 0) || (m.title && m.title !== 'Introduction'))) ||
+                (courseData.assignments && courseData.assignments.some(a => (a.lessons && a.lessons.length > 0) || a.title));
+            if (!hasData) return;
+            syncCourseState();
+        }
 
         window.onload = () => {
+            document.addEventListener('keydown', (event) => {
+                if (event.key !== 'Delete' && event.key !== 'Enter') return;
+                if (event.target && (
+                    event.target.tagName === 'INPUT' ||
+                    event.target.tagName === 'TEXTAREA' ||
+                    event.target.isContentEditable
+                )) return;
+                if (selectedLessonIndexes.size > 0) {
+                    event.preventDefault();
+                    confirmDeleteSelectedLessons();
+                }
+            });
+
+            // Setup continuous auto-sync on title / summary typing
+            const titleInput = document.getElementById('dashCourseTitleInput');
+            const summaryInput = document.getElementById('dashCourseSummaryInput');
+            const catInput = document.getElementById('dashCourseCategoryInput');
+            if (titleInput) {
+                titleInput.addEventListener('input', () => { courseData.title = titleInput.value; saveToLocal(); });
+            }
+            if (summaryInput) {
+                summaryInput.addEventListener('input', () => { courseData.summary = summaryInput.value; courseData.description = summaryInput.value; saveToLocal(); });
+            }
+            if (catInput) {
+                catInput.addEventListener('change', () => { courseData.category = catInput.value; saveToLocal(); });
+            }
+
+            // Periodic auto-save every 5 seconds & on tab switch / window unload
+            setInterval(autoSaveCourse, 5000);
+            window.addEventListener('beforeunload', () => {
+                autoSaveCourse();
+            });
+
             const urlParams = new URLSearchParams(window.location.search);
             const courseId = urlParams.get('id');
 
@@ -2069,9 +2622,18 @@
             const saved = localStorage.getItem('current_editing_course');
             if (saved) {
                 try {
-                    courseData = JSON.parse(saved);
-                    editingId = courseData.id || null;
-                    renderCurriculum();
+                    const recovered = JSON.parse(saved);
+                    showCustomModal({
+                        title: 'Draft Recovery',
+                        desc: 'We found an in-progress architectural draft. Would you like to continue building it?',
+                        confirmText: 'Restore Draft',
+                        onConfirm: () => {
+                            courseData = recovered;
+                            editingId = courseData.id || null;
+                            renderCurriculum();
+                            showToast('Draft restored successfully');
+                        }
+                    });
                 } catch (e) {
                     console.error("Error parsing saved course", e);
                     localStorage.removeItem('current_editing_course');
@@ -2080,6 +2642,7 @@
             } else {
                 loadDefaultCourse();
             }
+            setTimeout(() => showToast('Tip: double-click any module to open bulk import tools', 'info'), 1200);
         };
 
         function loadDefaultCourse() {
@@ -2116,7 +2679,7 @@
                 card.className = `module-card ${currentModuleIndex === mIdx ? 'active' : ''}`;
                 card.dataset.idx = mIdx;
                 card.innerHTML = `
-                    <div class="module-head" onclick="selectModule(${mIdx})">
+                    <div class="module-head" onclick="selectModule(${mIdx})" title="Double-click: bulk import tools (Code Matrix-2 / Long MCQ / MCQ)">
                         <div class="module-info">
                             <div class="module-index">${mIdx + 1}</div>
                             <span class="module-title">${mod.title}</span>
@@ -2136,22 +2699,24 @@
                 dashCard.className = `dash-mod-card ${currentModuleIndex === mIdx ? 'active' : ''}`;
                 dashCard.dataset.idx = mIdx;
                 dashCard.onclick = () => selectModule(mIdx);
+                dashCard.title = 'Double-click: bulk import tools (Code Matrix-2 / Long MCQ / MCQ)';
 
-                const artCount = (mod.lessons || []).filter(l => l.type === 'reading' || l.type === 'video').length;
-                const qCount = (mod.lessons || []).filter(l => !['reading', 'video'].includes(l.type)).length;
+                const docsCount = (mod.lessons || []).filter(lesson => lesson.type !== 'mcq').length;
+                const quizCount = (mod.lessons || []).filter(lesson => lesson.type === 'mcq').length;
+                const noteImg = currentModuleIndex === mIdx ? '../TESTPAD_WEBSITE__files/icons8-note-52(2).png' : '../TESTPAD_WEBSITE__files/icons8-note-52.png';
+                const questionImg = currentModuleIndex === mIdx ? '../TESTPAD_WEBSITE__files/icons8-questions-48(1).png' : '../TESTPAD_WEBSITE__files/icons8-questions-48.png';
 
                 dashCard.innerHTML = `
                     <div class="dash-card-header">
                         <div class="mod-dash-idx">${mIdx + 1}</div>
                         <div class="dash-card-actions">
-                            <div class="mod-dash-stat">DONE</div>
-                            <i class="fas fa-ellipsis-v dot-menu-icon"></i>
+                            <div class="mod-dash-stat">${currentActiveTab === 'assignments' ? 'ASSIGNMENT' : 'MODULE'}</div>
                         </div>
                     </div>
                     <span class="mod-dash-title">${mod.title}</span>
                     <div class="mod-dash-counts">
-                        <div style="display:flex; align-items:center; gap:6px;"><i class="far fa-file-alt"></i> ${artCount}</div>
-                        <div style="display:flex; align-items:center; gap:6px;"><i class="far fa-question-circle"></i> ${qCount}</div>
+                        <div class="details-item" title="tutorials/notes"><img src="${noteImg}" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'" alt="notes"><i class="far fa-file-alt" style="display:none"></i><p style="margin:0">${docsCount}</p></div>
+                        <div class="details-item" title="questions/quizzes"><img src="${questionImg}" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'" alt="questions"><i class="far fa-question-circle" style="display:none"></i><p style="margin:0">${quizCount}</p></div>
                     </div>
                 `;
                 carousel.appendChild(dashCard);
@@ -2164,8 +2729,20 @@
                 const mod = getActiveModules()[currentModuleIndex];
                 document.getElementById('selectedModName').innerText = mod.title;
 
-                lessonList.innerHTML = mod.lessons.map((less, lIdx) => `
+                lessonList.innerHTML = `
+                    <div class="dash-lesson-item" style="background:#fafafa;padding-top:12px;padding-bottom:12px;" onclick="event.stopPropagation()">
+                        <input type="checkbox" class="lesson-select-all-checkbox" onchange="toggleAllLessonSelection(this.checked)" aria-label="Select all lessons">
+                        <span></span>
+                        <span></span>
+                        <span style="font-size:.78rem;font-weight:800;text-transform:uppercase;color:#8a8a8a;">Select lesson</span>
+                        <span></span>
+                    </div>
+                ` + mod.lessons.map((less, lIdx) => `
                     <div class="dash-lesson-item" onclick="editLesson(${currentModuleIndex}, ${lIdx})">
+                        <input type="checkbox" class="lesson-select-checkbox" value="${lIdx}"
+                            ${selectedLessonIndexes.has(lIdx) ? 'checked' : ''}
+                            onclick="event.stopPropagation()" onchange="toggleLessonSelection(${lIdx}, this.checked)"
+                            aria-label="Select ${typeof escapeHtml === 'function' ? escapeHtml(less.title) : String(less.title || '').replace(/[&<>"']/g, '')}">
                         <span class="dl-idx">${lIdx + 1}</span>
                         <span class="dl-type">${less.type}</span>
                         <span class="dl-title">${less.title}</span>
@@ -2178,7 +2755,9 @@
 
                 if (mod.lessons.length === 0) {
                     lessonList.innerHTML = `<div style="padding:40px; text-align:center; color:#ccc; font-style:italic;">No lessons architecture yet. Start by adding intellectual content.</div>`;
+                    selectedLessonIndexes.clear();
                 }
+                setTimeout(updateBulkLessonDeleteButton, 0);
             } else {
                 document.getElementById('moduleDetailedView').style.display = 'none';
                 document.getElementById('dashEmptyState').style.display = 'block';
@@ -2187,9 +2766,55 @@
 
         function selectModule(idx) {
             currentModuleIndex = idx;
+            selectedLessonIndexes.clear();
             document.getElementById('welcomeState').style.display = 'block';
             document.getElementById('lessonEditor').style.display = 'none';
             renderCurriculum();
+        }
+
+        function toggleLessonSelection(lIdx, checked) {
+            if (checked) selectedLessonIndexes.add(lIdx);
+            else selectedLessonIndexes.delete(lIdx);
+            updateBulkLessonDeleteButton();
+        }
+
+        function toggleAllLessonSelection(checked) {
+            selectedLessonIndexes.clear();
+            if (checked) {
+                const mod = getActiveModules()[currentModuleIndex];
+                (mod?.lessons || []).forEach((_, lIdx) => selectedLessonIndexes.add(lIdx));
+            }
+            renderCurriculum();
+        }
+
+        function updateBulkLessonDeleteButton() {
+            const button = document.getElementById('bulkLessonDeleteBtn');
+            const label = document.getElementById('bulkLessonDeleteLabel');
+            const count = selectedLessonIndexes.size;
+            if (button) button.disabled = count === 0;
+            if (label) label.textContent = count ? `Delete Selected (${count})` : 'Delete Selected';
+        }
+
+        function confirmDeleteSelectedLessons() {
+            if (!selectedLessonIndexes.size) return;
+            const mod = getActiveModules()[currentModuleIndex];
+            if (!mod) return;
+            const count = selectedLessonIndexes.size;
+            showModal({
+                title: 'Confirm Deletion',
+                desc: `Are you sure you want to delete ${count} selected lesson${count === 1 ? '' : 's'}?`,
+                body: '',
+                confirmText: 'Delete',
+                onConfirm: () => {
+                    mod.lessons = mod.lessons.filter((_, lIdx) => !selectedLessonIndexes.has(lIdx));
+                    selectedLessonIndexes.clear();
+                    saveToLocal();
+                    renderCurriculum();
+                    updateBulkLessonDeleteButton();
+                    showToast(`${count} lesson${count === 1 ? '' : 's'} deleted`);
+                    closeModal();
+                }
+            });
         }
 
         function confirmDeleteModule(mIdx) {
@@ -2250,10 +2875,37 @@
         }
 
         function addNewModule() {
-            showPrompt("New Module", "Enter module title:", "e.g. Fundamentals", (t) => {
+            const isAssign = currentActiveTab === 'assignments';
+            showPrompt(isAssign ? "New Assignment Module" : "New Module", isAssign ? "Enter assignment section/module title:" : "Enter module title:", isAssign ? "e.g. Assignment 1 - Arrays & Strings" : "e.g. Fundamentals", (t) => {
                 getActiveModules().push({ title: t, lessons: [] });
                 renderCurriculum();
                 saveToLocal();
+                showToast(isAssign ? "Assignment module created" : "Module created");
+            });
+        }
+
+        function addNewAssignment() {
+            addNewModule();
+        }
+
+        function addIntellectualContentToAssignment() {
+            if (currentActiveTab !== 'assignments') return;
+            const assignments = getActiveModules();
+            const openContentMenu = () => {
+                if (currentModuleIndex < 0 || currentModuleIndex >= assignments.length) currentModuleIndex = 0;
+                renderCurriculum();
+                document.getElementById('addContentDropdown')?.classList.add('show');
+            };
+            if (assignments.length) {
+                openContentMenu();
+                return;
+            }
+            showPrompt('New Assignment Module', 'Enter assignment section/module title:', 'e.g. Assignment 1 - Arrays & Strings', (title) => {
+                assignments.push({ title, lessons: [] });
+                currentModuleIndex = assignments.length - 1;
+                renderCurriculum();
+                saveToLocal();
+                document.getElementById('addContentDropdown')?.classList.add('show');
             });
         }
 
@@ -2502,13 +3154,28 @@
         let inlineMonacoEditors = {};
         let activeQuills = {};
 
+        // Load HTML through Quill's clipboard pipeline so rich synced markup
+        // (headings, pre blocks, lists from bulk imports) never corrupts the editor.
+        function setQuillContent(id, html) {
+            const ed = activeQuills[id];
+            if (!ed) return false;
+            const content = html || '';
+            try {
+                if (content.trim()) ed.setContents(ed.clipboard.convert(content), 'silent');
+                else ed.setText('', 'silent');
+            } catch (e) {
+                ed.root.innerHTML = content;
+            }
+            return true;
+        }
+
         function initQuill(id, content = '') {
             const el = document.getElementById(id);
             if (!el) return;
 
             // If already exists, just update content and return
             if (activeQuills[id]) {
-                if (content) activeQuills[id].root.innerHTML = content;
+                if (content) setQuillContent(id, content);
                 return activeQuills[id];
             }
 
@@ -2526,8 +3193,8 @@
                 }
             });
 
-            if (content) editor.root.innerHTML = content;
             activeQuills[id] = editor;
+            if (content) setQuillContent(id, content);
 
             // Fix: Ensure the editor is focusable and interactive
             editor.root.setAttribute('spellcheck', 'false');
@@ -2673,7 +3340,7 @@
             const el = document.getElementById(id);
             if (!el) return;
             if (activeQuills[id]) {
-                if (content) activeQuills[id].root.innerHTML = content;
+                if (content) setQuillContent(id, content);
                 return activeQuills[id];
             }
 
@@ -2720,8 +3387,8 @@
                 }
             });
 
-            if (content) editor.root.innerHTML = content;
             activeQuills[id] = editor;
+            if (content) setQuillContent(id, content);
             editor.root.setAttribute('spellcheck', 'false');
             editor.on('selection-change', (range) => {
                 if (range) el.style.borderColor = 'var(--primary)';
@@ -3598,6 +4265,7 @@
                                 </div>
                                 <button class="btn btn-ghost" style="width:100%; border:1px dashed #10a37f; color:#10a37f; margin-top:12px;" onclick="document.getElementById('excelUploadCode').click()"><i class="fas fa-file-excel"></i> Bulk Upload Coding Tests (Excel)</button>
                                 <button class="btn btn-ghost" style="width:100%; border:1px dashed #D96C33; color:#D96C33; margin-top:12px;" onclick="location.href='./exceluploadmodule.html'"><i class="fas fa-external-link-alt"></i> Upload Bulk Questions via Portal Page</button>
+                                <button class="btn btn-ghost" style="width:100%; border:1px dashed #d63384; color:#d63384; margin-top:8px;" onclick="saveToLocal(); location.href='./courseCode-2.html'"><i class="fas fa-table"></i> Upload Advanced Coding Tests via Code-2 Matrix</button>
                                 <input type="file" id="excelUploadCode" accept=".csv, .xlsx" style="display:none;" onchange="handleExcelUpload(event, 'coding')">
                             </div>
                         </div>
@@ -3644,7 +4312,13 @@
                 addDiagOpt(); addDiagOpt();
             } else if (type === 'mcq') {
                 container.innerHTML = `
-                    <div style="display:flex; justify-content:flex-end; margin-bottom:12px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; background: rgba(222, 104, 52, 0.05); padding: 8px 14px; border-radius: 8px; border: 1px solid rgba(222, 104, 52, 0.15);">
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <span style="font-size:0.8rem; font-weight:800; color:var(--primary); text-transform:uppercase; letter-spacing:0.5px;"><i class="fas fa-list-ul"></i> MCQ Options</span>
+                            <button type="button" onclick="toggleThreeDotsMenu(event, this)" class="btn btn-ghost" style="padding: 4px 10px; font-size: 0.78rem; font-weight: 700; color: var(--primary); border: 1px solid var(--primary); border-radius: 6px; display: flex; align-items: center; gap: 6px; background: #fff; cursor: pointer;">
+                                <i class="fas fa-ellipsis-v"></i> Bulk Upload Options
+                            </button>
+                        </div>
                         <label style="display:flex; align-items:center; gap:8px; font-size:0.8rem; font-weight:700; color:var(--primary); cursor:pointer;">
                             <input type="checkbox" id="retainMcqSettings" onchange="persistentMcqData.retain = this.checked"> Retain Title & Settings
                         </label>
@@ -3659,8 +4333,28 @@
                         <button class="btn btn-primary" style="flex:1;" onclick="autofillMcq()">Autofill (1, 2, 3, 4)</button>
                         <button class="btn btn-primary" style="flex:1;" onclick="autofillMcqAlpha()">Autofill (A, B, C, D)</button>
                     </div>
-                    <button class="btn btn-ghost" style="width:100%; border:1px dashed #10a37f; color:#10a37f; margin-top:12px;" onclick="document.getElementById('excelUploadMcq').click()"><i class="fas fa-file-excel"></i> Bulk Upload MCQs (Excel)</button>
-                    <button class="btn btn-ghost" style="width:100%; border:1px dashed #D96C33; color:#D96C33; margin-top:12px;" onclick="location.href='./exceluploadmodule.html'"><i class="fas fa-external-link-alt"></i> Upload Bulk MCQ via Portal Page</button>
+
+                    <!-- Quick Bulk Upload Action Cards Synchronized to Course -->
+                    <div style="margin-top: 18px; padding-top: 14px; border-top: 1px dashed #e2e8f0;">
+                        <div style="font-size: 0.75rem; font-weight: 800; color: #718096; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 0.5px; display: flex; justify-content: space-between; align-items: center;">
+                            <span><i class="fas fa-file-excel" style="color: #107c41;"></i> Course Bulk Upload Matrix</span>
+                            <span style="font-size: 0.7rem; color: #10a37f; font-weight: 700; cursor: pointer;" onclick="openPoolImporterForCurrentModule()"><i class="fas fa-database"></i> Import From Pool</span>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px;">
+                            <button type="button" class="btn btn-ghost" style="border: 1px dashed #DE6834; color: #DE6834; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 0.8rem; background: #fff;" onclick="window.location.href='courseLongMCQcreator.html';">
+                                <i class="fas fa-align-left"></i> Upload Long MCQ
+                            </button>
+                            <button type="button" class="btn btn-ghost" style="border: 1px dashed #2563eb; color: #2563eb; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 0.8rem; background: #fff;" onclick="window.location.href='courseCode.html';">
+                                <i class="fas fa-code"></i> Upload Code Excel
+                            </button>
+                            <button type="button" class="btn btn-ghost" style="border: 1px dashed #7c3aed; color: #7c3aed; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 0.8rem; background: #fff;" onclick="saveToLocal(); window.location.href='courseCode-2.html';">
+                                <i class="fas fa-table"></i> Code Matrix (Code-2)
+                            </button>
+                            <button type="button" class="btn btn-ghost" style="border: 1px dashed #107c41; color: #107c41; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 0.8rem; background: #fff;" onclick="window.location.href='exceluploadmodule.html';">
+                                <i class="fas fa-file-excel"></i> Upload MCQ Excel
+                            </button>
+                        </div>
+                    </div>
                     <input type="file" id="excelUploadMcq" accept=".csv, .xlsx" style="display:none;" onchange="handleExcelUpload(event, 'mcq')">
                 `;
                 setTimeout(() => {
@@ -3754,7 +4448,7 @@
             });
         }
 
-        document.addEventListener('keydown', function(e) {
+        document.addEventListener('keydown', function (e) {
             if (typeof currentLessonType !== 'undefined' && currentLessonType === 'mcq' && document.getElementById('lessonEditor').style.display !== 'none') {
                 if (['1', '2', '3', '4', '5', '6'].includes(e.key)) {
                     const active = document.activeElement;
@@ -3992,19 +4686,21 @@
             addTestCaseRow(lastInput, lastOutput, isSample);
         }
 
-        function addTestCaseRow(input = '', output = '', isSample = false) {
+        function addTestCaseRow(input = '', output = '', isSample = false, marks = 0) {
             const container = document.getElementById('testCasesContainer');
+            const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
             const div = document.createElement('div');
             div.className = 'test-case-card';
+            div.dataset.marks = marks || 0;
             div.innerHTML = `
                 <span class="remove-case" onclick="this.parentElement.remove()">&times;</span>
                 <div class="test-case-input-group">
                     <label class="field-label" style="color:#666;">${isSample ? 'SAMPLE' : 'HIDDEN'} INPUT</label>
-                    <textarea class="standard-input t-input" style="font-family:'JetBrains Mono'; height:80px;">${input}</textarea>
+                    <textarea class="standard-input t-input" style="font-family:'JetBrains Mono'; height:80px;">${esc(input)}</textarea>
                 </div>
                 <div class="test-case-input-group">
                     <label class="field-label" style="color:#666;">EXPECTED OUTPUT</label>
-                    <textarea class="standard-input t-output" style="font-family:'JetBrains Mono'; height:80px;">${output}</textarea>
+                    <textarea class="standard-input t-output" style="font-family:'JetBrains Mono'; height:80px;">${esc(output)}</textarea>
                 </div>
                 <div style="display:flex; justify-content:space-between; align-items:center;">
                     <label style="display:flex; align-items:center; gap:8px; font-size:0.8rem; cursor:pointer;">
@@ -4077,7 +4773,7 @@
             const setContent = (id, content) => {
                 const wait = setInterval(() => {
                     if (activeQuills[id]) {
-                        activeQuills[id].root.innerHTML = content;
+                        setQuillContent(id, content);
                         clearInterval(wait);
                     }
                 }, 50);
@@ -4092,12 +4788,20 @@
             } else if (less.type === 'tutorial') {
                 setContent('q-tutorial', less.data.content || '');
             } else if (less.type === 'coding') {
-                setContent('q-code', less.data.description || '');
-                const checks = document.querySelectorAll('#langSelectorGrid input');
-                checks.forEach(c => c.checked = less.data.languages?.includes(c.value));
-                updateLanguages(less.data.code);
-                document.getElementById('testCasesContainer').innerHTML = '';
-                (less.data.testCases || []).forEach(tc => addTestCaseRow(tc.input, tc.output, tc.isSample));
+                setContent('q-code', less.data.description || less.data.problemStatement || less.data.problem || less.data.content || '');
+                // The builder's language grid / ace editors are created ~50ms after
+                // initLessonType, so synced languages, code and tests load after that.
+                setTimeout(() => {
+                    const wanted = (less.data.languages || []).map(x => String(x).toLowerCase());
+                    const checks = document.querySelectorAll('#langSelectorGrid input');
+                    checks.forEach(c => c.checked = wanted.includes(c.value));
+                    updateLanguages(less.data.code || null);
+                    const tcBox = document.getElementById('testCasesContainer');
+                    if (tcBox) {
+                        tcBox.innerHTML = '';
+                        (less.data.testCases || []).forEach(tc => addTestCaseRow(tc.input, tc.output, tc.isSample, tc.marks));
+                    }
+                }, 90);
             } else if (less.type === 'assertion') {
                 setContent('q-assertion', less.data.assertion || '');
                 setContent('q-reason', less.data.reason || '');
@@ -4199,7 +4903,22 @@
                 lesson.data.content = activeQuills['q-tutorial'] ? activeQuills['q-tutorial'].root.innerHTML : '';
                 lesson.data.fullPane = true;
             } else if (currentLessonType === 'coding') {
-                lesson.data.description = activeQuills['q-code'] ? activeQuills['q-code'].root.innerHTML : '';
+                const modRef = getActiveModules()[currentModuleIndex];
+                const prevData = ((modRef.lessons || []).find(l => l.id === currentLessonId) || {}).data || {};
+                const codeQuill = activeQuills['q-code'];
+                const quillHtml = codeQuill ? codeQuill.root.innerHTML : '';
+                const quillText = codeQuill ? codeQuill.getText().trim() : '';
+                // An unpopulated editor must never wipe a synced problem statement
+                lesson.data.description = quillText ? quillHtml : (prevData.description || quillHtml);
+                lesson.data.problemStatement = prevData.problemStatement || quillText || '';
+                lesson.data.problem = prevData.problem || quillText || '';
+                lesson.data.constraints = prevData.constraints || '';
+                lesson.data.inputFormat = prevData.inputFormat || '';
+                lesson.data.outputFormat = prevData.outputFormat || '';
+                lesson.data.marks = prevData.marks || 0;
+                lesson.data.heading = prevData.heading || title;
+                lesson.data.section = prevData.section || modRef.title;
+                lesson.data.moduleTitle = prevData.moduleTitle || modRef.title;
                 lesson.data.languages = Array.from(document.querySelectorAll('#langSelectorGrid input:checked')).map(c => c.value);
                 lesson.data.code = {};
                 lesson.data.languages.forEach(l => {
@@ -4213,12 +4932,18 @@
                         hideSuffix: document.getElementById(`hide_suffix_${l}`)?.checked || false
                     };
                 });
-                lesson.data.testCases = Array.from(document.querySelectorAll('.test-case-card')).map(card => ({
-                    input: card.querySelector('.t-input').value,
-                    output: card.querySelector('.t-output').value,
-                    marks: 0,
-                    isSample: card.querySelector('.t-sample').checked
-                }));
+                lesson.data.testCases = Array.from(document.querySelectorAll('.test-case-card')).map(card => {
+                    const input = card.querySelector('.t-input').value;
+                    const output = card.querySelector('.t-output').value;
+                    const prevTc = (prevData.testCases || []).find(t => t && t.input === input && t.output === output) || {};
+                    return {
+                        input: input,
+                        output: output,
+                        marks: parseFloat(card.dataset.marks) || prevTc.marks || 0,
+                        explanation: prevTc.explanation || '',
+                        isSample: card.querySelector('.t-sample').checked
+                    };
+                });
 
                 if (lesson.data.testCases.length === 0) {
                     return showToast("At least 1 test case is mandatory for coding questions", "error");
@@ -4231,7 +4956,7 @@
                 lesson.data.desc = "Choose the correct option based on the Assertion and Reason provided:";
             } else if (currentLessonType === 'mcq') {
                 persistentMcqData.title = title;
-                
+
                 lesson.data.question = activeQuills['q-mcq'] ? activeQuills['q-mcq'].root.innerHTML : '';
                 lesson.data.options = [];
                 document.querySelectorAll('#mcqOptions .mcq-option').forEach(node => {
@@ -4347,18 +5072,193 @@
         }
 
 
-        function saveToLocal() {
-            localStorage.setItem('current_editing_course', JSON.stringify(courseData));
+        // ==================== MODULE BULK TOOLS (double-click a module) ====================
+        let moduleToolsIndex = null;
+
+        function openModuleTools(mIdx) {
+            if (!getActiveModules()[mIdx]) return;
+            moduleToolsIndex = mIdx;
+            document.getElementById('mtModuleName').innerText = getActiveModules()[mIdx].title;
+            document.getElementById('moduleToolsOverlay').classList.add('open');
         }
 
-        function showModal({ title, desc, body, confirmText, onConfirm, isLarge }) {
+        function closeModuleTools() {
+            document.getElementById('moduleToolsOverlay').classList.remove('open');
+            moduleToolsIndex = null;
+        }
+
+        function launchModuleTool(kind) {
+            if (moduleToolsIndex === null || !getActiveModules()[moduleToolsIndex]) return;
+            const modTitle = getActiveModules()[moduleToolsIndex].title;
+            saveToLocal(); // persist the draft so the matrix pages read the live course
+            const target = encodeURIComponent(modTitle);
+            closeModuleTools();
+            if (kind === 'code2') {
+                window.location.href = './courseCode-2.html?module=' + target;
+            } else if (kind === 'longmcq') {
+                window.location.href = './courseLongMCQcreator.html?module=' + target;
+            } else {
+                window.location.href = './exceluploadmodule.html?module=' + target;
+            }
+        }
+
+        // Double-click any module card (sidebar or dashboard carousel) opens the bulk tools suite
+        document.addEventListener('dblclick', (e) => {
+            const host = e.target.closest('.module-head, .dash-mod-card');
+            if (!host) return;
+            const card = host.closest('[data-idx]');
+            if (!card) return;
+            e.preventDefault();
+            openModuleTools(parseInt(card.dataset.idx, 10));
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && document.getElementById('moduleToolsOverlay').classList.contains('open')) {
+                closeModuleTools();
+            }
+        });
+
+        function saveToLocal() {
+            localStorage.setItem('current_editing_course', JSON.stringify(courseData));
+            if (courseData && courseData.id) {
+                localStorage.setItem('TESTPAD_last_course_id', courseData.id);
+            }
+        }
+
+        
+        // Custom Modal (Exact Exam Creator Implementation with Keyboard Navigation & Focus Glow)
+        function showCustomModal({ title, desc, content, confirmText = 'Confirm', onConfirm, hideCancel = false }) {
+            const overlay = document.getElementById('customModalOverlay');
+            if (!overlay) return;
+            document.getElementById('customModalTitle').textContent = title;
+            document.getElementById('customModalDesc').textContent = desc;
+            document.getElementById('customModalContent').innerHTML = content || '';
+            const confirmBtn = document.getElementById('customModalConfirm');
+            const cancelBtn = document.getElementById('customModalCancel');
+
+            if (cancelBtn) cancelBtn.style.display = hideCancel ? 'none' : 'inline-block';
+            confirmBtn.textContent = confirmText;
+
+            overlay.style.display = 'flex';
+
+            // Default preference selection: 'confirm' (Right) vs 'cancel' (Left)
+            let activeSelection = 'confirm';
+
+            function updateModalFocus() {
+                if (activeSelection === 'confirm') {
+                    confirmBtn.focus();
+                    confirmBtn.style.outline = '3px solid #DE6834';
+                    confirmBtn.style.outlineOffset = '2px';
+                    confirmBtn.style.boxShadow = '0 0 12px rgba(222, 91, 43, 0.4)';
+                    if (cancelBtn) {
+                        cancelBtn.style.outline = 'none';
+                        cancelBtn.style.boxShadow = 'none';
+                    }
+                } else if (activeSelection === 'cancel' && !hideCancel) {
+                    cancelBtn.focus();
+                    cancelBtn.style.outline = '3px solid #64748b';
+                    cancelBtn.style.outlineOffset = '2px';
+                    cancelBtn.style.boxShadow = '0 0 10px rgba(100, 116, 139, 0.3)';
+                    confirmBtn.style.outline = 'none';
+                    confirmBtn.style.boxShadow = 'none';
+                }
+            }
+
+            setTimeout(updateModalFocus, 50);
+
+            const cleanup = () => {
+                overlay.style.display = 'none';
+                overlay.onclick = null;
+                if (confirmBtn) {
+                    confirmBtn.style.outline = 'none';
+                    confirmBtn.style.boxShadow = 'none';
+                }
+                if (cancelBtn) {
+                    cancelBtn.style.outline = 'none';
+                    cancelBtn.style.boxShadow = 'none';
+                }
+                document.removeEventListener('keydown', modalKeyHandler);
+            };
+
+            const closeBtn = document.getElementById('customModalCloseBtn');
+            if (closeBtn) closeBtn.onclick = cleanup;
+            overlay.onclick = (e) => {
+                if (e.target === overlay) cleanup();
+            };
+
+            const modalKeyHandler = (e) => {
+                if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') && e.target.type !== 'checkbox' && e.target.type !== 'radio') {
+                    if (e.key === 'Escape') {
+                        e.preventDefault();
+                        cleanup();
+                    }
+                    return;
+                }
+
+                if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    if (!hideCancel) {
+                        activeSelection = 'cancel';
+                        updateModalFocus();
+                    }
+                } else if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    activeSelection = 'confirm';
+                    updateModalFocus();
+                } else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    if (activeSelection === 'cancel' && !hideCancel) {
+                        cleanup();
+                    } else {
+                        try {
+                            if (onConfirm) onConfirm();
+                        } catch (err) {
+                            console.error('Modal onConfirm error:', err);
+                        } finally {
+                            cleanup();
+                        }
+                    }
+                } else if (e.key === 'Escape') {
+                    e.preventDefault();
+                    cleanup();
+                }
+            };
+
+            document.addEventListener('keydown', modalKeyHandler);
+
+            cancelBtn.onclick = cleanup;
+            confirmBtn.onclick = () => {
+                try {
+                    if (onConfirm) onConfirm();
+                } catch (err) {
+                    console.error('Modal onConfirm error:', err);
+                } finally {
+                    cleanup();
+                }
+            };
+        }
+
+        function showModal({ title, desc, body, confirmText, onConfirm, isLarge, cancelText, onCancel, hideCancel = false }) {
             document.getElementById('modalTitle').innerText = title;
             document.getElementById('modalDesc').innerText = desc;
-            document.getElementById('modalBody').innerHTML = body;
+            document.getElementById('modalBody').innerHTML = body || '';
             const confirmBtn = document.getElementById('modalConfirmBtn');
-            confirmBtn.style.display = 'block';
-            confirmBtn.innerText = confirmText || 'Confirm';
-            confirmBtn.onclick = onConfirm;
+            const cancelBtn = document.getElementById('modalCancelBtn');
+            const footer = document.getElementById('modalFooter');
+            if (footer) footer.style.display = 'flex';
+            if (confirmBtn) {
+                confirmBtn.style.display = 'block';
+                confirmBtn.innerText = confirmText || 'Confirm';
+                confirmBtn.onclick = onConfirm;
+            }
+            if (cancelBtn) {
+                cancelBtn.style.display = hideCancel ? 'none' : 'block';
+                cancelBtn.innerText = cancelText || 'Cancel';
+                cancelBtn.onclick = () => {
+                    if (onCancel) onCancel();
+                    else closeModal();
+                };
+            }
 
             const content = document.querySelector('.modal-content');
             if (isLarge) {
@@ -4384,11 +5284,26 @@
             }
 
             document.getElementById('modalOverlay').classList.add('active');
+            const modalEnterHandler = (event) => {
+                if (event.key !== 'Enter') return;
+                const target = event.target;
+                if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA') &&
+                    target.type !== 'checkbox' && target.type !== 'radio') return;
+                event.preventDefault();
+                if (typeof confirmBtn.onclick === 'function') confirmBtn.onclick();
+            };
+            document.removeEventListener('keydown', window._courseCreatorModalEnterHandler);
+            window._courseCreatorModalEnterHandler = modalEnterHandler;
+            document.addEventListener('keydown', modalEnterHandler);
         }
 
         function closeModal() {
             document.getElementById('modalOverlay').classList.remove('active');
             if (window.stopWebcam) window.stopWebcam();
+            if (window._courseCreatorModalEnterHandler) {
+                document.removeEventListener('keydown', window._courseCreatorModalEnterHandler);
+                window._courseCreatorModalEnterHandler = null;
+            }
         }
 
         function publishCourse() {
@@ -4732,23 +5647,23 @@
             if (card) {
                 e.preventDefault();
                 contextModuleIndex = parseInt(card.dataset.idx);
-                
+
                 // Automatically select the module on right click
                 selectModule(contextModuleIndex);
-                
+
                 const menu = document.getElementById('moduleContextMenu');
                 if (menu) {
                     menu.style.display = 'block';
-                    
-                    // Position menu at cursor
-                    const menuWidth = 200;
-                    const menuHeight = 180;
+
+                    // Position menu at cursor (measure real size so the taller suite menu never clips)
+                    const menuWidth = menu.offsetWidth || 240;
+                    const menuHeight = menu.offsetHeight || 320;
                     const windowWidth = window.innerWidth;
                     const windowHeight = window.innerHeight;
-                    
+
                     let x = e.pageX;
                     let y = e.pageY;
-                    
+
                     // Prevent menu from going off screen
                     if (x + menuWidth > windowWidth) {
                         x = windowWidth - menuWidth - 10;
@@ -4756,7 +5671,7 @@
                     if (y + menuHeight > windowHeight) {
                         y = windowHeight - menuHeight - 10;
                     }
-                    
+
                     menu.style.left = x + 'px';
                     menu.style.top = y + 'px';
                 }
@@ -4788,14 +5703,17 @@
                 startNewLessonWithType('mcq');
             } else if (action === 'delete') {
                 confirmDeleteModule(contextModuleIndex);
+            } else if (action === 'bulk_code2' || action === 'bulk_longmcq' || action === 'bulk_mcq') {
+                moduleToolsIndex = contextModuleIndex;
+                launchModuleTool(action.replace('bulk_', ''));
             }
         }
-        
+
         function toggleZoomSlider() {
             const panel = document.getElementById('zoomSliderPanel');
             panel.style.display = panel.style.display === 'flex' ? 'none' : 'flex';
         }
-        
+
         function changeZoom(val) {
             document.getElementById('zoomVal').innerText = val + '%';
             document.body.style.zoom = val / 100;
@@ -4815,10 +5733,10 @@
                     ${safeId}
                 </text>
             </svg>`;
-            
+
             const encoded = btoa(svg);
             const dataUrl = `url("data:image/svg+xml;base64,${encoded}")`;
-            
+
             let style = document.createElement('style');
             style.innerHTML = `
                 body, .workspace, .editor-container, .context-rail, .sidebar, .site-header, .editor-content {
@@ -4850,10 +5768,135 @@
             <i class="fas fa-check-double"></i> Add MCQ
         </div>
         <div class="context-menu-divider"></div>
+        <div class="context-menu-section">Bulk Import Suite</div>
+        <div class="context-menu-item" onclick="handleContextAction('bulk_code2')">
+            <i class="fas fa-table" style="color:#DE5B2B;"></i> Advanced Code Matrix-2
+        </div>
+        <div class="context-menu-item" onclick="handleContextAction('bulk_longmcq')">
+            <i class="fas fa-file-code" style="color:#10a37f;"></i> Long MCQ Architect
+        </div>
+        <div class="context-menu-item" onclick="handleContextAction('bulk_mcq')">
+            <i class="fas fa-th-list" style="color:#d63384;"></i> MCQ Module Matrix
+        </div>
+        <div class="context-menu-divider"></div>
         <div class="context-menu-item danger" onclick="handleContextAction('delete')">
             <i class="fas fa-trash-alt"></i> Delete Module
         </div>
     </div>
+
+    <!-- Unified 3-Dots Action Dropdown Menu (Course Creator) -->
+    <div id="threeDotsMenuGlobal" class="clean-action-dropdown"
+        style="display:none; position:fixed; z-index:10000; box-shadow: 0 14px 36px -4px rgba(0, 0, 0, 0.18), 0 4px 12px rgba(0, 0, 0, 0.08); border-radius: 8px; border: 1px solid #eef2f6;">
+        <button type="button" class="clean-action-dropdown-item"
+            onclick="window.location.href='courseLongMCQcreator.html';">
+            <i class="fas fa-align-left" style="color: #DE6834; width: 18px;"></i>
+            <span>UPLOAD LONG MCQ (MULTILINE)</span>
+        </button>
+        <button type="button" class="clean-action-dropdown-item" onclick="window.location.href='courseCode.html';">
+            <i class="fas fa-code" style="color: #2563eb; width: 18px;"></i>
+            <span>UPLOAD CODE VIA EXCEL</span>
+        </button>
+        <button type="button" class="clean-action-dropdown-item" onclick="saveToLocal(); window.location.href='courseCode-2.html';">
+            <i class="fas fa-table" style="color: #7c3aed; width: 18px;"></i>
+            <span>ADVANCED CODE MATRIX (CODE-2)</span>
+        </button>
+        <button type="button" class="clean-action-dropdown-item"
+            onclick="window.location.href='exceluploadmodule.html';">
+            <i class="fas fa-file-excel" style="color: #107c41; width: 18px;"></i>
+            <span>UPLOAD MCQ VIA EXCEL (MODULE)</span>
+        </button>
+        <button type="button" class="clean-action-dropdown-item"
+            onclick="window.location.href='excelupload.html?mode=course';">
+            <i class="fas fa-table-cells" style="color: #0891b2; width: 18px;"></i>
+            <span>UPLOAD MCQ VIA EXCEL (STANDARD)</span>
+        </button>
+        <button type="button" class="clean-action-dropdown-item"
+            onclick="openPoolImporterForCurrentModule(); closeThreeDotsMenu();">
+            <i class="fas fa-database" style="color: #f59e0b; width: 18px;"></i>
+            <span>IMPORT FROM QUESTION POOL</span>
+        </button>
+        <button type="button" class="clean-action-dropdown-item"
+            onclick="downloadExcelTemplate(); closeThreeDotsMenu();">
+            <i class="fas fa-download" style="color: #64748b; width: 18px;"></i>
+            <span>DOWNLOAD TEMPLATE</span>
+        </button>
+    </div>
+
+    <script>
+        function toggleThreeDotsMenu(e, anchor) {
+            if (e) {
+                e.stopPropagation();
+                e.preventDefault();
+            }
+            const menu = document.getElementById('threeDotsMenuGlobal');
+            if (!menu) return;
+
+            if (menu.style.display === 'flex') {
+                menu.style.display = 'none';
+                return;
+            }
+
+            const target = anchor || (e ? (e.currentTarget || e.target.closest('button, .mcq-row-dots')) : document.getElementById('threeDotsBtn'));
+            if (!target) return;
+
+            const rect = target.getBoundingClientRect();
+            menu.style.display = 'flex';
+            menu.style.position = 'fixed';
+
+            const menuHeight = 350;
+            if (rect.bottom + menuHeight > window.innerHeight) {
+                menu.style.top = Math.max(10, rect.top - menuHeight) + 'px';
+            } else {
+                menu.style.top = (rect.bottom + 6) + 'px';
+            }
+
+            const menuWidth = 290;
+            if (rect.right - menuWidth < 10) {
+                menu.style.left = Math.max(10, rect.left) + 'px';
+                menu.style.right = 'auto';
+            } else {
+                menu.style.left = Math.max(10, rect.right - menuWidth) + 'px';
+                menu.style.right = 'auto';
+            }
+            menu.style.zIndex = '10000';
+        }
+
+        function closeThreeDotsMenu() {
+            const menu = document.getElementById('threeDotsMenuGlobal');
+            if (menu) menu.style.display = 'none';
+        }
+
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('threeDotsMenuGlobal');
+            if (menu && menu.style.display !== 'none') {
+                if (!menu.contains(e.target) && !e.target.closest('#threeDotsBtn, .mcq-row-dots, .three-dots-trigger-btn')) {
+                    menu.style.display = 'none';
+                }
+            }
+        });
+
+        function downloadExcelTemplate() {
+            if (typeof XLSX === 'undefined') {
+                showToast('Preparing template generator...');
+                const script = document.createElement('script');
+                script.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+                script.onload = () => downloadExcelTemplate();
+                document.head.appendChild(script);
+                return;
+            }
+            const data = [
+                ["Question Title", "Question Text", "Ans Choice 1", "Ans Choice 2", "Ans Choice 3", "Ans Choice 4", "Correct Option", "Module", "Marks"],
+                ["OOP Basics", "What is encapsulation in Object Oriented Programming?", "Data Hiding & Bundling", "Class Inheritance", "Method Overloading", "Dynamic Polymorphism", "1", "Module 1", 2],
+                ["Control Flow", "Which keyword is used to exit a loop early in C++/Java?", "break", "continue", "pass", "return", "1", "Module 1", 1]
+            ];
+
+            const worksheet = XLSX.utils.aoa_to_sheet(data);
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, "MCQ Template");
+            XLSX.writeFile(workbook, "Testpad_Course_MCQ_Template.xlsx");
+            showToast('Course MCQ Template downloaded successfully!');
+        }
+    </script>
 </body>
 
 </html>

@@ -5,82 +5,110 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TESTPAD</title>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto:wght@400;500;600&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Roboto:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body {
             margin: 0;
             padding: 0;
             background: #fff;
-            font-family: 'Inter', sans-serif;
-            color: #333;
+            font-family: 'Hind', sans-serif;
+            color: #313131;
         }
 
-        .success-banner {
-            background: #FAF6F0;
-            padding: 50px 0;
-            margin-bottom: 60px;
-            border-bottom: 1px solid #eee;
+        :root {
+            --primary-color: #DE6834;
+            --primary-lighter: #f8f3f0;
+            --primary-light: #FFEEE5;
+            --slider-bg: #f5d7c8;
         }
 
-        .container {
-            max-width: 850px;
-            margin: auto;
-            padding: 0 20px;
+        .feedback-msg-container {
+            box-sizing: border-box;
+            width: 100%;
+            min-height: 30vh;
+            padding: 40px;
+            background: var(--primary-lighter);
         }
 
-        .success-box {
+        .feedback-msg-row {
             display: flex;
             align-items: flex-start;
-            gap: 20px;
+            width: 100%;
         }
 
-        .success-title {
-            color: #d35400;
-            font-size: 1.8rem;
-            margin-top: 0;
-            margin-bottom: 10px;
+        .like-icon-container {
+            flex: 0 0 25%;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .like-icon-container img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin: 35px 10px 0 0;
+        }
+
+        .feedback-msg {
+            flex: 0 0 50%;
+        }
+
+        .feedback-title {
+            margin: 1em 0 0.5em;
+            color: var(--primary-color);
+            font-size: 32px;
             font-weight: 500;
         }
 
-        .success-box p {
+        .feedback-msg p {
             margin: 5px 0;
-            color: #555;
-            font-size: 14px;
+            color: #313131;
+            font-size: 15px;
             line-height: 1.5;
         }
 
-        .feedback-content {
-            background: #f5f5f5;
+        .total-time-taken {
+            padding: 0 .4em;
+            color: var(--primary-color);
+            background: #FCEBE2;
+            border-radius: .25em;
+            font-size: .9em;
         }
 
-        .feedback-section {
-            margin-bottom: 10px;
+        .feedback-form-container {
+            box-sizing: border-box;
+            width: 80%;
+            margin-left: 100px;
+            padding: 70px 100px 40px;
         }
 
-        .feedback-section label {
+        .feedback-form-container > p,
+        .feedback-section > label {
             display: block;
-            margin-bottom: 15px;
-            font-weight: 500;
-            font-size: 14px;
+            margin: 0 0 15px 30px;
+            font-size: 15px;
+            font-weight: 400;
         }
 
         .rating-group {
             display: flex;
             gap: 35px;
-            margin-top: 15px;
+            margin: 20px 0 40px;
+            padding-left: 30px;
             flex-wrap: wrap;
         }
 
         .rating-btn {
-            background: #d9c7b7;
+            width: 130px;
+            margin: 0;
+            background: var(--slider-bg);
             border: none;
-            padding: 8px 26px;
-            border-radius: 25px;
-            font-size: 12px;
-            font-weight: 600;
+            padding: 10px;
+            border-radius: 20px;
+            font-family: 'Hind', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
             cursor: pointer;
             color: #333;
             transition: all 0.2s;
@@ -88,53 +116,77 @@
         }
 
         .rating-btn:hover {
-            background: #cbb4a3;
+            background: #e9c6b2;
         }
 
         .rating-btn.active {
-            background: #e26a00;
+            background: var(--primary-color);
             color: white;
         }
 
         hr {
             border: none;
-            border-top: 1px solid #d9d9d9;
+            border-top: 1px solid #d1d1d1;
             margin: 25px 0;
         }
 
-        textarea {
+        .suggestion-form {
+            margin: 0 0 0 30px;
+        }
+
+        .suggestion-form textarea {
             width: 100%;
             height: 120px;
-            border-radius: 6px;
-            border: 1px solid #ddd;
-            background: #efefef;
-            padding: 12px;
+            border: none;
+            border-radius: 0;
+            background: #f7f7f7;
+            padding: 10px;
             box-sizing: border-box;
-            font-family: Roboto, Arial, sans-serif;
-            font-size: 14px;
-            resize: vertical;
+            font-family: 'Hind', sans-serif;
+            font-size: 15px;
+            resize: none;
             outline: none;
         }
 
-        textarea::placeholder {
-            color: #aaa;
+        .suggestion-form textarea:focus {
+            outline: 1px solid var(--primary-color);
+        }
+
+        .suggestion-form textarea::placeholder {
+            color: #d9d9d9;
+            font-family: Arial, Helvetica, sans-serif;
+            font-style: italic;
+            letter-spacing: 1px;
+            padding: 10px;
         }
 
         .submit-btn {
-            background: #e26a00;
+            margin: 10px 0 0 23px;
+            background: var(--primary-color);
             color: white;
             border: none;
-            padding: 10px 22px;
-            border-radius: 20px;
+            padding: 6px 25px;
+            border-radius: 30px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s;
-            font-family: Roboto, Arial, sans-serif;
-            font-size: 14px;
+            font-family: 'Hind', sans-serif;
+            font-size: 15px;
         }
 
         .submit-btn:hover {
             opacity: 0.9;
+        }
+
+        @media (max-width: 992px) {
+            .feedback-msg-container { min-height: auto; padding: 20px; }
+            .like-icon-container { flex-basis: 20%; }
+            .feedback-form-container { width: 100%; margin-left: 0; padding: 24px 10px; }
+            .feedback-form-container > p, .feedback-section > label { margin-left: 10px; }
+            .rating-group, .suggestion-form { margin-left: 0; padding-left: 10px; }
+            .rating-group { gap: 0; }
+            .rating-btn { width: 39%; margin: 0 3% 10px 0; }
+            hr { margin-left: 10px; }
         }
     </style>
 
@@ -146,23 +198,21 @@
 
 <body>
 
-    <div class="success-banner">
-        <div class="container">
-            <div class="success-box">
-                <img src="thumb.png" width="70" alt="Success">
-
-                <div>
-                    <h2 class="success-title">Test submitted successfully :)</h2>
-                    <p><b>you took <span style="color:#e26a00" id="finalTimeTook">-- mins</span></b> to finish the test
-                    </p>
-                    <p>Please take out a minute to submit your feedback. Your feedback helps us improve the quality of
-                        learning and the services we render to you.</p>
-                </div>
+    <div class="feedback-msg-container">
+        <div class="feedback-msg-row">
+            <div class="like-icon-container">
+                <img src="../SVG/feedbackpage_files/like.png" alt="Like">
+            </div>
+            <div class="feedback-msg">
+                <h1 class="feedback-title">Test submitted successfully :)</h1>
+                <p>you took <span class="total-time-taken" id="finalTimeTook">-- mins</span> to finish the test</p>
+                <p>Please take out a minute to submit your feedback. Your feedback helps us improve the quality of
+                    learning and the services we render to you.</p>
             </div>
         </div>
     </div>
 
-    <div class="feedback-content container">
+    <div class="feedback-form-container">
         <div class="feedback-section">
             <label>How was the interpretation of questions</label>
             <div class="rating-group">
@@ -177,7 +227,9 @@
 
         <div class="feedback-section">
             <label>Any other suggestion or feedback?</label>
-            <textarea id="finalFeedbackMsg" placeholder=".enter text here..."></textarea>
+            <div class="suggestion-form">
+                <textarea id="finalFeedbackMsg" placeholder="enter text here"></textarea>
+            </div>
         </div>
 
         <div style="display: flex; align-items: center; gap: 20px;">

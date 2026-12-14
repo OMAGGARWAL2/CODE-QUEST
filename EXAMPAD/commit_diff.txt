@@ -1,0 +1,522 @@
+﻿commit 4b5d42dead1d0acb4ab0b0de0a0a36fac39c6df6
+Author: OM AGGARWAL <om0653.becse24@chitkara.edu.in>
+Date:   Fri Nov 20 09:48:36 2026 +0530
+
+    UPDATED ON 20NOV2026
+
+diff --git a/pages/exam-attempt.html b/pages/exam-attempt.html
+index 30370c8..e61ab94 100644
+--- a/pages/exam-attempt.html
++++ b/pages/exam-attempt.html
+@@ -131,13 +131,13 @@
+         }
+ 
+         ::selection {
+-            background-color: #ce866a !important;
+-            color: #fff !important;
++            background: #de6834 !important;
++            color: #ffffff !important;
+         }
+ 
+         ::-moz-selection {
+-            background-color: #ce866a !important;
+-            color: #fff !important;
++            background: #de6834 !important;
++            color: #ffffff !important;
+         }
+ 
+         * {
+@@ -976,18 +976,27 @@
+         .font-range {
+             -webkit-appearance: none;
+             appearance: none;
+-            width: 160px;
++            width: 180px;
+             background: transparent;
+         }
+ 
+         .font-range::-webkit-slider-thumb {
+             -webkit-appearance: none;
+-            height: 16px;
+-            width: 16px;
++            height: 14px;
++            width: 14px;
+             border-radius: 50%;
+-            background: #DE5B2B;
++            background: #C4551D;
++            cursor: pointer;
++            margin-top: -5px;
++        }
++
++        .font-range::-moz-range-thumb {
++            height: 14px;
++            width: 14px;
++            border-radius: 50%;
++            background: #C4551D;
+             cursor: pointer;
+-            margin-top: -6px;
++            border: none;
+         }
+ 
+         .font-range::-webkit-slider-runnable-track {
+@@ -998,6 +1007,14 @@
+             border-radius: 0;
+         }
+ 
++        .font-range::-moz-range-track {
++            width: 100%;
++            height: 4px;
++            cursor: pointer;
++            background: #D0D5DD;
++            border-radius: 0;
++        }
++
+         .user-block {
+             display: flex;
+             align-items: center;
+@@ -1838,7 +1855,7 @@
+         .pane-footer {
+             height: 64px;
+             border-top: 1px solid #d1d5db;
+-            box-shadow: 0 -1px 3px rgba(0,0,0,0.02);
++            box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.02);
+             display: flex;
+             align-items: center;
+             justify-content: space-between;
+@@ -1968,30 +1985,106 @@
+         }
+ 
+         .question-description pre,
+-        .question-description code,
+-        .question-description kbd,
+-        .question-description samp,
++        .question-description pre.ql-syntax,
++        .question-description .ql-syntax,
++        .q-body pre,
++        .code-inline-box,
++        #qContent pre,
++        #qContent pre.ql-syntax,
++        #qContent .ql-syntax,
++        .mcq-option pre,
++        .mcq-option pre.ql-syntax {
++            background-color: #ebebeb !important;
++            background: #ebebeb !important;
++            border: 1px solid #dedede !important;
++            padding: 10px 14px !important;
++            border-radius: 4px !important;
++            overflow: auto !important;
++            margin: 1.25em 0 !important;
++            font-family: SFMono-Regular, Consolas, Liberation Mono, Menlo, Courier, monospace !important;
++            font-size: calc(15px * var(--q-body-scale, 1)) !important;
++            line-height: 1.6 !important;
++            color: #333 !important;
++            white-space: pre-wrap !important;
++            word-wrap: break-word !important;
++            display: block !important;
++            box-sizing: border-box !important;
++        }
++
+         .question-description pre *,
+         .question-description pre span,
+-        .mcq-option pre,
+-        .mcq-option code,
+         .mcq-option pre *,
+-        .mcq-option pre span {
++        .mcq-option pre span,
++        #qContent pre *,
++        #qContent pre span {
+             font-family: SFMono-Regular, Consolas, Liberation Mono, Menlo, Courier, monospace !important;
+-            font-size: 1rem !important;
+-            line-height: 1.6 !important;
++            font-size: inherit !important;
++            line-height: inherit !important;
+             background-color: transparent !important;
++            background: transparent !important;
+         }
+ 
+-        .question-description pre.ql-syntax,
+-        .mcq-option pre.ql-syntax {
++        .question-description code:not(pre code),
++        .mcq-option code:not(pre code),
++        #qContent code:not(pre code) {
++            background-color: #ebebeb !important;
+             background: #ebebeb !important;
+-            border: none !important;
+-            padding: 10px !important;
++            color: #24292f !important;
++            padding: 2px 6px !important;
+             border-radius: 4px !important;
+-            overflow: auto !important;
+-            margin: 1em 0 !important;
+-            font-size: 1rem !important;
++            font-family: SFMono-Regular, Consolas, monospace !important;
++            font-size: 0.9em !important;
++            border: 1px solid #dedede !important;
++            display: inline-block !important;
++        }
++
++        /* Smart Block Templates for Left Pane Question Description */
++        .ep-block {
++            margin: 12px 0;
++            border-radius: 4px;
++            padding: 12px 16px;
++            font-family: 'JetBrains Mono', Consolas, monospace;
++            font-size: 0.9rem;
++        }
++        .ep-block-input {
++            background: #f0f9ff;
++            border-left: 4px solid #0ea5e9;
++        }
++        .ep-block-output {
++            background: #f0fdf4;
++            border-left: 4px solid #22c55e;
++        }
++        .ep-block-explain {
++            background: #fefce8;
++            border-left: 4px solid #eab308;
++        }
++        .ep-block-constraints {
++            background: #fff7ed;
++            border-left: 4px solid var(--primary);
++        }
++        .ep-block-notes {
++            background: #f5f3ff;
++            border-left: 4px solid #7c3aed;
++        }
++        .ep-block-warning {
++            background: #fef2f2;
++            border-left: 4px solid #ef4444;
++            border: 1px solid #fecaca;
++        }
++        .ep-block-complexity {
++            background: #f0f9ff;
++            border: 1px solid #bae6fd;
++        }
++        .ep-block-timelimit {
++            display: inline-flex;
++            gap: 12px;
++            background: #fff;
++            border: 2px solid var(--primary);
++            padding: 6px 14px;
++            border-radius: 20px;
++            font-family: 'Montserrat', sans-serif;
++            font-size: 0.85rem;
++            font-weight: 700;
+         }
+ 
+         .tri-orange-line {
+@@ -2131,7 +2224,7 @@
+         .pane-footer {
+             height: 64px;
+             border-top: 1px solid #d1d5db;
+-            box-shadow: 0 -1px 3px rgba(0,0,0,0.02);
++            box-shadow: 0 -1px 3px rgba(0, 0, 0, 0.02);
+             display: flex;
+             align-items: center;
+             justify-content: space-between;
+@@ -2153,7 +2246,8 @@
+         }
+ 
+         /* PERMANENTLY HIDE INTERNET CONNECTION WARNINGS */
+-        #persistentWifiBanner, #wifiWarning {
++        #persistentWifiBanner,
++        #wifiWarning {
+             display: none !important;
+             opacity: 0 !important;
+             visibility: hidden !important;
+@@ -3711,13 +3805,13 @@
+ 
+     <style>
+         ::selection {
+-            background: rgba(251, 146, 60, 0.3) !important;
+-            color: inherit;
++            background: #de6834 !important;
++            color: #ffffff !important;
+         }
+ 
+         ::-moz-selection {
+-            background: rgba(251, 146, 60, 0.3) !important;
+-            color: inherit;
++            background: #de6834 !important;
++            color: #ffffff !important;
+         }
+     </style>
+ </head>
+@@ -3912,10 +4006,11 @@
+             <!-- Lobby Header -->
+             <div
+                 style="height: 105px !important; padding: 34px 40px 0 40px !important; display: flex; align-items: center; justify-content: space-between; background: transparent; position: relative; z-index: 10;">
+-                
++
+                 <!-- FULL-WIDTH DIVIDER LINE -->
+                 <div class="header-divider-line"
+-                    style="position: absolute; top: 34px; left: 0; width: 100%; height: 1px; background: #e5e7eb; z-index: 2; pointer-events: none;"></div>
++                    style="position: absolute; top: 34px; left: 0; width: 100%; height: 1px; background: #e5e7eb; z-index: 2; pointer-events: none;">
++                </div>
+ 
+                 <!-- TEST TITLE DISPLAY (Centered Top) -->
+                 <div class="header-title-top"
+@@ -3927,16 +4022,19 @@
+ 
+                 <!-- HEADER LEFT -->
+                 <div style="display: flex; align-items: center; gap: 1.5rem; height: 100%;">
+-                    <img src="../Tests _ Chitkara_files/chitkara.a1beb7f0.png" alt="Chitkara Logo" height="50" style="object-fit: contain;">
++                    <img src="../Tests _ Chitkara_files/chitkara.a1beb7f0.png" alt="Chitkara Logo" height="50"
++                        style="object-fit: contain;">
+                 </div>
+ 
+                 <!-- STUDENT NAME & ROLL NO (Middle) -->
+-                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto; height: 100%; text-align: center;">
++                <div
++                    style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto; height: 100%; text-align: center;">
+                     <div id="lobbyStudentName"
+                         style="font-weight: 500 !important; font-size: calc(18px * var(--ultra-slow-scale, 1)) !important; color: #344054 !important; letter-spacing: 0.5px; text-transform: uppercase; font-family: 'Hind', sans-serif !important; line-height: 1.2 !important;">
+                         STUDENT</div>
+                     <div id="lobbyStudentId"
+-                        style="font-weight: 500 !important; font-size: calc(16px * var(--ultra-slow-scale, 1)) !important; color: #344054 !important; font-family: 'Hind', sans-serif !important; line-height: 1.2 !important; margin-top: 2px !important;">---</div>
++                        style="font-weight: 500 !important; font-size: calc(16px * var(--ultra-slow-scale, 1)) !important; color: #344054 !important; font-family: 'Hind', sans-serif !important; line-height: 1.2 !important; margin-top: 2px !important;">
++                        ---</div>
+                 </div>
+ 
+                 <!-- HEADER RIGHT -->
+@@ -3971,14 +4069,19 @@
+                 <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 580px;">
+                     <div style="display: flex; gap: 40px; align-items: center; margin-bottom: 30px;">
+                         <div style="display: flex; align-items: center;">
+-                            <span style="font-size: calc(18px * var(--ultra-slow-scale, 1)); font-weight: 700; color: #101828; font-family: 'Hind', sans-serif;">Total Questions</span>
++                            <span
++                                style="font-size: calc(18px * var(--ultra-slow-scale, 1)); font-weight: 700; color: #101828; font-family: 'Hind', sans-serif;">Total
++                                Questions</span>
+                             <span id="lobbyTotalQuestions"
+                                 style="font-size: calc(18px * var(--ultra-slow-scale, 1)); font-weight: 400; color: #b06543; margin-left: 10px; font-family: 'Hind', sans-serif;">10</span>
+                         </div>
+                         <div style="display: flex; align-items: center;">
+-                            <span style="font-size: calc(18px * var(--ultra-slow-scale, 1)); font-weight: 700; color: #101828; font-family: 'Hind', sans-serif;">Total Time</span>
++                            <span
++                                style="font-size: calc(18px * var(--ultra-slow-scale, 1)); font-weight: 700; color: #101828; font-family: 'Hind', sans-serif;">Total
++                                Time</span>
+                             <span id="lobbyTotalTime"
+-                                style="font-size: calc(18px * var(--ultra-slow-scale, 1)); font-weight: 400; color: #b06543; margin-left: 10px; font-family: 'Hind', sans-serif;">400 mins</span>
++                                style="font-size: calc(18px * var(--ultra-slow-scale, 1)); font-weight: 400; color: #b06543; margin-left: 10px; font-family: 'Hind', sans-serif;">400
++                                mins</span>
+                         </div>
+                     </div>
+ 
+@@ -4067,31 +4170,34 @@
+ 
+                 <!-- FULL WIDTH HEADER DIVIDER LINE -->
+                 <div class="header-divider-line"
+-                    style="position: absolute; top: 34px; left: 0; width: 100%; height: 1px; background: #e5e7eb; z-index: 2; pointer-events: none;"></div>
++                    style="position: absolute; top: 34px; left: 0; width: 100%; height: 1px; background: #e5e7eb; z-index: 2; pointer-events: none;">
++                </div>
+ 
+                 <!-- TOP HEADER EXAM TITLE -->
+                 <div class="quiz-title-top"
+                     style="position: absolute; top: 6px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; z-index: 10; max-width: 70vw; pointer-events: auto; text-align: center;">
+                     <span id="testTag"
+-                        style="display:inline-block; max-width:100%; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; font-weight:700; font-family:'Hind', sans-serif; font-size: calc(19.5px * var(--ultra-slow-scale, 1)); color: #DE5B2B; letter-spacing: 0.8px; line-height: 1.2;">EXAM SESSION</span>
++                        style="display:inline-block; max-width:100%; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; font-weight:700; font-family:'Hind', sans-serif; font-size: calc(19.5px * var(--ultra-slow-scale, 1)); color: #DE5B2B; letter-spacing: 0.8px; line-height: 1.2;">EXAM
++                        SESSION</span>
+                 </div>
+ 
+                 <!-- HEADER LEFT -->
+-                <div class="header-left header-item" style="gap: 1.5rem; display: flex; align-items: center; height: 100%;">
++                <div class="header-left header-item"
++                    style="gap: 1.5rem; display: flex; align-items: center; height: 100%;">
+                     <button class="logo-btn"
+                         style="background: transparent; border:none; padding:0; cursor:pointer; display:flex; align-items:center; justify-content:center; border-radius: 2px; flex-shrink: 0; height: 100%;"
+                         onclick="if(document.getElementById('testDashboardView').style.display !== 'block') showDashboard();">
+                         <img src="../Tests _ Chitkara_files/chitkara.a1beb7f0.png" alt="Logo" height="50">
+                     </button>
+                     <div class="quiz-timer-container"
+-                        style="display:flex; align-items:center; color:#8d8d8d; font-family:'Hind', sans-serif; font-weight:600; font-size: calc(1.05rem * var(--ultra-slow-scale)); width:auto;">
++                        style="display:flex; align-items:center; color:#8d8d8d; font-family:'Hind', sans-serif; font-weight:600; font-size: calc(1.05rem * var(--ultra-slow-scale)); width:auto; margin-top: 4px;">
+                         <span style="margin-right: 5px; font-weight:600;">time left</span>
+                         <span id="timerDisplay" style="font-weight: 600;">00:00:00</span>
+                     </div>
+                 </div>
+-                <!-- USER INFO (Moved to mid) -->
++                <!-- USER INFO (Attached to Fullscreen IN icon) -->
+                 <div class="user-info-mid header-item"
+-                    style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 20px 0 auto; height: 100%;">
++                    style="display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 15px 0 auto; height: 100%;">
+                     <span class="user-name" id="userName"
+                         style="font-weight: 500; font-size: calc(14.5px * var(--ultra-slow-scale, 1)); color: #767676; letter-spacing: 0.4px; text-transform: uppercase;">STUDENT</span>
+                     <span class="user-id" id="userId"
+@@ -4116,7 +4222,7 @@
+                     <div class="stat-indicator" style="display: flex; align-items: center; gap: 2px;"
+                         onmouseenter="showGlobalTooltip(this, 'Full Screen Exit', 'bottom')"
+                         onmouseleave="hideGlobalTooltip()">
+-                        <img src="../SVG/extracted/icon-fullscreen-out.png" alt="Fullscreen Exit" width="34"
++                        <img src="../SVG/extracted/icon-tab-out.png" alt="Fullscreen Exit" width="34"
+                             style="object-fit: contain;">
+                         <span
+                             style="color: #8d8d8d; font-family: 'Hind', sans-serif; font-size: calc(1rem * var(--ultra-slow-scale)); margin: 0 1px;">:</span>
+@@ -4128,7 +4234,7 @@
+                     <!-- Tab OUT (Circular Arrow Out) -->
+                     <div class="stat-indicator" style="display: flex; align-items: center; gap: 2px;"
+                         onmouseenter="showGlobalTooltip(this, 'Tab Out', 'bottom')" onmouseleave="hideGlobalTooltip()">
+-                        <img src="../SVG/extracted/icon-tab-out.png" alt="Tab Out" width="34"
++                        <img src="../SVG/extracted/icon-fullscreen-out.png" alt="Tab Out" width="34"
+                             style="object-fit: contain;">
+                         <span
+                             style="color: #8d8d8d; font-family: 'Hind', sans-serif; font-size: calc(1rem * var(--ultra-slow-scale)); margin: 0 1px;">:</span>
+@@ -4154,7 +4260,7 @@
+ 
+                 <!-- WIFI / NETWORK STATUS (Precised Sr2 Design) -->
+                 <div id="wifiGroup" class="header-item"
+-                    style="display: flex; align-items: center; gap: 7px; position: relative; margin-right: -15px; margin-left: 0; height: 100%;">
++                    style="display: flex; align-items: center; gap: 7px; position: relative; margin-right: 55px; margin-left: 15px; height: 100%;">
+                     <div style="position: relative; display: flex; align-items: center; justify-content: center; cursor: help;"
+                         onmouseenter="showWifiTooltip()" onmouseleave="hideWifiTooltip()">
+                         <svg id="wifiIcon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+@@ -4173,14 +4279,15 @@
+                     </div> -->
+                 </div>
+ 
+-                <div class="font-size-control header-item" style="gap: 8px; display: flex; align-items: center; height: 100%;">
++                <div class="font-size-control header-item"
++                    style="gap: 8px; display: flex; align-items: center; height: 100%;">
+                     <span
+                         style="font-size:calc(19px * var(--ultra-slow-scale)); font-weight:400; color:#101828; white-space: nowrap; font-family:'Hind', sans-serif;">Font
+                         Size</span>
+                     <div class="font-sizer-wrapper" onmousemove="showFontSizeTooltip(event)"
+                         onmouseleave="hideFontSizeTooltip()">
+                         <input type="range" class="font-range" id="fontSizeSlider" min="50" max="150" value="100"
+-                            oninput="updateFontSize(this.value)" style="margin: 0 12px; width: 130px;">
++                            oninput="updateFontSize(this.value)" style="margin: 0 12px; width: 145px;">
+                         <div id="fontSizeTooltip" class="font-size-tooltip">100%</div>
+                     </div>
+                     <i class="fas fa-home" style="color:#DE5B2B; font-size:24px; cursor:pointer;"
+@@ -4189,7 +4296,8 @@
+                 </div>
+ 
+                 <!-- HEADER RIGHT -->
+-                <div class="header-right header-item" style="gap: 12px; display: flex; align-items: center; height: 100%;">
++                <div class="header-right header-item"
++                    style="gap: 12px; display: flex; align-items: center; height: 100%;">
+                     <div class="attempted-box"
+                         style="background: #FFF4ED; padding: 0 20px; border-radius: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; height: 100%; flex-shrink: 0; border-left: none; border-right: none; width: max-content; min-width: 140px;">
+                         <span
+@@ -4893,8 +5001,8 @@
+             const safeRoll = (rollNumber || '').toString().replace(/[^a-zA-Z0-9-]/g, '');
+             if (!safeRoll) return;
+             const svg = `
+-            <svg xmlns="http://www.w3.org/2000/svg" width="280" height="180">
+-                <text x="50%" y="50%" transform="rotate(-30 140 90)" fill="rgba(128,128,128,0.2)" font-size="26" font-family="Arial, sans-serif" font-weight="500" text-anchor="middle" dominant-baseline="middle" letter-spacing="1.5">
++            <svg xmlns="http://www.w3.org/2000/svg" width="230" height="135">
++                <text x="50%" y="50%" transform="rotate(-30 115 67.5)" fill="rgba(128,128,128,0.6)" font-size="20" font-family="Arial, sans-serif" font-weight="400" text-anchor="middle" dominant-baseline="middle" letter-spacing="1.0">
+                     ${safeRoll}
+                 </text>
+             </svg>`;
+@@ -5070,10 +5178,11 @@
+             }
+ 
+             const userNameText = user ? user.name.toUpperCase() : 'STUDENT';
+-            const rollId = currentAttempt?.studentRollNo || (user ? user.rollNo : 'UNKNOWN');
++            const rollId = savedRoll || currentAttempt?.studentRollNo || (user ? user.rollNo : 'UNKNOWN');
+ 
+             if (document.getElementById('userName')) document.getElementById('userName').textContent = userNameText;
+             if (document.getElementById('userId')) document.getElementById('userId').textContent = rollId;
++            if (document.getElementById('lobbyStudentId')) document.getElementById('lobbyStudentId').textContent = rollId;
+             if (document.getElementById('verifyUserName')) document.getElementById('verifyUserName').textContent = user ? user.name : 'STUDENT';
+             if (document.getElementById('verifyRollNo')) document.getElementById('verifyRollNo').textContent = rollId;
+ 
+@@ -6483,7 +6592,7 @@
+ 
+                 const submitLink = document.createElement('div');
+                 // Reverted to original rectangular style
+-                submitLink.style = "background-color: #fbe9e2; color: #de6834; padding: 16px 60px; border-radius: 5px; font-size: 18px; font-weight: 500; cursor: pointer; border: 1px solid #fbe9e2; font-family: 'Hind', sans-serif; box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: all 0.2s;";
++                submitLink.style = "background-color: #fbe9e2; color: #de6834; padding: 16px 60px; border-radius: 5px; font-size: 26px; font-weight: 500; cursor: pointer; border: 1px solid #fbe9e2; font-family: 'Mulish', sans-serif; box-shadow: 0 4px 10px rgba(0,0,0,0.05); transition: all 0.2s;";
+                 submitLink.innerText = "Submit Test";
+ 
+                 submitLink.onclick = (e) => {
+@@ -6737,6 +6846,26 @@
+             if (!title || typeof title !== 'string') return '';
+             let str = title.trim();
+ 
++            // 1. Convert existing HTML <pre><code> or <pre> blocks to single clean pre.ql-syntax
++            str = str.replace(/<pre[^>]*>\s*<code[^>]*>([\s\S]*?)<\/code>\s*<\/pre>/gi, (m, code) => {
++                return `<pre class="ql-syntax">${code}</pre>`;
++            });
++
++            // 2. Convert markdown code blocks ```...``` to clean pre.ql-syntax
++            str = str.replace(/```(?:[a-zA-Z0-9_\-\.\+\#]*)\s*([\s\S]*?)```/g, (m, code) => {
++                const esc = code.replace(/</g, '&lt;').replace(/>/g, '&gt;');
++                return `<pre class="ql-syntax">${esc.trim()}</pre>`;
++            });
++
++            // 3. Convert inline backticks `...`
++            str = str.replace(/`([^`\r\n]+?)`/g, (m, code) => {
++                const hasMathSyms = /[<>=^_{}\\]/.test(code);
++                if (hasMathSyms) {
++                    return `<span style="font-family:inherit; padding:0 2px;">${code}</span>`;
++                }
++                return `<code>${code}</code>`;
++            });
++
+             // Auto-delimit unit vectors if un-delimited (e.g. u = \hat{i} + 2\hat{j} m/s)
+             str = str.replace(/(?<!\$)\b([a-zA-Z0-9_]+)\s*=\s*\\hat\{?([ijk])\}?\s*([+-])\s*([0-9a-zA-Z_]+)\s*\\hat\{?([ijk])\}?(?!\$)/g, '$$$1 = \\hat{$2} $3 $4\\hat{$5}$$');
+             // Auto-delimit standalone fractions e.g. \frac{a}{b}
+@@ -6748,11 +6877,21 @@
+ 
+             // If str is plain text with newlines (not already HTML block), format as proper paragraphs
+             if (!str.includes('<p>') && !str.includes('<div>') && !str.includes('<h') && !str.includes('<ul') && !str.includes('<ol')) {
++                const preBlocks = [];
++                str = str.replace(/<pre[\s\S]*?<\/pre>/gi, (m) => {
++                    preBlocks.push(m);
++                    return `__PRE_BLOCK_${preBlocks.length - 1}__`;
++                });
++
+                 const paragraphs = str.split(/\n{2,}/);
+                 str = paragraphs.map(p => {
+                     const cleanP = p.replace(/(?<!\n)\n(?!\n)/g, ' ').trim();
+                     return cleanP ? `<p style="margin: 0 0 14px 0; line-height: 1.65;">${cleanP}</p>` : '';
+                 }).filter(Boolean).join('');
++
++                preBlocks.forEach((block, i) => {
++                    str = str.replace(`__PRE_BLOCK_${i}__`, block);
++                });
+             } else {
+                 str = str.replace(/<p>\s*(<br\s*\/?>|&nbsp;|\s*)\s*<\/p>/gi, '');
+                 str = str.replace(/(<br\s*\/?>\s*){2,}/gi, '<br>');
+@@ -7436,9 +7575,10 @@
+                     if (lang === 'python' || lang === 'python3') aceMode = "ace/mode/python";
+                     else if (lang === 'cpp' || lang === 'c') aceMode = "ace/mode/c_cpp";
+ 
+-                    const currentScaleVal = document.getElementById('fontSlider')?.value || 100;
+-                    const currentEScale = 1 + (((currentScaleVal / 100) - 1) * 0.12);
+-                    const currentEditorSize = (13 * currentEScale).toFixed(2) + "px";
++                    const currentScaleVal = document.getElementById('fontSizeSlider')?.value || 100;
++                    const currentScale = Math.max(0.5, Math.min(1.5, currentScaleVal / 100));
++                    const currentEScale = Math.max(0.70, Math.min(1.60, 1 + (currentScale - 1) * 0.40));
++                    const currentEditorSize = (21 * currentEScale).toFixed(2) + "px";
+ 
+                     const hEd = ace.edit("editorHead");
+                     hEd.setTheme("ace/theme/chrome");
+@@ -7684,19 +7824,19 @@
+                 }
+ 
+                 if (window.allCodingEditors) {
+-                    // Editor increases a bit faster now (sensitivity 0.12)
+-                    const eScale = 1 + (scale - 1) * 0.12;
+-                    const editorSize = (15 * eScale).toFixed(2) + "px";
++                    const eScale = Math.max(0.70, Math.min(1.60, 1 + (scale - 1) * 0.40));
++                    const editorSize = (21 * eScale).toFixed(2) + "px";
+                     document.documentElement.style.setProperty('--editor-font-size', editorSize);
+                     window.allCodingEditors.forEach(ed => {
+                         ed.setFontSize(editorSize);
++                        ed.resize();
+                     });
+                 } else if (editorInstance) {
+-                    // Fallback
+-                    const eScale = 1 + (scale - 1) * 0.12;
+-                    const editorSize = (15 * eScale).toFixed(2) + "px";
++                    const eScale = Math.max(0.70, Math.min(1.60, 1 + (scale - 1) * 0.40));
++                    const editorSize = (21 * eScale).toFixed(2) + "px";
+                     document.documentElement.style.setProperty('--editor-font-size', editorSize);
+                     editorInstance.setFontSize(editorSize);
++                    editorInstance.resize();
+                 }
+ 
+                 // Dashboard scale (sensitivity 0.40)

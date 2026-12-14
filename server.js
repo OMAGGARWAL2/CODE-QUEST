@@ -10,6 +10,17 @@ const path = require('path');
 const os = require('os');
 const { exec } = require('child_process');
 
+try {
+    require('dotenv').config({ path: path.resolve(__dirname, '.env') });
+} catch (e) {}
+
+let backendApp = null;
+try {
+    backendApp = require('./backend/app');
+} catch (e) {
+    console.warn('Supabase API backend not loaded:', e.message);
+}
+
 let PORT = parseInt(process.env.PORT, 10) || 3000;
 const ROOT_DIR = __dirname;
 
@@ -18,6 +29,7 @@ const MIME_TYPES = {
     '.html': 'text/html; charset=utf-8',
     '.css': 'text/css; charset=utf-8',
     '.js': 'application/javascript; charset=utf-8',
+    '.jsx': 'text/javascript; charset=utf-8',
     '.json': 'application/json; charset=utf-8',
     '.png': 'image/png',
     '.jpg': 'image/jpeg',
@@ -126,6 +138,11 @@ function openBrowser(url) {
 
 // Request Handler
 function handleRequest(req, res) {
+    // Delegate Supabase API & health endpoints directly to Express backend
+    if (backendApp && (req.url === '/health' || req.url === '/api' || req.url.startsWith('/api/'))) {
+        return backendApp(req, res);
+    }
+
     // CORS headers
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS');
@@ -175,15 +192,24 @@ function handleRequest(req, res) {
             const htmlCandidate = filePath + '.html';
             if (fs.existsSync(htmlCandidate)) {
                 filePath = htmlCandidate;
+            } else if (/^\/[^/]+\.html$/i.test(reqUrl)) {
+                const pageCandidate = path.join(ROOT_DIR, 'html', path.basename(reqUrl));
+                if (fs.existsSync(pageCandidate)) {
+                    filePath = pageCandidate;
+                } else {
+                    sendNotFound(res, reqUrl);
+                    return;
+                }
+            } else if (/\.(png|jpe?g|gif|svg|ico|webp|bmp|avif)$/i.test(reqUrl)) {
+                const imageCandidate = path.join(ROOT_DIR, 'images', path.basename(reqUrl));
+                if (fs.existsSync(imageCandidate)) {
+                    filePath = imageCandidate;
+                } else {
+                    sendNotFound(res, reqUrl);
+                    return;
+                }
             } else {
-                res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-                res.end(`
-                    <div style="font-family: sans-serif; text-align: center; padding: 60px;">
-                        <h2 style="color: #DE5B2B;">404 - Page Not Found</h2>
-                        <p style="color: #64748B;">Could not find: <code>${escapeHtml(reqUrl)}</code></p>
-                        <p><a href="/" style="color: #DE5B2B; font-weight: 600;">Return to CodeQuest Home</a></p>
-                    </div>
-                `);
+                sendNotFound(res, reqUrl);
                 return;
             }
         }
@@ -202,8 +228,19 @@ function handleRequest(req, res) {
 
                 let finalHtml = content;
                 if (process.env.ELECTRON_APP !== 'true') {
-                    if (content.includes('</body>')) {
-                        finalHtml = content.replace('</body>', LIVE_RELOAD_SNIPPET);
+                    // Inject before the LAST </body>: some pages (e.g. interview-maker)
+                    // contain a literal </body> inside a JS template string earlier in
+                    // the file, and replacing the first match would break that script.
+                    const bodyCloseRe = /<\/body\s*>/gi;
+                    let lastBodyIdx = -1;
+                    let lastBodyLen = 0;
+                    let m;
+                    while ((m = bodyCloseRe.exec(content)) !== null) {
+                        lastBodyIdx = m.index;
+                        lastBodyLen = m[0].length;
+                    }
+                    if (lastBodyIdx !== -1) {
+                        finalHtml = content.slice(0, lastBodyIdx) + LIVE_RELOAD_SNIPPET + content.slice(lastBodyIdx + lastBodyLen);
                     } else {
                         finalHtml += LIVE_RELOAD_SNIPPET;
                     }
@@ -226,6 +263,17 @@ function handleRequest(req, res) {
         const stream = fs.createReadStream(filePath);
         stream.pipe(res);
     });
+}
+
+function sendNotFound(res, reqUrl) {
+    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(`
+        <div style="font-family: sans-serif; text-align: center; padding: 60px;">
+            <h2 style="color: #DE5B2B;">404 - Page Not Found</h2>
+            <p style="color: #64748B;">Could not find: <code>${escapeHtml(reqUrl)}</code></p>
+            <p><a href="/" style="color: #DE5B2B; font-weight: 600;">Return to CodeQuest Home</a></p>
+        </div>
+    `);
 }
 
 function escapeHtml(s) {
