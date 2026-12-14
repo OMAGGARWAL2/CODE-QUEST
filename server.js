@@ -333,5 +333,7 @@ if (require.main === module) {
     startServer(PORT);
 }
 
-module.exports = { startServer, handleRequest };
+// Default export for Vercel serverless runtime (Node.js)
+// handleRequest is a standard (req, res) => void handler compatible with Vercel.
+module.exports = { startServer, handleRequest, default: handleRequest };
 
