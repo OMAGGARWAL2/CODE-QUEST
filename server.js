@@ -172,9 +172,9 @@ function handleRequest(req, res) {
     let reqUrl = req.url.split('?')[0].split('#')[0];
     reqUrl = decodeURIComponent(reqUrl);
 
-    // Map root to index.html
+    // Map root to firstpage.html (landing page)
     if (reqUrl === '/' || reqUrl === '') {
-        reqUrl = '/index.html';
+        reqUrl = '/firstpage.html';
     }
 
     let filePath = path.join(ROOT_DIR, reqUrl);
