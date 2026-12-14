@@ -333,5 +333,5 @@ if (require.main === module) {
     startServer(PORT);
 }
 
-module.exports = { startServer };
+module.exports = { startServer, handleRequest };
 

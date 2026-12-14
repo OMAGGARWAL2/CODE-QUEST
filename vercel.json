@@ -1,0 +1,53 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "app": {
+      "root": ".",
+      "runtime": "node"
+    },
+    "exampad": {
+      "root": "EXAMPAD",
+      "framework": "express"
+    }
+  },
+  "bindings": [
+    {
+      "type": "service",
+      "service": "exampad",
+      "format": "url",
+      "env": "EXAMPAD_URL"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/auth",
+      "destination": {
+        "service": "app"
+      }
+    },
+    {
+      "source": "/api/records",
+      "destination": {
+        "service": "app"
+      }
+    },
+    {
+      "source": "/api/profile",
+      "destination": {
+        "service": "app"
+      }
+    },
+    {
+      "source": "/api/health",
+      "destination": {
+        "service": "app"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "app"
+      }
+    }
+  ]
+}

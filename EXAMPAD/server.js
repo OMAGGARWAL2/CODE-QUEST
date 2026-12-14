@@ -56,6 +56,8 @@ app.use((err, req, res, next) => {
 // Export the app for Vercel's serverless environment
 module.exports = app;
 
-app.listen(PORT, () => {
-    console.log(`TESTPAD Backend System operational on port ${PORT}`);
-});
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`TESTPAD Backend System operational on port ${PORT}`);
+    });
+}
